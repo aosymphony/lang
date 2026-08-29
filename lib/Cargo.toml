@@ -1,0 +1,14 @@
+[package]
+name = "lang-lib"
+version = "0.1.0"
+edition = "2021"
+description = "AO Platform — the translation substrate: language catalogs keyed by the English source strings, embedded and served to every surface (GUI, CLI, msgh)"
+license = "Proprietary"
+rust-version = "1.85"
+
+[lib]
+name = "lang_lib"
+path = "src/lib.rs"
+
+[dependencies]
+serde_yaml = "0.9"

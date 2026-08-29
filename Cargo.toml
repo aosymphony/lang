@@ -1,0 +1,4 @@
+# Workspace for the lang family: the fleet's translation substrate.
+[workspace]
+resolver = "2"
+members = ["lib"]

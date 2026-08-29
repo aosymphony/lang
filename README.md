@@ -1,0 +1,32 @@
+# ao-lang — the translation substrate
+
+`ao-lang` holds the fleet's language catalogs: per-language YAML maps
+keyed by the **English source strings** (English is the source
+language). The catalogs are the single source; every surface consumes
+them.
+
+| piece | what it is |
+|---|---|
+| **catalogs/** | `de.yaml`, `fr.yaml`, `es.yaml` — `"English string": "translation"` |
+| **lang-lib** | embeds the catalogs (`include_str!`); `languages()`, `catalog(lang)`, `translate(lang, s)` |
+| **live translation** | the family GUI daemon serves a catalog as JSON; the GUI's DOM translator replaces the displayed components' text in place — switching languages replaces the components of the previously chosen language |
+| **pre-translated components** | the second delivery mode the seam allows (follow-up): shipped component bundles per language |
+
+> **Library** · role: **substrate** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
+
+## Usage
+
+```rust
+use lang_lib::{catalog, translate, languages};
+
+let de = catalog("de");            // English→German map (empty for "en"/unknown)
+translate("de", "Runs");           // "Läufe"; unknown strings stay English
+```
+
+Adding a language: drop `catalogs/<code>.yaml`, register it in
+`lib/src/lib.rs`, and it appears in every GUI's language menu.
+
+## Family graphs
+
+Rust-dependents (planned): ao-fgui (serves catalogs), msgh producers
+(translated message texts). wf-dependencies: none.
