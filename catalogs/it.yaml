@@ -249,7 +249,7 @@
 "Weekly SLA Compliance Review (product: obsv, category: observability)": "Revisione settimanale della conformità SLA (prodotto: obsv, categoria: observability)"
 
 # examples/tests surface — pattern entries (re: keys are regex rules the GUI translator applies on exact-miss)
-"re:^AO-WFEN workflow — scenario: ([\\w.-]+)$": "Workflow AO-WFEN — scenario: $1"
+"re:^AO workflow — scenario: ([\\w.-]+)$": "Workflow AO — scenario: $1"
 "re:^Sample (.+) for (.+)$": "Esempio di $1 per $2"
 "AO example workflow — the example IS this file.": "Workflow di esempio AO — l'esempio È questo file."
 "Example estate: one static fixture + one live TCP probe.": "Parco di esempio: una fixture statica + una sonda TCP dal vivo."

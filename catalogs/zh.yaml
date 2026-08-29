@@ -249,7 +249,7 @@
 "Weekly SLA Compliance Review (product: obsv, category: observability)": "每周 SLA 合规审查（产品：obsv，类别：observability）"
 
 # examples/tests surface — pattern entries (re: keys are regex rules the GUI translator applies on exact-miss)
-"re:^AO-WFEN workflow — scenario: ([\\w.-]+)$": "AO-WFEN 工作流 — 场景：$1"
+"re:^AO workflow — scenario: ([\\w.-]+)$": "AO 工作流 — 场景：$1"
 "re:^Sample (.+) for (.+)$": "$2 的示例 $1"
 "AO example workflow — the example IS this file.": "AO 示例工作流 — 示例就是此文件。"
 "Example estate: one static fixture + one live TCP probe.": "示例资产环境：一个静态夹具 + 一个实时 TCP 探测。"
