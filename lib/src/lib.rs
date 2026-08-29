@@ -21,10 +21,13 @@ use std::collections::HashMap;
 const DE: &str = include_str!("../../catalogs/de.yaml");
 const FR: &str = include_str!("../../catalogs/fr.yaml");
 const ES: &str = include_str!("../../catalogs/es.yaml");
+const PL: &str = include_str!("../../catalogs/pl.yaml");
+const PT: &str = include_str!("../../catalogs/pt.yaml");
+const ZH: &str = include_str!("../../catalogs/zh.yaml");
 
 /// The available language codes (English is the source language).
 pub fn languages() -> &'static [&'static str] {
-    &["en", "de", "fr", "es"]
+    &["en", "de", "fr", "es", "pl", "pt", "zh"]
 }
 
 /// The full catalog for a language — English→translated map.
@@ -34,6 +37,9 @@ pub fn catalog(lang: &str) -> HashMap<String, String> {
         "de" => DE,
         "fr" => FR,
         "es" => ES,
+        "pl" => PL,
+        "pt" => PT,
+        "zh" => ZH,
         _ => return HashMap::new(),
     };
     serde_yaml::from_str(yaml).unwrap_or_default()
@@ -65,7 +71,7 @@ mod tests {
 
     #[test]
     fn all_catalogs_parse() {
-        for l in ["de", "fr", "es"] {
+        for l in ["de", "fr", "es", "pl", "pt", "zh"] {
             assert!(!catalog(l).is_empty(), "{l} catalog empty");
         }
     }
