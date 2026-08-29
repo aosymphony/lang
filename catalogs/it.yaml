@@ -253,3 +253,4 @@
 "re:^Sample (.+) for (.+)$": "Esempio di $1 per $2"
 "AO example workflow — the example IS this file.": "Workflow di esempio AO — l'esempio È questo file."
 "Example estate: one static fixture + one live TCP probe.": "Parco di esempio: una fixture statica + una sonda TCP dal vivo."
+"Documents": "Documenti"
