@@ -18,13 +18,13 @@
 
 use std::collections::HashMap;
 
-const DE: &str = include_str!("../../catalogs/de.yaml");
-const FR: &str = include_str!("../../catalogs/fr.yaml");
-const ES: &str = include_str!("../../catalogs/es.yaml");
-const PL: &str = include_str!("../../catalogs/pl.yaml");
-const PT: &str = include_str!("../../catalogs/pt.yaml");
-const ZH: &str = include_str!("../../catalogs/zh.yaml");
-const IT: &str = include_str!("../../catalogs/it.yaml");
+const DE: &str = include_str!("../../specs/catalogs/de.yaml");
+const FR: &str = include_str!("../../specs/catalogs/fr.yaml");
+const ES: &str = include_str!("../../specs/catalogs/es.yaml");
+const PL: &str = include_str!("../../specs/catalogs/pl.yaml");
+const PT: &str = include_str!("../../specs/catalogs/pt.yaml");
+const ZH: &str = include_str!("../../specs/catalogs/zh.yaml");
+const IT: &str = include_str!("../../specs/catalogs/it.yaml");
 
 /// The available language codes (English is the source language).
 pub fn languages() -> &'static [&'static str] {
