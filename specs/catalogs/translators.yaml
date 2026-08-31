@@ -1,0 +1,76 @@
+# TRANSLATION SERVICES — the catalogue of who can translate, with what
+# credential, and where.
+#
+# One row per service: the SERVICE it is, the ENV VAR its key is read
+# from, and the URL it is reached at. Nothing else belongs here — no
+# keys, ever. The key lives in the environment of whoever runs the
+# translation; this file only says which variable to look in, so the
+# catalogue can be read, reviewed and committed in the open.
+#
+# It lives in ao-lang because translation is this family's business (the
+# fleet's translation substrate), and under specs/ because that is where
+# a family declares things.
+#
+# Used by: ao-ao/scripts/build/translate-docs.py
+
+version: 1
+
+services:
+  deepl:
+    service: DeepL
+    # a translation SERVICE, not a chat model: no prompt, a target
+    # language, and spans can be marked untouchable via XML tags
+    api: deepl
+    key_env: [DEEPL_AUTH_KEY, DEEPL_API_KEY]
+    url: https://api-free.deepl.com/v2/translate
+    url_pro: https://api.deepl.com/v2/translate
+    # a FREE key ends in `:fx` and belongs on the free host; the script
+    # picks the host from the key rather than asking anyone to remember
+    free_key_suffix: ":fx"
+    what: "cheapest per page, and it translates rather than paraphrases"
+
+  gemini:
+    service: Google Gemini
+    api: openai-chat          # Gemini publishes an OpenAI-compatible endpoint
+    key_env: [GEMINI_API_KEY, GOOGLE_API_KEY]
+    url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+    model: gemini-2.0-flash
+    what: "an LLM translator — for a language or a register DeepL does not serve"
+
+  openai:
+    service: OpenAI
+    api: openai-chat
+    key_env: [OPENAI_API_KEY]
+    url: https://api.openai.com/v1/chat/completions
+    model: gpt-4o-mini
+    what: "an OpenAI-shaped endpoint; the same row reaches Azure or a gateway by changing `url`"
+
+  anthropic:
+    service: Anthropic Claude
+    api: anthropic-messages
+    key_env: [ANTHROPIC_API_KEY]
+    url: https://api.anthropic.com/v1/messages
+    model: claude-sonnet-5
+    what: "the most careful with structure — and the most expensive per page; a Claude Code subscription is NOT this key"
+
+  local:
+    service: local runtime (ollama)
+    api: openai-chat
+    key_env: []               # nothing leaves the host, and nothing is needed
+    url: http://127.0.0.1:11434/v1/chat/completions
+    model: llama3.1
+    what: "ON-PREM: for documents that may not be sent to a vendor at all"
+
+# The general choice.
+default: deepl
+
+# Per language, where one service is plainly better. The fleet's twins
+# are de fr es it pl pt zh.
+by_language:
+  de: deepl
+  fr: deepl
+  es: deepl
+  it: deepl
+  pl: deepl
+  pt: deepl
+  zh: deepl
