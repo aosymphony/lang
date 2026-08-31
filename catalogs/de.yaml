@@ -295,7 +295,7 @@
 "account name": "Kontoname"
 "ao — the AO platform family": "ao — die AO-Plattformfamilie"
 "ao-amsm — Asset Management + Service Management, unified": "ao-amsm — Asset-Management + Service-Management, vereinigt"
-"ao-aoctl — the AO family executor (`aoctl`)": "ao-aoctl — der AO-Familien-Executor (`aoctl`)"
+"ao-aoex — the AO family executor (`aoex`)": "ao-aoex — der AO-Familien-Executor (`aoex`)"
 "ao-ctpl — control plane (REST API + self-service portal)": "ao-ctpl — Steuerungsebene (REST-API + Self-Service-Portal)"
 "ao-disc — read-only discovery of source systems": "ao-disc — Nur-Lese-Discovery von Quellsystemen"
 "ao-emit — emit lowered artifacts to live targets": "ao-emit — abgesenkte Artefakte auf Live-Ziele emittieren"

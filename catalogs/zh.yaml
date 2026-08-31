@@ -297,7 +297,7 @@
 "The workload service's state, slurm-style: partitions (capacity, caps, live running/queued counts), jobs (state, placement nodes, priority, times) and fair-share usage per account — read from the family's own store; wlty shows its claim-with-lease worklist instead.": "工作负载服务的状态，slurm 风格：分区（容量、上限、实时运行/排队计数）、作业（状态、放置节点、优先级、时间）以及每账户的公平份额使用 — 从家族自身的存储读取；wlty 则显示其带租约认领的工作清单。"
 "ao — the AO platform family": "ao — AO 平台家族"
 "ao-amsm — Asset Management + Service Management, unified": "ao-amsm — 资产管理 + 服务管理，统一一体"
-"ao-aoctl — the AO family executor (`aoctl`)": "ao-aoctl — AO 家族执行器（`aoctl`）"
+"ao-aoex — the AO family executor (`aoex`)": "ao-aoex — AO 家族执行器（`aoex`）"
 "ao-ctpl — control plane (REST API + self-service portal)": "ao-ctpl — 控制平面（REST API + 自助服务门户）"
 "ao-disc — read-only discovery of source systems": "ao-disc — 源系统的只读发现"
 "ao-emit — emit lowered artifacts to live targets": "ao-emit — 将降层产物发射至实时目标"

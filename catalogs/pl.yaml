@@ -294,7 +294,7 @@
 "The workload service's state, slurm-style: partitions (capacity, caps, live running/queued counts), jobs (state, placement nodes, priority, times) and fair-share usage per account — read from the family's own store; wlty shows its claim-with-lease worklist instead.": "Stan usługi workload, w stylu slurm: partycje (pojemność, limity, bieżące liczniki działających/oczekujących), zadania (stan, węzły przydziału, priorytet, czasy) i zużycie fair-share na konto — odczytywane z własnego magazynu rodziny; wlty pokazuje zamiast tego swoją listę roboczą claim-with-lease."
 "ao — the AO platform family": "ao — rodzina platformy AO"
 "ao-amsm — Asset Management + Service Management, unified": "ao-amsm — zarządzanie aktywami (Asset Management) + zarządzanie usługami (Service Management), zunifikowane"
-"ao-aoctl — the AO family executor (`aoctl`)": "ao-aoctl — wykonawca rodzin AO (`aoctl`)"
+"ao-aoex — the AO family executor (`aoex`)": "ao-aoex — wykonawca rodzin AO (`aoex`)"
 "ao-ctpl — control plane (REST API + self-service portal)": "ao-ctpl — płaszczyzna sterowania (REST API + portal samoobsługowy)"
 "ao-disc — read-only discovery of source systems": "ao-disc — wykrywanie systemów źródłowych w trybie tylko do odczytu"
 "ao-emit — emit lowered artifacts to live targets": "ao-emit — emitowanie obniżonych artefaktów do celów na żywo"
