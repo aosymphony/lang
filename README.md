@@ -12,7 +12,7 @@ them.
 | **live translation** | the family GUI daemon serves a catalog as JSON; the GUI's DOM translator replaces the displayed components' text in place — switching languages replaces the components of the previously chosen language |
 | **pre-translated components** | the second delivery mode the seam allows (follow-up): shipped component bundles per language |
 
-> **Library** · role: **substrate** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
+> **substrate** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
 
 ## Usage
 
