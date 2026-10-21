@@ -52,6 +52,77 @@ pub fn translate(lang: &str, s: &str) -> String {
     catalog(lang).remove(s).unwrap_or_else(|| s.to_string())
 }
 
+/// THE CATALOG KEY OF A RUNTIME MESSAGE TEMPLATE (a family's
+/// specs/msgs/messages.yaml `text`, `{name}` placeholders): the text
+/// itself when it has none, else a `re:` pattern — the literal text
+/// escaped, each placeholder a lazy group `(.*?)`, a repeated name a
+/// backreference. `None` for a template with nothing to translate (only
+/// placeholders and punctuation) or two placeholders side by side. The
+/// generator of the catalog entries (the i18n scripts) follows the same
+/// rule; the test below asserts every template of the fleet has its key.
+pub fn message_key(text: &str) -> Option<String> {
+    let t = text.trim();
+    // the placeholders: (start, end, name)
+    let mut ph: Vec<(usize, usize, &str)> = Vec::new();
+    let b = t.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'{' {
+            if let Some(j) = t[i + 1..].find('}') {
+                let name = &t[i + 1..i + 1 + j];
+                let ok = !name.is_empty()
+                    && name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_')
+                    && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
+                if ok {
+                    ph.push((i, i + 2 + j, name));
+                    i += 2 + j;
+                    continue;
+                }
+            }
+        }
+        i += 1;
+    }
+    let mut lit = String::new();
+    let mut pos = 0;
+    for (s, e, _) in &ph {
+        lit.push_str(&t[pos..*s]);
+        pos = *e;
+    }
+    lit.push_str(&t[pos..]);
+    let letters2 = lit.split(|c: char| !c.is_alphabetic()).any(|w| w.chars().count() >= 2);
+    if !letters2 || t.contains("}{") {
+        return None;
+    }
+    if ph.is_empty() {
+        return Some(t.to_string());
+    }
+    let esc = |s: &str, out: &mut String| {
+        for c in s.chars() {
+            if "\\.^$|?*+()[]{}".contains(c) {
+                out.push('\\');
+            }
+            out.push(c);
+        }
+    };
+    let mut out = String::from("re:^");
+    let mut seen: Vec<&str> = Vec::new();
+    let mut pos = 0;
+    for (s, e, name) in &ph {
+        esc(&t[pos..*s], &mut out);
+        match seen.iter().position(|n| n == name) {
+            Some(k) => out.push_str(&format!("\\{}", k + 1)),
+            None => {
+                seen.push(name);
+                out.push_str("(.*?)");
+            }
+        }
+        pos = *e;
+    }
+    esc(&t[pos..], &mut out);
+    out.push('$');
+    Some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -120,5 +191,55 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// EVERY RUNTIME MESSAGE OF THE FLEET HAS ITS ENTRY: each template of
+    /// every family's specs/msgs/messages.yaml (the fleet checkout beside
+    /// this repo) has its key in the catalogs — a new template shows up
+    /// here as a gap until the i18n scripts have added it. Skipped where
+    /// the repo stands alone.
+    #[test]
+    fn every_fleet_message_template_has_an_entry() {
+        let fleet = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let Ok(rd) = std::fs::read_dir(&fleet) else { return };
+        let de = catalog("de");
+        let mut files = 0;
+        let mut missing: Vec<String> = Vec::new();
+        let mut dirs: Vec<_> = rd.flatten().map(|e| e.path()).collect();
+        dirs.sort();
+        for d in dirs {
+            let p = d.join("specs/msgs/messages.yaml");
+            let Ok(text) = std::fs::read_to_string(&p) else { continue };
+            if !d.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ao-")) {
+                continue;
+            }
+            files += 1;
+            let v: serde_yaml::Value = serde_yaml::from_str(&text).unwrap_or(serde_yaml::Value::Null);
+            let Some(msgs) = v.get("messages").and_then(|m| m.as_mapping()) else { continue };
+            for (num, m) in msgs {
+                let Some(t) = m.get("text").and_then(|t| t.as_str()) else { continue };
+                if let Some(k) = message_key(t) {
+                    if !de.contains_key(&k) {
+                        missing.push(format!("{}#{}: {t}", d.display(), serde_yaml::to_string(num).unwrap_or_default().trim()));
+                    }
+                }
+            }
+        }
+        if files == 0 {
+            return;
+        }
+        assert!(missing.is_empty(), "{} template(s) without a catalog entry, e.g. {:?}", missing.len(), &missing[..missing.len().min(5)]);
+    }
+
+    #[test]
+    fn message_keys() {
+        assert_eq!(message_key("ran without a login").as_deref(), Some("ran without a login"));
+        assert_eq!(message_key("started for {source}").as_deref(), Some("re:^started for (.*?)$"));
+        assert_eq!(
+            message_key("{kind} {code} has a {link} (one {link} per {kind})").as_deref(),
+            Some("re:^(.*?) (.*?) has a (.*?) \\(one \\3 per \\1\\)$")
+        );
+        assert_eq!(message_key("{line}"), None);
+        assert_eq!(message_key("{a}{b} waits"), None);
     }
 }
