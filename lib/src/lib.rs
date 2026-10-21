@@ -75,6 +75,50 @@ mod tests {
     fn all_catalogs_parse() {
         for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
             assert!(!catalog(l).is_empty(), "{l} catalog empty");
+            // the YAML parses as a whole (catalog() falls back to empty)
+            let raw = match l { "de" => DE, "fr" => FR, "es" => ES, "it" => IT, "pl" => PL, "pt" => PT, _ => ZH };
+            if let Err(e) = serde_yaml::from_str::<HashMap<String, String>>(raw) {
+                panic!("{l} catalog does not parse: {e}");
+            }
+        }
+    }
+
+    /// EVERY LANGUAGE HAS EVERY KEY: a string added to one catalog and
+    /// not the others stays English in those languages — the key sets
+    /// are identical, the German one the reference.
+    #[test]
+    fn all_catalogs_have_the_same_keys() {
+        let mut de: Vec<String> = catalog("de").into_keys().collect();
+        de.sort();
+        // a catalog that does not parse reads as empty — never "the same keys"
+        assert!(de.len() > 100, "de catalog has {} entries", de.len());
+        for l in ["fr", "es", "it", "pl", "pt", "zh"] {
+            let mut k: Vec<String> = catalog(l).into_keys().collect();
+            k.sort();
+            let missing: Vec<&String> = de.iter().filter(|x| k.binary_search(x).is_err()).take(5).collect();
+            let extra: Vec<&String> = k.iter().filter(|x| de.binary_search(x).is_err()).take(5).collect();
+            assert!(missing.is_empty() && extra.is_empty(), "{l}: missing {missing:?}, extra {extra:?}");
+        }
+    }
+
+    /// A PATTERN's replacement uses only the groups its pattern has, and
+    /// every translation is non-empty.
+    #[test]
+    fn pattern_replacements_use_their_groups() {
+        for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
+            for (k, v) in catalog(l) {
+                assert!(!v.trim().is_empty(), "{l}: {k:?} has an empty translation");
+                let Some(re) = k.strip_prefix("re:") else { continue };
+                // capture groups: "(" not escaped and not "(?"
+                let b = re.as_bytes();
+                let groups = (0..b.len()).filter(|&i| b[i] == b'(' && (i == 0 || b[i - 1] != b'\\') && b.get(i + 1) != Some(&b'?')).count();
+                for (i, _) in v.match_indices('$') {
+                    let n: String = v[i + 1..].chars().take_while(|c| c.is_ascii_digit()).collect();
+                    if let Ok(n) = n.parse::<usize>() {
+                        assert!(n >= 1 && n <= groups, "{l}: {k:?} → {v:?} uses ${n} of {groups} group(s)");
+                    }
+                }
+            }
         }
     }
 }
