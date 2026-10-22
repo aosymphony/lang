@@ -3534,3 +3534,9 @@
 "re:^(.*?) removed the AI provider key (.*?) from (.*?)$": "$1 a retiré la clé de fournisseur IA $2 de $3"
 "re:^(.*?) set their AI provider account (.*?)$": "$1 a défini son compte de fournisseur IA $2"
 "re:^(.*?) removed their AI provider account (.*?)$": "$1 a retiré son compte de fournisseur IA $2"
+# runtime messages, 2026-10-22: wfen wl-launch (4006–4009)
+"re:^wl-launch daemon: no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "wl-launch daemon : aucun ordonnanceur wlen résident — wlen est lancé pour chaque étape à la place ($1) ; l'enregistrement de l'exécution indique wl_fallback"
+"re:^no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "aucun ordonnanceur wlen résident — wlen est lancé pour chaque étape à la place ($1) ; l'enregistrement de l'exécution indique wl_fallback"
+"re:^(.*?) is not daemon, spawn or default — the default is used$": "$1 n'est ni daemon, ni spawn, ni default — la valeur par défaut est utilisée"
+"re:^the run's steps need the workload engine wlen \\(every step is under its resource management\\) and it is not reachable: (.*?)$": "les étapes de l'exécution ont besoin du moteur de charge wlen (chaque étape relève de sa gestion des ressources) et il n'est pas joignable : $1"
+"re:^the setting (.*?) is retired — read as wl-launch (.*?); set (.*?) instead$": "le paramètre $1 est retiré — lu comme wl-launch $2 ; définissez $3 à la place"
