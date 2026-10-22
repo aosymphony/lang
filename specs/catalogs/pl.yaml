@@ -3540,3 +3540,8 @@
 "re:^(.*?) is not daemon, spawn or default — the default is used$": "$1 nie jest ani daemon, ani spawn, ani default — używana jest wartość domyślna"
 "re:^the default workload engine wlen, part of every install, does not run here: (.*?) — the install is broken; reinstall$": "domyślny silnik obciążeń wlen, część każdej instalacji, nie działa tutaj: $1 — instalacja jest uszkodzona; zainstaluj ponownie"
 "re:^the setting (.*?) is retired — read as wl-launch (.*?); set (.*?) instead$": "ustawienie $1 jest wycofane — odczytane jako wl-launch $2; ustaw zamiast tego $3"
+"re:^(.*?) is not yes, no, auto or default — read as default \\(the fleet default; automatic out of the box: fast unless a step needs the scheduler\\)$": "$1 nie jest ani yes, no, auto, ani default — odczytano jako default (domyślna wartość floty; fabrycznie automatycznie: szybko, chyba że krok potrzebuje harmonogramu)"
+"re:^the node stays overloaded \\((.*?)\\) — waited (.*?)s, the most wlen\\.fast\\.max-wait allows \\((.*?)s\\); running (.*?) anyway$": "węzeł pozostaje przeciążony ($1) — czekano $2 s, tyle, ile pozwala wlen.fast.max-wait ($3 s); $4 zostaje mimo to uruchomione"
+"re:^(.*?) waited (.*?)s for the node \\((.*?); sampled by (.*?)\\)$": "$1 czekało na węzeł $2 s ($3; zmierzone przez $4)"
+"re:^the fast run refused — (.*?)$": "szybkie uruchomienie odrzucone — $1"
+"re:^(.*?)=(.*?) is no number — its default holds$": "$1=$2 nie jest liczbą — obowiązuje jego wartość domyślna"
