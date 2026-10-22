@@ -3538,5 +3538,5 @@
 "re:^wl-launch daemon: no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "wl-launch daemon: nenhum agendador wlen residente — em vez disso, o wlen é iniciado para cada passo ($1); o registo da execução indica wl_fallback"
 "re:^no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "nenhum agendador wlen residente — em vez disso, o wlen é iniciado para cada passo ($1); o registo da execução indica wl_fallback"
 "re:^(.*?) is not daemon, spawn or default — the default is used$": "$1 não é daemon, spawn nem default — é usado o valor predefinido"
-"re:^the run's steps need the workload engine wlen \\(every step is under its resource management\\) and it is not reachable: (.*?)$": "os passos da execução precisam do motor de cargas wlen (cada passo está sob a sua gestão de recursos) e não está acessível: $1"
+"re:^the default workload engine wlen, part of every install, does not run here: (.*?) — the install is broken; reinstall$": "o motor de cargas predefinido wlen, parte de toda instalação, não executa aqui: $1 — a instalação está danificada; reinstale"
 "re:^the setting (.*?) is retired — read as wl-launch (.*?); set (.*?) instead$": "a definição $1 foi retirada — lida como wl-launch $2; defina $3 em vez disso"

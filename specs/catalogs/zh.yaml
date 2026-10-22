@@ -3541,5 +3541,5 @@
 "re:^wl-launch daemon: no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "wl-launch daemon：没有常驻的 wlen 调度器 — 改为每个步骤都启动 wlen（$1）；运行记录标注 wl_fallback"
 "re:^no resident wlen scheduler — wlen is spawned for every step instead \\((.*?)\\); the run record says wl_fallback$": "没有常驻的 wlen 调度器 — 改为每个步骤都启动 wlen（$1）；运行记录标注 wl_fallback"
 "re:^(.*?) is not daemon, spawn or default — the default is used$": "$1 不是 daemon、spawn 或 default — 使用默认值"
-"re:^the run's steps need the workload engine wlen \\(every step is under its resource management\\) and it is not reachable: (.*?)$": "此运行的步骤需要工作负载引擎 wlen（每个步骤都在其资源管理之下），但它无法访问：$1"
+"re:^the default workload engine wlen, part of every install, does not run here: (.*?) — the install is broken; reinstall$": "默认工作负载引擎 wlen 是每个安装的一部分，但在此无法运行：$1 — 安装已损坏；请重新安装"
 "re:^the setting (.*?) is retired — read as wl-launch (.*?); set (.*?) instead$": "设置 $1 已停用 — 按 wl-launch $2 读取；请改为设置 $3"
