@@ -3545,3 +3545,8 @@
 "re:^(.*?)=(.*?) is no number — its default holds$": "$1=$2 no es un número — rige su valor predeterminado"
 "re:^the node is overloaded \\((.*?)\\) — (.*?) waits up to (.*?)s \\(wlen\\.fast\\.max-wait\\) for it, then runs anyway$": "el nodo está sobrecargado ($1) — $2 lo espera hasta $3 s (wlen.fast.max-wait) y luego se ejecuta de todos modos"
 "re:^(.*?) waited (.*?)s for the node \\((.*?); sampled by (.*?)\\) — (.*?)$": "$1 esperó $2 s al nodo ($3; medido por $4) — $5"
+# runtime messages, 2026-10-23: the parameter policy (8001 E no policy stored, 8002 E needed parameters, 8003 W override) of every CLI family
+"re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 policy set --name <policy> --command <command> …` stores one$": "no hay ninguna política guardada para $1 (en $2) — `aoex $1 policy set --name <policy> --command <command> …` guarda una"
+"re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "faltan parámetros necesarios: $1 — $2"
+"re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1: el valor $2 de la política $3 se sustituye por $4 (dado en la llamada)"
+"re:^set the (.*?) policy (.*?) as version (.*?)$": "política $1 $2 establecida como versión $3"
