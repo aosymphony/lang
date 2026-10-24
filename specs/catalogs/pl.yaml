@@ -3173,7 +3173,7 @@
 "--mode delta with no previous package in the chain — a full pack (every path new)": "--mode delta bez poprzedniego pakietu w łańcuchu — pełny pack (każda ścieżka nowa)"
 "re:^(.*?) added, (.*?) changed, (.*?) deleted, (.*?) unchanged$": "dodane $1, zmienione $2, usunięte $3, niezmienione $4"
 "re:^(.*?) candidate\\(s\\) across (.*?) unit\\(s\\); unit bytes = (.*?)$": "kandydaci $1 w jednostkach $2; bajty jednostki = $3"
-"re:^package (.*?) minted; routing index written with (.*?) live path\\(s\\)$": "pakiet $1 nadany; indeks routingu zapisany z żywymi ścieżkami: $2"
+"re:^package (.*?) minted; location index written with (.*?) live path\\(s\\)$": "pakiet $1 nadany; indeks lokalizacji zapisany z żywymi ścieżkami: $2"
 "re:^(.*?) path\\(s\\) could not be crawled — recorded in files-locked, NOT treated as deleted$": "ścieżek, których nie dało się scrawlować: $1 — zapisano w files-locked, NIE traktowane jako usunięte"
 "re:^releasing the previous snapshot (.*?) failed: (.*?) — release it manually$": "zwolnienie poprzedniej migawki $1 nie powiodło się: $2 — zwolnij ją ręcznie"
 "re:^(.*?) — release it manually$": "$1 — zwolnij ją ręcznie"

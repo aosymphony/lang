@@ -3176,7 +3176,7 @@
 "--mode delta with no previous package in the chain — a full pack (every path new)": "--mode delta 但链中没有前一个包 — 执行全量 pack（每个路径都是新的）"
 "re:^(.*?) added, (.*?) changed, (.*?) deleted, (.*?) unchanged$": "新增 $1，更改 $2，删除 $3，未更改 $4"
 "re:^(.*?) candidate\\(s\\) across (.*?) unit\\(s\\); unit bytes = (.*?)$": "$1 个候选项分布在 $2 个单元；单元字节数 = $3"
-"re:^package (.*?) minted; routing index written with (.*?) live path\\(s\\)$": "包 $1 已铸造；路由索引已写入，含 $2 个实时路径"
+"re:^package (.*?) minted; location index written with (.*?) live path\\(s\\)$": "包 $1 已铸造；位置索引已写入，含 $2 个实时路径"
 "re:^(.*?) path\\(s\\) could not be crawled — recorded in files-locked, NOT treated as deleted$": "$1 个路径无法爬取 — 记录在 files-locked 中，不视为已删除"
 "re:^releasing the previous snapshot (.*?) failed: (.*?) — release it manually$": "释放前一个快照 $1 失败：$2 — 请手动释放"
 "re:^(.*?) — release it manually$": "$1 — 请手动释放"

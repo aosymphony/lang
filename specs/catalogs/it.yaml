@@ -3173,7 +3173,7 @@
 "--mode delta with no previous package in the chain — a full pack (every path new)": "--mode delta senza pacchetto precedente nella catena — un pack completo (ogni percorso nuovo)"
 "re:^(.*?) added, (.*?) changed, (.*?) deleted, (.*?) unchanged$": "$1 aggiunti, $2 modificati, $3 eliminati, $4 invariati"
 "re:^(.*?) candidate\\(s\\) across (.*?) unit\\(s\\); unit bytes = (.*?)$": "$1 candidati su $2 unità; byte per unità = $3"
-"re:^package (.*?) minted; routing index written with (.*?) live path\\(s\\)$": "pacchetto $1 generato; indice di instradamento scritto con $2 percorsi live"
+"re:^package (.*?) minted; location index written with (.*?) live path\\(s\\)$": "pacchetto $1 generato; indice delle posizioni scritto con $2 percorsi live"
 "re:^(.*?) path\\(s\\) could not be crawled — recorded in files-locked, NOT treated as deleted$": "$1 percorsi non hanno potuto essere sottoposti a crawl — registrati in files-locked, NON considerati eliminati"
 "re:^releasing the previous snapshot (.*?) failed: (.*?) — release it manually$": "rilascio dello snapshot precedente $1 non riuscito: $2 — rilascialo manualmente"
 "re:^(.*?) — release it manually$": "$1 — rilascialo manualmente"
