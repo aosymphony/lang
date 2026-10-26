@@ -3542,3 +3542,109 @@
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "缺少必需的参数：$1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1：策略 $3 的值 $2 被 $4 覆盖（调用时给出）"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "已将 $1 策略 $2 设为版本 $3"
+# runtime messages, 2026-10-26: 45 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# ASIF8004E (+35 more: ASIP8004E, ASPH8004E, CFGS8004E …)
+"re:^`policy define` is gone — `policy set` defines a policy: (.*?)$": "`policy define` 已不存在 — `policy set` 定义了一项策略：$1"
+# CTNR0004E
+"re:^`(.*?)` is `(.*?)` now: aoex (.*?) …$": "`$1` 现为 `$2`：aoex $3 …"
+# MONI0201I
+"re:^daemon (.*?): (.*?) by (.*?) — (.*?) \\(ran: (.*?)\\)$": "daemon $1：$2，按 $3 — $4（已运行：$5）"
+# MONI0202E
+"re:^daemon (.*?): the (.*?) failed — (.*?)$": "daemon $1：$2 失败 — $3"
+# MONI0203E
+"re:^daemon (.*?): the (.*?) is refused — (.*?); a system unit needs root or sudo without a password: run instead `(.*?)`$": "daemon $1：$2 被拒绝 — $3；系统单位需要 root 或无需密码的 sudo：请改为运行 `$4`"
+# MONI0204W
+"re:^daemon (.*?): (.*?) asked \\(ran: (.*?)\\), but it is (.*?) after (.*?) s — see `aoex moni daemon status \\1`$": "daemon $1：已请求 $2（已运行：$3），但 $5 秒后其状态为 $4 — 参见 `aoex moni daemon status $1`"
+# MONI0205E
+"re:^no AO daemon (.*?) on this host — `aoex moni daemon list` names them \\(`--all` also the shipped units not installed\\)$": "此主机上没有 AO daemon $1 — `aoex moni daemon list` 列出它们（`--all` 还包括未安装的附带单位）"
+# MONI0207E
+"re:^daemon (.*?): no (.*?) from here — (.*?)$": "daemon $1：无法从此处执行 $2 — $3"
+# PKMG5021I
+"re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?), initialised — no package yet; its first package binds its source$": "$1 是位于 $4 的链 $2（$3），已初始化 — 尚无包；其第一个包将绑定其源"
+# PKMG5022E
+"re:^no chain at (.*?) — `aoex pkmg chain init --source \\1` creates it$": "$1 处没有链 — `aoex pkmg chain init --source $1` 会创建它"
+# PKMG5023E
+"re:^(.*?) holds (.*?) package\\(s\\) but no chain\\.meta — a chain from before the marker: adopt it once with `aoex pkcm adopt \\1`$": "$1 含有 $2 个包，但没有 chain.meta — 这是标记出现之前的链：请用 `aoex pkcm adopt $1` 采纳一次"
+# PKMG5024E
+"re:^(.*?) is a store holding (.*?) chain\\(s\\) \\((.*?)\\), not a chain — name one: \\1/<name>$": "$1 是一个存储，含 $2 条链（$3），而不是链 — 请指定其一：$1/<name>"
+# PKMG5025E
+"re:^(.*?) is not a chain: (.*?)$": "$1 不是链：$2"
+# PKMG5026W
+"re:^(.*?) is an object chain — not verified here \\(reading it means staging it; pack's stages stage it and check it there\\)$": "$1 是对象链 — 此处不验证（读取它意味着暂存；pack 的各步骤会暂存并在那里检查）"
+# PKMG5027S
+"re:^created chain (.*?) \\((.*?)\\) at (.*?) for (.*?)$": "已为 $4 在 $3 创建链 $1（$2）"
+# PKMG5028E
+"re:^refused for (.*?) — nothing was created$": "对 $1 被拒绝 — 未创建任何内容"
+# PKMG5029E
+"re:^a delta extends a chain: there is no chain at (.*?) — run a full pack into it first$": "增量扩展链：$1 处没有链 — 请先对其执行全量 pack"
+# PROT3001I
+"re:^(.*?): (.*?) is clean — `(.*?)` exited (.*?)$": "$1：$2 正常 — `$3` 退出码 $4"
+# PROT3002W
+"re:^(.*?): (.*?) has issues — `(.*?)` exited (.*?); nothing was changed \\(read-only\\); `--repair` repairs it$": "$1：$2 有问题 — `$3` 退出码 $4；未更改任何内容（只读）；`--repair` 可修复它"
+# PROT3003I
+"re:^(.*?): (.*?) repaired — `(.*?)` exited (.*?)$": "$1：$2 已修复 — `$3` 退出码 $4"
+# PROT3004W
+"re:^(.*?): (.*?) still has issues after the repair — `(.*?)` exited (.*?); the checker's output says what is left$": "$1：修复后 $2 仍有问题 — `$3` 退出码 $4；检查器的输出说明剩余问题"
+# PROT3005W
+"re:^(.*?): the xfs log is dirty — `(.*?)` exited (.*?); mount and unmount the filesystem to replay the log, then check again \\(AO never zeroes a log: `xfs_repair -L` loses its transactions\\)$": "$1：xfs 日志为脏 — `$2` 退出码 $3；请挂载并卸载该文件系统以重放日志，然后再次检查（AO 从不清零日志：`xfs_repair -L` 会丢失其事务）"
+# PROT3010E
+"--type fs needs --target-fs: the block device, image file (`blk:<image>`) or mounted directory to check": "--type fs 需要 --target-fs：要检查的块设备、镜像文件（`blk:<image>`）或已挂载的目录"
+# PROT3011E
+"re:^(.*?) does not exist$": "$1 不存在"
+# PROT3012E
+"re:^(.*?) is a directory, not a filesystem — it lies on the (.*?) mounted at (.*?); a restored tree is checked against its package: `aoex pkmg verify --source <chain> --package-id <id> --target \\1` \\(or `aoex prot recovery verify`\\), the filesystem itself by its device or mount point$": "$1 是目录，不是文件系统 — 它位于挂载于 $3 的 $2 上；已恢复的目录树按其包检查：`aoex pkmg verify --source <chain> --package-id <id> --target $1`（或 `aoex prot recovery verify`），文件系统本身则按其设备或挂载点检查"
+# PROT3013E
+"re:^(.*?) is neither a block device, an image file nor a directory — nothing to check$": "$1 既不是块设备、镜像文件，也不是目录 — 无可检查的内容"
+# PROT3014E
+"re:^(.*?): no checker for (.*?) — `recover --type fs` checks ext2, ext3, ext4, xfs, btrfs, vfat and ntfs$": "$1：没有适用于 $2 的检查器 — `recover --type fs` 检查 ext2、ext3、ext4、xfs、btrfs、vfat 和 ntfs"
+# PROT3015E
+"re:^(.*?) is mounted \\((.*?) at (.*?)\\) — an offline check of a live filesystem reads a moving target: check the mount point instead \\(`aoex prot recover --type fs --target-fs \\3`\\) or unmount it first$": "$1 已挂载（$2，位于 $3）— 对在线文件系统做离线检查读取的是变动的目标：请改为检查挂载点（`aoex prot recover --type fs --target-fs $3`），或先卸载它"
+# PROT3016E
+"re:^(.*?) is a mounted (.*?) \\(device (.*?)\\) and \\2 has no online check — it needs the unmounted device: `(.*?)`$": "$1 是已挂载的 $2（设备 $3），而 $2 没有在线检查 — 它需要已卸载的设备：`$4`"
+# PROT3017E
+"re:^(.*?) is not installed — the (.*?) check needs it: install the (.*?) package$": "$1 未安装 — $2 检查需要它：请安装 $3 包"
+# PROT3018E
+"re:^(.*?): (.*?) needs root — run as root: `(.*?)` \\(AO never elevates itself\\)$": "$1：$2 需要 root — 请以 root 运行：`$3`（AO 从不自行提权）"
+# PROT3019E
+"re:^(.*?) is a mounted (.*?) \\(device (.*?)\\): a repair runs on the unmounted device — `(.*?)`$": "$1 是已挂载的 $2（设备 $3）：修复在已卸载的设备上运行 — `$4`"
+# PROT3020E
+"re:^(.*?): `btrfs check --repair` can damage a btrfs beyond repair \\(btrfs-progs: use it only on a developer's advice\\) — refused without --confirm; it would run `(.*?)`$": "$1：`btrfs check --repair` 可能使 btrfs 损坏到无法修复（btrfs-progs：仅在开发者建议下使用）— 没有 --confirm 则被拒绝；它将运行 `$2`"
+# USER1001I
+"re:^(.*?) account\\(s\\) recertified — access confirmed by (.*?): (.*?)$": "已重新认证 $1 个账户 — 访问已由 $2 确认：$3"
+# USER1002W
+"re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(set-roles, the GUI's account window\\)$": "$1 个账户：访问已被 $2 撤销：$3 — 仅作记录，每个角色保持不变，直至管理员更改（set-roles，GUI 的账户窗口）"
+# USER1011E
+"re:^no account (.*?) in the access review — `aoex user access review` lists them; nothing recorded$": "访问审阅中没有账户 $1 — `aoex user access review` 列出它们；无记录"
+# USER1012E
+"re:^a recertification needs an administrator: (.*?)$": "重新认证需要管理员：$1"
+# USER1013E
+"the access review lists no account — nothing to recertify": "访问审阅未列出任何账户 — 无需重新认证"
+# USER1014E
+"re:^the user store could not be read or written: (.*?)$": "无法读取或写入用户存储：$1"
+# WFEN4012E
+"re:^runner sap named by step (.*?) runs on the SAP interface ao-sapi, whose program is not here — (.*?)$": "步骤 $1 所指名的运行器 sap 在 SAP 接口 ao-sapi 上运行，而其程序不在此处 — $2"
+# WFEN4013E
+"re:^runner `(.*?)` named by step (.*?) is driven by the workflow engine's program aoex-wfen, which is not here — (.*?)$": "步骤 $2 所指名的运行器 `$1` 由工作流引擎的程序 aoex-wfen 驱动，而其不在此处 — $3"
+# WFEN0005I
+"re:^run (.*?) started — family (.*?), (.*?) step\\(s\\), user (.*?), engine (.*?)$": "运行 $1 已开始 — 家族 $2，$3 个步骤，用户 $4，引擎 $5"
+# WFEN0006S (+1 more: WLEN6002S)
+"re:^run (.*?) completed in (.*?) · (.*?) · (.*?)$": "运行 $1 已完成，已用时 $2 · $3 · $4"
+# WFEN0007W
+"re:^run (.*?) completed with warnings in (.*?) · (.*?) · (.*?) — (.*?)$": "运行 $1 已完成但有警告，已用时 $2 · $3 · $4 — $5"
+# WLEN6001I
+"re:^run (.*?) started — family (.*?), job (.*?), (.*?) task\\(s\\), user (.*?), engine (.*?)$": "运行 $1 已开始 — 家族 $2，作业 $3，$4 个任务，用户 $5，引擎 $6"
+# runtime messages, 2026-10-26: 3 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# PROT3021E
+"re:^(.*?) could not check (.*?) \\(exit (.*?)\\): (.*?)$": "$1 无法检查 $2（退出码 $3）：$4"
+# WFEN0008E (+1 more: WLEN6003E)
+"re:^run (.*?) failed after (.*?) · (.*?) · (.*?) — (.*?)$": "运行 $1 在 $2 后失败 · $3 · $4 — $5"
+# WFEN0009E
+"re:^run (.*?) aborted \\((.*?)\\) after (.*?) · (.*?) · (.*?)$": "运行 $1 已中止（$2），已用时 $3 · $4 · $5"
+# runtime messages, 2026-10-26: 2 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# WFEN9001I
+"re:^admitted for (.*?) \\((.*?)\\): (.*?) — rights table version (.*?)$": "已为 $1 准入（经由 $2）：$3 — 权限表版本 $4"
+# WFEN9002E
+"re:^access refused: (.*?)$": "访问被拒绝：$1"
+# runtime messages, 2026-10-26: 1 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# PKMG5020I
+"re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?) — (.*?) package\\(s\\), protects (.*?)$": "$1 是位于 $4 的链 $2（$3） — $5 个包，保护 $6"

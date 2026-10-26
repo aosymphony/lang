@@ -3539,3 +3539,107 @@
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "paramètre(s) requis manquant(s) : $1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1 : la valeur $2 de la politique $3 est remplacée par $4 (donnée à l'appel)"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "politique $1 $2 définie en version $3"
+# runtime messages, 2026-10-26: 49 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary 8c2dcf18c173) — the English template is the reference; review before release
+# ASIF8004E (+35 more: ASIP8004E, ASPH8004E, CFGS8004E …)
+"re:^`policy define` is gone — `policy set` defines a policy: (.*?)$": "`policy define` n’existe plus — `policy set` définit une politique : $1"
+# CTNR0004E
+"re:^`(.*?)` is `(.*?)` now: aoex (.*?) …$": "`$1` est désormais `$2` : aoex $3 …"
+# MONI0201I
+"re:^daemon (.*?): (.*?) by (.*?) — (.*?) \\(ran: (.*?)\\)$": "daemon $1 : $2 par $3 — $4 (exécuté : $5)"
+# MONI0202E
+"re:^daemon (.*?): the (.*?) failed — (.*?)$": "daemon $1 : l’action $2 a échoué — $3"
+# MONI0203E
+"re:^daemon (.*?): the (.*?) is refused — (.*?); a system unit needs root or sudo without a password: run instead `(.*?)`$": "daemon $1 : l’action $2 est refusée — $3 ; une unité système requiert root ou sudo sans mot de passe : lancez plutôt `$4`"
+# MONI0204W
+"re:^daemon (.*?): (.*?) asked \\(ran: (.*?)\\), but it is (.*?) after (.*?) s — see `aoex moni daemon status \\1`$": "daemon $1 : $2 demandé (exécuté : $3), mais l’état est $4 après $5 s — voir `aoex moni daemon status $1`"
+# MONI0205E
+"re:^no AO daemon (.*?) on this host — `aoex moni daemon list` names them \\(`--all` also the shipped units not installed\\)$": "aucun daemon AO $1 sur cet hôte — `aoex moni daemon list` les nomme (`--all` inclut aussi les unités livrées non installées)"
+# MONI0207E
+"re:^daemon (.*?): no (.*?) from here — (.*?)$": "daemon $1 : aucune action $2 possible d’ici — $3"
+# PKMG5020I
+"re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?) — (.*?) package\\(s\\), protects (.*?)$": "$1 est la chaîne $2 ($3) à $4 — $5 paquet(s), protège $6"
+# PKMG5021I
+"re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?), initialised — no package yet; its first package binds its source$": "$1 est la chaîne $2 ($3) à $4, initialisée — pas encore de paquet ; son premier paquet lie sa source"
+# PKMG5022E
+"re:^no chain at (.*?) — `aoex pkmg chain init --source \\1` creates it$": "aucune chaîne à $1 — `aoex pkmg chain init --source $1` la crée"
+# PKMG5023E
+"re:^(.*?) holds (.*?) package\\(s\\) but no chain\\.meta — a chain from before the marker: adopt it once with `aoex pkcm adopt \\1`$": "$1 contient $2 paquet(s) mais pas de chain.meta — une chaîne antérieure au marqueur : adoptez-la une fois avec `aoex pkcm adopt $1`"
+# PKMG5024E
+"re:^(.*?) is a store holding (.*?) chain\\(s\\) \\((.*?)\\), not a chain — name one: \\1/<name>$": "$1 est un stockage contenant $2 chaîne(s) ($3), pas une chaîne — nommez-en une : $1/<name>"
+# PKMG5025E
+"re:^(.*?) is not a chain: (.*?)$": "$1 n’est pas une chaîne : $2"
+# PKMG5026W
+"re:^(.*?) is an object chain — not verified here \\(reading it means staging it; pack's stages stage it and check it there\\)$": "$1 est une chaîne d’objets — non vérifiée ici (la lire suppose de la mettre à disposition ; les étapes de pack la mettent à disposition et la vérifient là)"
+# PKMG5027S
+"re:^created chain (.*?) \\((.*?)\\) at (.*?) for (.*?)$": "chaîne $1 ($2) créée à $3 pour $4"
+# PKMG5028E
+"re:^refused for (.*?) — nothing was created$": "refusé pour $1 — rien n’a été créé"
+# PKMG5029E
+"re:^a delta extends a chain: there is no chain at (.*?) — run a full pack into it first$": "un delta prolonge une chaîne : il n’y a pas de chaîne à $1 — exécutez d’abord un pack full dedans"
+# PROT3001I
+"re:^(.*?): (.*?) is clean — `(.*?)` exited (.*?)$": "$1 : $2 est sain — `$3` a terminé avec le code $4"
+# PROT3002W
+"re:^(.*?): (.*?) has issues — `(.*?)` exited (.*?); nothing was changed \\(read-only\\); `--repair` repairs it$": "$1 : $2 présente des problèmes — `$3` a terminé avec le code $4 ; rien n’a été modifié (lecture seule) ; `--repair` le répare"
+# PROT3003I
+"re:^(.*?): (.*?) repaired — `(.*?)` exited (.*?)$": "$1 : $2 réparé — `$3` a terminé avec le code $4"
+# PROT3004W
+"re:^(.*?): (.*?) still has issues after the repair — `(.*?)` exited (.*?); the checker's output says what is left$": "$1 : $2 présente encore des problèmes après la réparation — `$3` a terminé avec le code $4 ; la sortie du vérificateur indique ce qui reste"
+# PROT3005W
+"re:^(.*?): the xfs log is dirty — `(.*?)` exited (.*?); mount and unmount the filesystem to replay the log, then check again \\(AO never zeroes a log: `xfs_repair -L` loses its transactions\\)$": "$1 : le journal xfs est sale — `$2` a terminé avec le code $3 ; montez puis démontez le système de fichiers pour rejouer le journal, puis vérifiez à nouveau (AO ne met jamais un journal à zéro : `xfs_repair -L` perd ses transactions)"
+# PROT3011E
+"re:^(.*?) does not exist$": "$1 n’existe pas"
+# PROT3012E
+"re:^(.*?) is a directory, not a filesystem — it lies on the (.*?) mounted at (.*?); a restored tree is checked against its package: `aoex pkmg verify --source <chain> --package-id <id> --target \\1` \\(or `aoex prot recovery verify`\\), the filesystem itself by its device or mount point$": "$1 est un répertoire, pas un système de fichiers — il se trouve sur le $2 monté à $3 ; une arborescence restaurée se vérifie par rapport à son paquet : `aoex pkmg verify --source <chain> --package-id <id> --target $1` (ou `aoex prot recovery verify`), le système de fichiers lui-même par son périphérique ou son point de montage"
+# PROT3013E
+"re:^(.*?) is neither a block device, an image file nor a directory — nothing to check$": "$1 n’est ni un périphérique bloc, ni un fichier image, ni un répertoire — rien à vérifier"
+# PROT3014E
+"re:^(.*?): no checker for (.*?) — `recover --type fs` checks ext2, ext3, ext4, xfs, btrfs, vfat and ntfs$": "$1 : aucun vérificateur pour $2 — `recover --type fs` vérifie ext2, ext3, ext4, xfs, btrfs, vfat et ntfs"
+# PROT3015E
+"re:^(.*?) is mounted \\((.*?) at (.*?)\\) — an offline check of a live filesystem reads a moving target: check the mount point instead \\(`aoex prot recover --type fs --target-fs \\3`\\) or unmount it first$": "$1 est monté ($2 à $3) — une vérification hors ligne d’un système de fichiers actif lit une cible mouvante : vérifiez plutôt le point de montage (`aoex prot recover --type fs --target-fs $3`) ou démontez-le d’abord"
+# PROT3016E
+"re:^(.*?) is a mounted (.*?) \\(device (.*?)\\) and \\2 has no online check — it needs the unmounted device: `(.*?)`$": "$1 est un $2 monté (périphérique $3) et $2 n’a pas de vérification en ligne — il requiert le périphérique démonté : `$4`"
+# PROT3017E
+"re:^(.*?) is not installed — the (.*?) check needs it: install the (.*?) package$": "$1 n’est pas installé — la vérification $2 le requiert : installez le paquet $3"
+# PROT3018E
+"re:^(.*?): (.*?) needs root — run as root: `(.*?)` \\(AO never elevates itself\\)$": "$1 : $2 requiert root — lancez en tant que root : `$3` (AO ne s’élève jamais lui-même)"
+# PROT3019E
+"re:^(.*?) is a mounted (.*?) \\(device (.*?)\\): a repair runs on the unmounted device — `(.*?)`$": "$1 est un $2 monté (périphérique $3) : une réparation s’exécute sur le périphérique démonté — `$4`"
+# PROT3020E
+"re:^(.*?): `btrfs check --repair` can damage a btrfs beyond repair \\(btrfs-progs: use it only on a developer's advice\\) — refused without --confirm; it would run `(.*?)`$": "$1 : `btrfs check --repair` peut endommager un btrfs de façon irréparable (btrfs-progs : ne l’utilisez que sur conseil d’un développeur) — refusé sans --confirm ; il exécuterait `$2`"
+# PROT3021E
+"re:^(.*?) could not check (.*?) \\(exit (.*?)\\): (.*?)$": "$1 n’a pas pu vérifier $2 (exit $3) : $4"
+# USER1001I
+"re:^(.*?) account\\(s\\) recertified — access confirmed by (.*?): (.*?)$": "$1 compte(s) recertifié(s) — accès confirmé par $2 : $3"
+# USER1002W
+"re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(set-roles, the GUI's account window\\)$": "$1 compte(s) : accès RETIRÉ par $2 : $3 — simplement enregistré, chaque rôle reste jusqu’à ce qu’un administrateur le modifie (set-roles, la fenêtre des comptes de la GUI)"
+# USER1011E
+"re:^no account (.*?) in the access review — `aoex user access review` lists them; nothing recorded$": "aucun compte $1 dans la revue des accès — `aoex user access review` les liste ; rien d’enregistré"
+# USER1012E
+"re:^a recertification needs an administrator: (.*?)$": "une recertification requiert un administrateur : $1"
+# USER1013E
+"the access review lists no account — nothing to recertify": "la revue des accès ne liste aucun compte — rien à recertifier"
+# USER1014E
+"re:^the user store could not be read or written: (.*?)$": "le stockage des utilisateurs n’a pas pu être lu ou écrit : $1"
+# WFEN4012E
+"re:^runner sap named by step (.*?) runs on the SAP interface ao-sapi, whose program is not here — (.*?)$": "le runner sap nommé par l’étape $1 s’exécute sur l’interface SAP ao-sapi, dont le programme n’est pas présent — $2"
+# WFEN4013E
+"re:^runner `(.*?)` named by step (.*?) is driven by the workflow engine's program aoex-wfen, which is not here — (.*?)$": "le runner `$1` nommé par l’étape $2 est piloté par le programme aoex-wfen du moteur de workflow, qui n’est pas présent — $3"
+# WFEN0005I
+"re:^run (.*?) started — family (.*?), (.*?) step\\(s\\), user (.*?), engine (.*?)$": "run $1 démarré — famille $2, $3 étape(s), utilisateur $4, moteur $5"
+# WFEN0006S (+1 more: WLEN6002S)
+"re:^run (.*?) completed in (.*?) · (.*?) · (.*?)$": "run $1 terminé en $2 · $3 · $4"
+# WFEN0007W
+"re:^run (.*?) completed with warnings in (.*?) · (.*?) · (.*?) — (.*?)$": "run $1 terminé avec avertissements en $2 · $3 · $4 — $5"
+# WFEN0008E (+1 more: WLEN6003E)
+"re:^run (.*?) failed after (.*?) · (.*?) · (.*?) — (.*?)$": "run $1 échoué après $2 · $3 · $4 — $5"
+# WFEN0009E
+"re:^run (.*?) aborted \\((.*?)\\) after (.*?) · (.*?) · (.*?)$": "run $1 abandonné ($2) après $3 · $4 · $5"
+# WLEN6001I
+"re:^run (.*?) started — family (.*?), job (.*?), (.*?) task\\(s\\), user (.*?), engine (.*?)$": "run $1 démarré — famille $2, job $3, $4 tâche(s), utilisateur $5, moteur $6"
+# runtime messages, 2026-10-26: 3 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary 8c2dcf18c173) — the English template is the reference; review before release
+# PROT3010E
+"--type fs needs --target-fs: the block device, image file (`blk:<image>`) or mounted directory to check": "--type fs requiert --target-fs : le périphérique bloc, le fichier image (`blk:<image>`) ou le répertoire monté à vérifier"
+# WFEN9001I
+"re:^admitted for (.*?) \\((.*?)\\): (.*?) — rights table version (.*?)$": "admis pour $1 (via $2) : $3 — table des droits version $4"
+# WFEN9002E
+"re:^access refused: (.*?)$": "accès refusé : $1"
