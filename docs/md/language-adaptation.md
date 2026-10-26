@@ -1,0 +1,172 @@
+---
+kind: operations
+---
+
+# Language adaptation
+
+## Ship English, adapt on site — what it costs, how to run it, how it gets better
+
+*Consumers: operators, integrators, product management*
+
+**aomation GmbH — October 2026**
+
+## The delivery model
+
+AO ships **English**. Every other language is an **adaptation** an
+installation runs for itself, with its own translation-engine key
+(user-ruled 2026-10-26: "it might be practical to deliver only the
+english version, and when a customer wants the chinese or german version
+he can run the language adaptation").
+
+- **Any language**, not a fixed list: a customer adds `tr`, `nl`,
+  `pt-br` … — a language is a code (`tr`, `pt-br`, `zh-hant`) and a
+  local catalogue file.
+- The seven languages ao-lang carries today (de es fr it pl pt zh) stay
+  in the checkout as the **shipped catalogues** for development; a
+  build embeds them.
+- The **engine** is `claude` or `deepl` — the docs translator's engines.
+  The keys stay in AO's config folder — `$AO_HOME/config/ai/keys.env`
+  (Claude) and `$AO_HOME/config/docs/deepl.env` (DeepL) — never in
+  `~/.config`, never in a catalogue.
+
+## The layers
+
+Every text of every language comes from the highest layer that has it:
+
+| layer | where | written by | served |
+|---|---|---|---|
+| **shipped** | embedded in the build (`lang-lib`), or `ao-lang/specs/catalogs/<lang>.yaml` of a checkout | development | always |
+| **local** (machine) | `$AO_DATA/lang/<lang>.yaml` | the translator on site (the adaptation) | always |
+| **improvement** | `$AO_DATA/lang/improve/<lang>.yaml` | people: an edit, an accepted suggestion, an approval | when *reviewed* or *approved* |
+
+`lang_lib::catalog()` reads all three — the local overlay over the
+embedded catalogue, the improvement layer over both — so the GUI's live
+translation (`/api/v1/lang/<lang>`) and every other reader see an
+adaptation without a rebuild. `AO_LANG_OVERLAY` names another overlay
+directory than `$AO_DATA/lang`.
+
+A **re-run of the machine adaptation never touches the improvement
+layer**: the translator writes the local layer, people write the
+improvement layer. In a checkout an improved entry can be **promoted**
+into the shipped catalogue.
+
+Documents follow the same rule: a twin is `docs/i18n/<lang>/…` in a
+checkout, or `$AO_DATA/lang/docs/<family>/<lang>/…` on an installation;
+the documents window serves whichever exists.
+
+## Every entry knows its state
+
+| state | meaning |
+|---|---|
+| shipped | the catalogue the build carries |
+| machine | the installation's machine translation |
+| suggested | a proposal (a reader's "this reads wrong", an AI review) — not served until reviewed |
+| reviewed | a person wrote or accepted it |
+| approved | a second person approved it (the `approve` permission — the `approver` role; never the author's own text when the estate has accounts) |
+
+Each improvement entry records its author, its date, the text it
+improved on (the window shows the difference) and who approved it.
+
+## The quality checks
+
+Cheap and automatic, on every translation, shown in the window:
+
+- **placeholders** — a message's `{name}` placeholders survive (`$1`,
+  `$2` … in a pattern's value); a value that drops one is refused before
+  it is written;
+- **markup** — code marks, bold marks and tags as many as in English;
+- **terminology** — the fleet's terms (run, chain, package, policy …)
+  as the glossary says: the docs translator's curated `terms.<lang>` and
+  every approved term of the improvement layer;
+- **consistency** — the same English, translated the same way;
+- **length / usability** — a GUI text that grows past where it is shown
+  (a button, a column head), a message that is not one line;
+- **untranslated and wrong script** — English left in place, a Chinese
+  text without Chinese characters, CJK where it does not belong.
+
+The **score** of a language and kind is *coverage × clean*: the share of
+texts present, times the share of those without a finding. The window
+shows it beside the share shipped · machine · suggested · reviewed ·
+approved.
+
+## What it costs
+
+The window's **$** panel and `GET /api/v1/translations/costs?lang=<code>`
+count what is missing and price it with the docs translator's price table
+(`ao-docs/site/docs.yaml` `translate.prices`; check the pricing pages
+before deciding). For a language **not here yet**, that is the whole
+fleet:
+
+Adding one language (`tr`) to the whole fleet, as the window counted it
+on 2026-10-26 (prices as of 2026-10-19, USD, Claude = claude-sonnet-5-5
+over Message Batches):
+
+| part | entries / pages | characters | claude | deepl |
+|---|---|---|---|---|
+| messages (unique templates) | 572 | 35,945 | $0.16 | $0.90 |
+| GUI texts | 2,363 | 147,552 | $0.67 | $3.69 |
+| **messages + GUI texts** | **2,935** | **183,497** | **$0.83** | **$4.59** |
+| documents (README + docs/md of every family) | 429 pages | 8,137,353 | $27.14 | $203.43 |
+| **everything** | | **8,320,850** | **$27.98** | **$208.02** |
+
+The documents' figure counts the pages' whole bytes; the translator never
+sends code blocks, links, paths or front matter, so what it sends is less.
+DeepL's figure is its usage price only (plus the plan's base fee). The
+**language of the product** — messages and GUI texts — costs about one
+US dollar per language with Claude; the documents are where the cost is,
+and they can be adapted per family (`--only`) as a customer needs them.
+
+The translation memory sends nothing it has translated before, so a
+re-run after a release costs only what changed; each applied run's
+actual characters and cost are kept in `$AO_DATA/lang/costs.jsonl` and
+listed in the window.
+
+## How to run it
+
+**In the window** (Configs → message catalogue, `/chains?go=msgcat`):
+
+1. **$** → type the code (`tr`) → *≈ cost*, then *＋ add the language*.
+2. **⚖** → a set (`all` is one; define others, e.g. `eu: [de, fr, it, pl, pt, es]`)
+   and a rule `english → tr` (or a set), kind messages · GUI texts ·
+   documents · all, family all or one, engine claude or deepl → *save*.
+3. **≈** on the rule: the estimate — the window's own and the
+   translator's `--estimate` — then *confirm and run*: a recorded run in
+   the runs window; the table refreshes when it ends.
+4. Review: pick the language in the **language** head, *state:
+   suggested / unreviewed / findings*, ▸ a row — edit, accept, reject,
+   approve; bulk acts on everything shown.
+
+**On the command line** (the docs translator, ao-docs):
+
+```
+aoex docs translate --messages --lang tr --engine claude --estimate
+aoex docs translate --messages --lang tr --engine claude --yes
+aoex docs translate --lang tr --only ao-wfen --estimate      # documents
+```
+
+The rules and sets the window writes live beside the catalogues —
+`specs/catalogs/translation-rules.yaml` and `language-sets.yaml` of the
+ao-lang checkout, or `$AO_DATA/lang/` on an installation — so the
+translator reads the same ones.
+
+## What is not built yet
+
+- the translator's message mode (`--messages`) is on the ao-docs branch
+  `message-catalog-translate`; until it lands the window marks applying
+  a message rule *pending*;
+- GUI texts have no translator mode; they are edited and reviewed in the
+  window;
+- the documents translator writes twins into the checkouts on a
+  `translate/` branch — writing local twins (`$AO_DATA/lang/docs/…`) needs
+  its output option;
+- the **AI review pass** (a second model scoring accuracy, fluency and
+  fit, proposing a better text with its reason, back-translation as a
+  check) needs a review mode of the translator; its proposals will land
+  as suggestions;
+- a reader's "this reads wrong" from anywhere in the GUI: the API
+  (`POST /api/v1/translations/suggest`) and the window's 💬 exist, the
+  in-place hover action does not yet;
+- help and man pages, card descriptions, the parameter vocabulary,
+  settings, catalogue and scenario texts are listed read-only — they have
+  no localisation path yet (catalogue keys + gen-man per language + the
+  router's `--help` per `AO_LANG` would make them one).

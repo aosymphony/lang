@@ -14,9 +14,17 @@
 //! - pre-translated component bundles are the second delivery mode
 //!   the seam allows (follow-up).
 //!
-//! Embedded at build time — no runtime file dependency.
+//! Embedded at build time — no runtime file dependency for the shipped
+//! languages. THE LOCAL OVERLAY (user-ruled 2026-10-26: "deliver only the
+//! english version … when a customer want to have the chinese or german
+//! version he can run the language adaptation"): an installation adds or
+//! corrects entries in `$AO_DATA/lang/<code>.yaml` (`AO_LANG_OVERLAY` names
+//! another directory), read on top of the embedded catalogue — the overlay
+//! wins — and a language the build does not ship (`tr`, …) is one whose
+//! overlay file exists. See docs/md/language-adaptation.md.
 
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 
 const DE: &str = include_str!("../../specs/catalogs/de.yaml");
 const FR: &str = include_str!("../../specs/catalogs/fr.yaml");
@@ -31,9 +39,94 @@ pub fn languages() -> &'static [&'static str] {
     &["en", "de", "fr", "es", "it", "pl", "pt", "zh"]
 }
 
-/// The full catalog for a language — English→translated map.
-/// `en` (the source language) and unknown codes yield an empty map.
-pub fn catalog(lang: &str) -> HashMap<String, String> {
+/// THE LOCAL OVERLAY'S DIRECTORY: `$AO_LANG_OVERLAY`, else
+/// `$AO_DATA/lang` (`/data/ao/lang` without AO_DATA, the fleet's default).
+pub fn overlay_dir() -> PathBuf {
+    if let Some(d) = std::env::var_os("AO_LANG_OVERLAY").filter(|d| !d.is_empty()) {
+        return PathBuf::from(d);
+    }
+    PathBuf::from(std::env::var_os("AO_DATA").filter(|d| !d.is_empty()).unwrap_or_else(|| "/data/ao".into())).join("lang")
+}
+
+/// Whether a code can name a language file: `tr`, `pt-br`, `zh-hant`.
+pub fn valid_code(code: &str) -> bool {
+    let mut parts = code.split('-');
+    let head = parts.next().unwrap_or("");
+    (2..=3).contains(&head.len())
+        && head.chars().all(|c| c.is_ascii_lowercase())
+        && parts.all(|p| (2..=4).contains(&p.len()) && p.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit()))
+        && code.split('-').count() <= 2
+}
+
+/// The overlay's entries for a language (empty without a file; a file
+/// that does not parse is read as empty — the embedded catalogue stands).
+pub fn overlay_in(dir: &Path, lang: &str) -> HashMap<String, String> {
+    if !valid_code(lang) {
+        return HashMap::new();
+    }
+    std::fs::read_to_string(dir.join(format!("{lang}.yaml")))
+        .ok()
+        .and_then(|t| serde_yaml::from_str::<Option<HashMap<String, String>>>(&t).ok().flatten())
+        .unwrap_or_default()
+}
+
+/// THE IMPROVEMENT LAYER (user-ruled 2026-10-26: "there also must be an
+/// language improvement layer"): `<overlay>/improve/<code>.yaml`, one entry
+/// per key with its `value`, `state` (suggested · reviewed · approved),
+/// author and date. Only a REVIEWED or APPROVED entry is served — a
+/// suggestion waits for its review — and it wins over the shipped and the
+/// machine (overlay) layers; a re-run of the machine adaptation writes the
+/// overlay, never this file.
+pub fn improved_in(dir: &Path, lang: &str) -> HashMap<String, String> {
+    if !valid_code(lang) {
+        return HashMap::new();
+    }
+    let Some(m) = std::fs::read_to_string(dir.join(format!("{lang}.yaml")))
+        .ok()
+        .and_then(|t| serde_yaml::from_str::<serde_yaml::Mapping>(&t).ok())
+    else {
+        return HashMap::new();
+    };
+    m.into_iter()
+        .filter_map(|(k, v)| {
+            let state = v.get("state").and_then(|s| s.as_str()).unwrap_or("");
+            if !matches!(state, "reviewed" | "approved") {
+                return None;
+            }
+            Some((k.as_str()?.to_string(), v.get("value")?.as_str()?.to_string()))
+        })
+        .filter(|(_, v)| !v.trim().is_empty())
+        .collect()
+}
+
+/// The languages the overlay adds: its `<code>.yaml` files.
+pub fn overlay_languages_in(dir: &Path) -> Vec<String> {
+    let mut out: Vec<String> = std::fs::read_dir(dir)
+        .map(|rd| {
+            rd.flatten()
+                .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".yaml")).filter(|c| valid_code(c)).map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+    out.sort();
+    out
+}
+
+/// Every language this installation has: the shipped ones, then the
+/// overlay's own.
+pub fn all_languages() -> Vec<String> {
+    let mut out: Vec<String> = languages().iter().map(|s| s.to_string()).collect();
+    let o = overlay_dir();
+    for l in overlay_languages_in(&o).into_iter().chain(overlay_languages_in(&o.join("improve"))) {
+        if !out.contains(&l) {
+            out.push(l);
+        }
+    }
+    out
+}
+
+/// The catalogue the build ships for a language (no overlay).
+pub fn embedded(lang: &str) -> HashMap<String, String> {
     let yaml = match lang {
         "de" => DE,
         "fr" => FR,
@@ -45,6 +138,24 @@ pub fn catalog(lang: &str) -> HashMap<String, String> {
         _ => return HashMap::new(),
     };
     serde_yaml::from_str(yaml).unwrap_or_default()
+}
+
+/// The full catalog for a language — English→translated map: the embedded
+/// catalogue with the local overlay over it (the overlay wins). `en` (the
+/// source language) and codes with neither yield an empty map.
+pub fn catalog(lang: &str) -> HashMap<String, String> {
+    catalog_with(&overlay_dir(), lang)
+}
+
+/// `catalog` over a named overlay directory.
+pub fn catalog_with(overlay: &Path, lang: &str) -> HashMap<String, String> {
+    if lang == "en" {
+        return HashMap::new();
+    }
+    let mut c = embedded(lang);
+    c.extend(overlay_in(overlay, lang));
+    c.extend(improved_in(&overlay.join("improve"), lang));
+    c
 }
 
 /// Translate one string — the English original when no entry exists.
@@ -129,7 +240,7 @@ mod tests {
 
     #[test]
     fn german_catalog_loads_and_translates() {
-        let c = catalog("de");
+        let c = embedded("de");
         assert!(c.len() > 100, "de catalog has {} entries", c.len());
         assert_eq!(c.get("Commands").unwrap(), "Befehle");
         assert_eq!(translate("de", "Runs"), "Läufe");
@@ -145,7 +256,7 @@ mod tests {
     #[test]
     fn all_catalogs_parse() {
         for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
-            assert!(!catalog(l).is_empty(), "{l} catalog empty");
+            assert!(!embedded(l).is_empty(), "{l} catalog empty");
             // the YAML parses as a whole (catalog() falls back to empty)
             let raw = match l { "de" => DE, "fr" => FR, "es" => ES, "it" => IT, "pl" => PL, "pt" => PT, _ => ZH };
             if let Err(e) = serde_yaml::from_str::<HashMap<String, String>>(raw) {
@@ -159,12 +270,12 @@ mod tests {
     /// are identical, the German one the reference.
     #[test]
     fn all_catalogs_have_the_same_keys() {
-        let mut de: Vec<String> = catalog("de").into_keys().collect();
+        let mut de: Vec<String> = embedded("de").into_keys().collect();
         de.sort();
         // a catalog that does not parse reads as empty — never "the same keys"
         assert!(de.len() > 100, "de catalog has {} entries", de.len());
         for l in ["fr", "es", "it", "pl", "pt", "zh"] {
-            let mut k: Vec<String> = catalog(l).into_keys().collect();
+            let mut k: Vec<String> = embedded(l).into_keys().collect();
             k.sort();
             let missing: Vec<&String> = de.iter().filter(|x| k.binary_search(x).is_err()).take(5).collect();
             let extra: Vec<&String> = k.iter().filter(|x| de.binary_search(x).is_err()).take(5).collect();
@@ -177,7 +288,7 @@ mod tests {
     #[test]
     fn pattern_replacements_use_their_groups() {
         for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
-            for (k, v) in catalog(l) {
+            for (k, v) in embedded(l) {
                 assert!(!v.trim().is_empty(), "{l}: {k:?} has an empty translation");
                 let Some(re) = k.strip_prefix("re:") else { continue };
                 // capture groups: "(" not escaped and not "(?"
@@ -202,7 +313,7 @@ mod tests {
     fn every_fleet_message_template_has_an_entry() {
         let fleet = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let Ok(rd) = std::fs::read_dir(&fleet) else { return };
-        let de = catalog("de");
+        let de = embedded("de");
         let mut files = 0;
         let mut missing: Vec<String> = Vec::new();
         let mut dirs: Vec<_> = rd.flatten().map(|e| e.path()).collect();
@@ -229,6 +340,38 @@ mod tests {
             return;
         }
         assert!(missing.is_empty(), "{} template(s) without a catalog entry, e.g. {:?}", missing.len(), &missing[..missing.len().min(5)]);
+    }
+
+    #[test]
+    fn the_overlay_wins_and_adds_languages() {
+        let d = std::env::temp_dir().join(format!("lang-overlay-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("de.yaml"), "\"Commands\": \"Kommandos\"\n\"only here\": \"nur hier\"\n").unwrap();
+        std::fs::write(d.join("tr.yaml"), "# Türkçe — the local adaptation\n\"Commands\": \"Komutlar\"\n").unwrap();
+        std::fs::write(d.join("language-sets.yaml"), "sets: {}").unwrap();
+        let de = catalog_with(&d, "de");
+        assert_eq!(de["Commands"], "Kommandos", "the overlay wins");
+        assert_eq!(de["only here"], "nur hier");
+        assert_eq!(de["Runs"], "Läufe", "the embedded entries stand beneath");
+        assert_eq!(catalog_with(&d, "tr")["Commands"], "Komutlar", "a language the build does not ship");
+        assert_eq!(overlay_languages_in(&d), ["de", "tr"]);
+        assert!(catalog_with(&d, "en").is_empty());
+        std::fs::write(d.join("fr.yaml"), "[not: a map").unwrap();
+        assert_eq!(catalog_with(&d, "fr")["Commands"], embedded("fr")["Commands"], "a broken overlay leaves the embedded catalogue");
+        // the improvement layer: reviewed and approved entries win, a suggestion does not
+        std::fs::create_dir_all(d.join("improve")).unwrap();
+        std::fs::write(
+            d.join("improve/de.yaml"),
+            "\"Commands\": {value: \"Befehle (geprüft)\", state: approved, author: bs29}\n\"Runs\": {value: \"Durchläufe\", state: suggested}\n\"only here\": {value: \"nur hier, geprüft\", state: reviewed}\n",
+        )
+        .unwrap();
+        let de = catalog_with(&d, "de");
+        assert_eq!(de["Commands"], "Befehle (geprüft)", "approved wins over the overlay");
+        assert_eq!(de["only here"], "nur hier, geprüft");
+        assert_eq!(de["Runs"], "Läufe", "a suggestion is not served");
+        assert!(valid_code("tr") && valid_code("pt-br") && valid_code("zh-hant"));
+        assert!(!valid_code("../x") && !valid_code("TR") && !valid_code("a") && !valid_code("de-ch-x"));
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]

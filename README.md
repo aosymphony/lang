@@ -10,6 +10,7 @@ them.
 | **catalogs/** | `de.yaml`, `fr.yaml`, `es.yaml` — `"English string": "translation"` |
 | **lang-lib** | embeds the catalogs (`include_str!`); `languages()`, `catalog(lang)`, `translate(lang, s)` |
 | **live translation** | the family GUI daemon serves a catalog as JSON; the GUI's DOM translator replaces the displayed components' text in place — switching languages replaces the components of the previously chosen language |
+| **local layers** | `$AO_DATA/lang/<code>.yaml` (the installation's machine adaptation — any language, e.g. `tr`) and `$AO_DATA/lang/improve/<code>.yaml` (reviewed / approved), read by `catalog()` over the embedded catalogue — see [Language adaptation](docs/md/language-adaptation.md) |
 | **pre-translated components** | the second delivery mode the seam allows (follow-up): shipped component bundles per language |
 
 > **substrate · embedded** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
