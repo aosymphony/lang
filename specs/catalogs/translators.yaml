@@ -11,7 +11,9 @@
 # fleet's translation substrate), and under specs/ because that is where
 # a family declares things.
 #
-# Used by: ao-ao/scripts/build/translate-docs.py
+# Used by: the provider concept (ao-prvd; the AI catalogue points here). The
+# translation itself is `aoex translate` (claude | deepl — user-ruled
+# 2026-10-26); the older per-file script translate-docs.py is retired.
 
 version: 1
 

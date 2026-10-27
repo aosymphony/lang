@@ -136,29 +136,25 @@ listed in the window.
    suggested / unreviewed / findings*, ▸ a row — edit, accept, reject,
    approve; bulk acts on everything shown.
 
-**On the command line** (the docs translator, ao-docs):
+**On the command line** — THE translate command of family ao, `aoex
+translate` (all kinds, any languages, the sets and rules, the status, the
+costs; see ao-ao [Translation — `aoex translate`](../../../ao-ao/docs/md/translation.md)):
 
 ```
-aoex docs translate --messages --lang tr --engine claude --estimate
-aoex docs translate --messages --lang tr --engine claude --yes
-aoex docs translate --lang tr --only ao-wfen --estimate      # documents
+aoex translate --lang tr --estimate                       # messages, GUI texts, documents
+aoex translate --lang tr --kind messages,gui --yes        # a recorded run, its cost kept
+aoex translate --lang tr --kind docs --family wfen --yes  # documents, into $AO_DATA/lang/docs
+aoex translate --rules --rule <name> --estimate           # a stored rule, as the window applies it
+aoex translate --status --set all
 ```
 
 The rules and sets the window writes live beside the catalogues —
 `specs/catalogs/translation-rules.yaml` and `language-sets.yaml` of the
-ao-lang checkout, or `$AO_DATA/lang/` on an installation — so the
-translator reads the same ones.
+ao-lang checkout, or `$AO_DATA/lang/` on an installation — and the
+command reads the same ones.
 
 ## What is not built yet
 
-- the translator's message mode (`--messages`) is on the ao-docs branch
-  `message-catalog-translate`; until it lands the window marks applying
-  a message rule *pending*;
-- GUI texts have no translator mode; they are edited and reviewed in the
-  window;
-- the documents translator writes twins into the checkouts on a
-  `translate/` branch — writing local twins (`$AO_DATA/lang/docs/…`) needs
-  its output option;
 - the **AI review pass** (a second model scoring accuracy, fluency and
   fit, proposing a better text with its reason, back-translation as a
   check) needs a review mode of the translator; its proposals will land
