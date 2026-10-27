@@ -123,7 +123,7 @@ listed in the window.
 
 ## How to run it
 
-**In the window** (Configs → message catalogue, `/chains?go=msgcat`):
+**In the window** (Configuration → message catalogue, `/chains?go=msgcat`):
 
 1. **$** → type the code (`tr`) → *≈ cost*, then *＋ add the language*.
 2. **⚖** → a set (`all` is one; define others, e.g. `eu: [de, fr, it, pl, pt, es]`)
