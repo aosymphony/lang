@@ -40,12 +40,12 @@ pub fn languages() -> &'static [&'static str] {
 }
 
 /// THE LOCAL OVERLAY'S DIRECTORY: `$AO_LANG_OVERLAY`, else
-/// `$AO_DATA/lang` (`/data/ao/lang` without AO_DATA, the fleet's default).
+/// `$AO_DATA/lang` (`/dat/ao/lang` without AO_DATA, the fleet's default).
 pub fn overlay_dir() -> PathBuf {
     if let Some(d) = std::env::var_os("AO_LANG_OVERLAY").filter(|d| !d.is_empty()) {
         return PathBuf::from(d);
     }
-    PathBuf::from(std::env::var_os("AO_DATA").filter(|d| !d.is_empty()).unwrap_or_else(|| "/data/ao".into())).join("lang")
+    PathBuf::from(std::env::var_os("AO_DATA").filter(|d| !d.is_empty()).unwrap_or_else(|| "/dat/ao".into())).join("lang")
 }
 
 /// Whether a code can name a language file: `tr`, `pt-br`, `zh-hant`.
