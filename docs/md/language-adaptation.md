@@ -13,10 +13,9 @@ kind: operations
 ## The delivery model
 
 AO ships **English**. Every other language is an **adaptation** an
-installation runs for itself, with its own translation-engine key
-(user-ruled 2026-10-26: "it might be practical to deliver only the
-english version, and when a customer wants the chinese or german version
-he can run the language adaptation").
+installation runs for itself, with its own translation-engine key: a
+customer who wants the Chinese or German version runs the language
+adaptation.
 
 - **Any language**, not a fixed list: a customer adds `tr`, `nl`,
   `pt-br` … — a language is a code (`tr`, `pt-br`, `zh-hant`) and a
