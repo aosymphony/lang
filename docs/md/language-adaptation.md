@@ -38,11 +38,12 @@ Every text of every language comes from the highest layer that has it:
 | **local** (machine) | `$AO_DATA/lang/<lang>.yaml` | the translator on site (the adaptation) | always |
 | **improvement** | `$AO_DATA/lang/improve/<lang>.yaml` | people: an edit, an accepted suggestion, an approval | when *reviewed* or *approved* |
 
-`lang_lib::catalog()` reads all three — the local overlay over the
-embedded catalogue, the improvement layer over both — so the GUI's live
-translation (`/api/v1/lang/<lang>`) and every other reader see an
-adaptation without a rebuild. `AO_LANG_OVERLAY` names another overlay
-directory than `$AO_DATA/lang`.
+`lang_lib::catalog()` reads all three:
+
+- the local overlay over the embedded catalogue;
+- the improvement layer over both;
+- so the GUI's live translation (`/api/v1/lang/<lang>`) and every other reader see an adaptation without a rebuild;
+- `AO_LANG_OVERLAY` names another overlay directory than `$AO_DATA/lang`.
 
 A **re-run of the machine adaptation never touches the improvement
 layer**: the translator writes the local layer, people write the
@@ -108,17 +109,14 @@ over Message Batches):
 | documents (README + docs/md of every family) | 429 pages | 8,137,353 | $27.14 | $203.43 |
 | **everything** | | **8,320,850** | **$27.98** | **$208.02** |
 
-The documents' figure counts the pages' whole bytes; the translator never
-sends code blocks, links, paths or front matter, so what it sends is less.
-DeepL's figure is its usage price only (plus the plan's base fee). The
-**language of the product** — messages and GUI texts — costs about one
-US dollar per language with Claude; the documents are where the cost is,
-and they can be adapted per family (`--only`) as a customer needs them.
+Reading the figures:
 
-The translation memory sends nothing it has translated before, so a
-re-run after a release costs only what changed; each applied run's
-actual characters and cost are kept in `$AO_DATA/lang/costs.jsonl` and
-listed in the window.
+- The documents' figure counts the pages' whole bytes; the translator never sends code blocks, links, paths or front matter, so what it sends is less.
+- DeepL's figure is its usage price only (plus the plan's base fee).
+- The **language of the product** — messages and GUI texts — costs about one US dollar per language with Claude.
+- The documents are where the cost is; they can be adapted per family (`--only`) as a customer needs them.
+- The translation memory sends nothing it has translated before, so a re-run after a release costs only what changed.
+- Each applied run's actual characters and cost are kept in `$AO_DATA/lang/costs.jsonl` and listed in the window.
 
 ## How to run it
 

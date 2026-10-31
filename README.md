@@ -29,5 +29,5 @@ Adding a language: drop `catalogs/<code>.yaml`, register it in
 
 ## Family graphs
 
-Rust-dependents (planned): ao-fgui (serves catalogs), msgh producers
-(translated message texts). wf-dependencies: none.
+- Rust-dependents (planned): ao-fgui (serves catalogs), msgh producers (translated message texts).
+- wf-dependencies: none.
