@@ -2940,7 +2940,7 @@
 "re:^accounts are enrolled on this estate — (.*?) needs a session \\(AO_SESSION\\)$": "des comptes sont enrôlés sur ce parc — $1 requiert une session (AO_SESSION)"
 "the session does not verify (expired, or another estate's)": "la session ne se vérifie pas (expirée, ou d’un autre parc)"
 "re:^(.*?) lacks the permission (.*?) for (.*?) \\(the roles file\\)$": "$1 n’a pas la permission $2 pour $3 (le fichier de rôles)"
-"re:^(.*?) EAMS products listed — (.*?) ship today$": "$1 produits EAMS listés — $2 livrés aujourd’hui"
+"re:^(.*?) EAMP products listed — (.*?) ship today$": "$1 produits EAMP listés — $2 livrés aujourd’hui"
 "re:^(.*?) of (.*?) products implemented by a family, (.*?) planned$": "$1 produits sur $2 implémentés par une famille, $3 prévus"
 "re:^unknown product '(.*?)' — one of: (.*?)$": "produit inconnu '$1' — l’un de : $2"
 "re:^queued for the workflow daemon as request (.*?) \\((.*?)\\)$": "mis en file pour le daemon de workflow comme requête $1 ($2)"
