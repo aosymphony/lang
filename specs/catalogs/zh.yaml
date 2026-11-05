@@ -2943,7 +2943,7 @@
 "re:^accounts are enrolled on this estate — (.*?) needs a session \\(AO_SESSION\\)$": "此资产环境已登记账户 — $1 需要会话（AO_SESSION）"
 "the session does not verify (expired, or another estate's)": "会话校验未通过（已过期，或属于另一资产环境）"
 "re:^(.*?) lacks the permission (.*?) for (.*?) \\(the roles file\\)$": "$1 对 $3 缺少权限 $2（角色文件）"
-"re:^(.*?) EAMS products listed — (.*?) ship today$": "已列出 $1 个 EAMS 产品 — 目前 $2 个已发布"
+"re:^(.*?) EAMP products listed — (.*?) ship today$": "已列出 $1 个 EAMP 产品 — 目前 $2 个已发布"
 "re:^(.*?) of (.*?) products implemented by a family, (.*?) planned$": "$2 个产品中 $1 个由家族实现，$3 个在计划中"
 "re:^unknown product '(.*?)' — one of: (.*?)$": "未知产品 '$1' — 可选：$2"
 "re:^queued for the workflow daemon as request (.*?) \\((.*?)\\)$": "已作为请求 $1（$2）排入工作流守护进程队列"

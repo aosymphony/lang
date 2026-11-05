@@ -2940,7 +2940,7 @@
 "re:^accounts are enrolled on this estate — (.*?) needs a session \\(AO_SESSION\\)$": "su questo parco sono registrati account — $1 richiede una sessione (AO_SESSION)"
 "the session does not verify (expired, or another estate's)": "la sessione non si verifica (scaduta, o di un altro parco)"
 "re:^(.*?) lacks the permission (.*?) for (.*?) \\(the roles file\\)$": "$1 non ha il permesso $2 per $3 (il file dei ruoli)"
-"re:^(.*?) EAMS products listed — (.*?) ship today$": "$1 prodotti EAMS elencati — $2 sono forniti oggi"
+"re:^(.*?) EAMP products listed — (.*?) ship today$": "$1 prodotti EAMP elencati — $2 sono forniti oggi"
 "re:^(.*?) of (.*?) products implemented by a family, (.*?) planned$": "$1 di $2 prodotti implementati da una famiglia, $3 pianificati"
 "re:^unknown product '(.*?)' — one of: (.*?)$": "prodotto sconosciuto '$1' — uno tra: $2"
 "re:^queued for the workflow daemon as request (.*?) \\((.*?)\\)$": "in coda per il daemon di workflow come richiesta $1 ($2)"
