@@ -2368,7 +2368,6 @@
 "re:^(.+?) of chain \\#(.+?)$": "$1 de la cadena n.º $2"
 "re:^· spreadsheet · (.+?) row\\(s\\)$": "· hoja de cálculo · $1 fila(s)"
 "re:^· msgpack viewer \\(in-browser Rust→WASM\\) · (.+?) key\\(s\\)$": "· visor de msgpack (Rust→WASM en el navegador) · $1 clave(s)"
-"re:^(.+?) · (.+?) · files-meta · the metadata blob interpreted · (.+?) key\\(s\\)$": "$1 · $2 · files-meta · el blob de metadatos interpretado · $3 clave(s)"
 "re:^saved · (.+?) · twins: (.+?)$": "guardado · $1 · gemelos: $2"
 "re:^document not in this family: (.+?)$": "documento que no está en esta familia: $1"
 "re:^documents: none shipped under (.+?)$": "documents: no se incluye ninguno bajo $1"

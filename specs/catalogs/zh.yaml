@@ -2371,7 +2371,6 @@
 "re:^(.+?) of chain \\#(.+?)$": "链 #$2 的 $1"
 "re:^· spreadsheet · (.+?) row\\(s\\)$": "· 电子表格 · $1 行"
 "re:^· msgpack viewer \\(in-browser Rust→WASM\\) · (.+?) key\\(s\\)$": "· msgpack 查看器（浏览器内 Rust→WASM）· $1 个键"
-"re:^(.+?) · (.+?) · files-meta · the metadata blob interpreted · (.+?) key\\(s\\)$": "$1 · $2 · files-meta · 已解析的元数据块 · $3 个键"
 "re:^saved · (.+?) · twins: (.+?)$": "已保存 · $1 · 孪生：$2"
 "re:^document not in this family: (.+?)$": "文档不在此家族中：$1"
 "re:^documents: none shipped under (.+?)$": "文档：$1 下未附带任何文档"
