@@ -29,5 +29,6 @@ Adding a language: drop `specs/catalogs/<code>.yaml`, register it in
 
 ## Family graphs
 
-- Rust-dependents (planned): ao-fgui (serves catalogs), msgh producers (translated message texts).
+- Rust-dependents: ao-fgui (serves the catalogues to every GUI).
+- msgh is not a dependent: message texts are translated through the overlay that `aoex translate --kind messages` writes.
 - wf-dependencies: none.
