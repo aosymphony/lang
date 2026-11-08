@@ -27,6 +27,16 @@ translate("de", "Runs");           // "Läufe"; unknown strings stay English
 Adding a language: drop `specs/catalogs/<code>.yaml`, register it in
 `lib/src/lib.rs`, and it appears in every GUI's language menu.
 
+## Coverage
+
+`scripts/check-coverage.sh [--lang LIST] [--max-missing N]` is the gate:
+per language, how many GUI texts and message templates its catalogue
+lacks (the translation status, nothing sent).
+
+- A string added since the last translation stays English until a translator adds it.
+- Fill the gaps before a cut: `aoex translate --kind gui,messages --lang <lang>`.
+- It needs `AO_DOCS_PYTHON` (a Python with PyYAML) and the ao-docs checkout beside this one.
+
 ## Family graphs
 
 - Rust-dependents: ao-fgui (serves the catalogues to every GUI).
