@@ -7,7 +7,7 @@ them.
 
 | piece | what it is |
 |---|---|
-| **catalogs/** | `de.yaml`, `fr.yaml`, `es.yaml` — `"English string": "translation"` |
+| **specs/catalogs/** | seven language catalogs `de.yaml`, `es.yaml`, `fr.yaml`, `it.yaml`, `pl.yaml`, `pt.yaml`, `zh.yaml` — `"English string": "translation"`; beside them `translators.yaml`, the catalogue of the translation services |
 | **lang-lib** | embeds the catalogs (`include_str!`); `languages()`, `catalog(lang)`, `translate(lang, s)` |
 | **live translation** | the family GUI daemon serves a catalog as JSON; the GUI's DOM translator replaces the displayed components' text in place — switching languages replaces the components of the previously chosen language |
 | **local layers** | `$AO_DATA/lang/<code>.yaml` (the installation's machine adaptation — any language, e.g. `tr`) and `$AO_DATA/lang/improve/<code>.yaml` (reviewed / approved), read by `catalog()` over the embedded catalogue — see [Language adaptation](docs/md/language-adaptation.md) |
@@ -24,7 +24,7 @@ let de = catalog("de");            // English→German map (empty for "en"/unkno
 translate("de", "Runs");           // "Läufe"; unknown strings stay English
 ```
 
-Adding a language: drop `catalogs/<code>.yaml`, register it in
+Adding a language: drop `specs/catalogs/<code>.yaml`, register it in
 `lib/src/lib.rs`, and it appears in every GUI's language menu.
 
 ## Family graphs

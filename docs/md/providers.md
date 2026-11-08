@@ -18,5 +18,6 @@ topic: providers
 | local runtime (ollama) | `local` | none | `127.0.0.1:11434`, nothing leaves the host |
 
 - `default: deepl`; every shipped language (`de fr es it pl pt zh`) maps to deepl.
-- `aoex translate --engine` takes `claude` or `deepl`.
+- `aoex translate --engine` takes `claude` or `deepl` only; its default is the translation rules' `default_engine`, else `translate.engine` of `docs.yaml`.
+- `aoex translate` does not read `translators.yaml`: the rows `gemini`, `openai`, `anthropic` and `local` are catalogued services no command calls.
 - The provider framework ao-prvd points to this catalogue for translation ([`ao-prvd/docs/md/prvd.md`](../../../ao-prvd/docs/md/prvd.md)).
