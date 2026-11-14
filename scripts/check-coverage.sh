@@ -30,7 +30,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 py="${AO_DOCS_PYTHON:-python3}"
-tool="$fleet/ao-docs/translate/aotranslate.py"
+tool="$fleet/docs/translate/aotranslate.py"
 [ -f "$tool" ] || { echo "check-coverage.sh: no $tool — the translation status is ao-docs's" >&2; exit 2; }
 "$py" -c 'import yaml' 2>/dev/null || { echo "check-coverage.sh: $py lacks PyYAML — set AO_DOCS_PYTHON" >&2; exit 2; }
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
