@@ -316,14 +316,16 @@ mod tests {
         let de = embedded("de");
         let mut files = 0;
         let mut missing: Vec<String> = Vec::new();
-        let mut dirs: Vec<_> = rd.flatten().map(|e| e.path()).collect();
+        // the checkouts <fleet>/<family>: real dirs (a link `ao-<x> -> <x>` is no repo)
+        let mut dirs: Vec<_> = rd
+            .flatten()
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+            .map(|e| e.path())
+            .collect();
         dirs.sort();
         for d in dirs {
             let p = d.join("specs/msgs/messages.yaml");
             let Ok(text) = std::fs::read_to_string(&p) else { continue };
-            if !d.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("ao-")) {
-                continue;
-            }
             files += 1;
             let v: serde_yaml::Value = serde_yaml::from_str(&text).unwrap_or(serde_yaml::Value::Null);
             let Some(msgs) = v.get("messages").and_then(|m| m.as_mapping()) else { continue };
