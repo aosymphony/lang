@@ -34,7 +34,7 @@ Every text of every language comes from the highest layer that has it:
 
 | layer | where | written by | served |
 |---|---|---|---|
-| **shipped** | embedded in the build (`lang-lib`), or `ao-lang/specs/catalogs/<lang>.yaml` of a checkout | development | always |
+| **shipped** | embedded in the build (`lang-lib`), or `lang/specs/catalogs/<lang>.yaml` of a checkout | development | always |
 | **local** (machine) | `$AO_DATA/lang/<lang>.yaml` | the translator on site (the adaptation) | always |
 | **improvement** | `$AO_DATA/lang/improve/<lang>.yaml` | people: an edit, an accepted suggestion, an approval | when *reviewed* or *approved* |
 
@@ -93,7 +93,7 @@ approved.
 
 The window's **$** panel and `GET /api/v1/translations/costs?lang=<code>`
 count what is missing and price it with the docs translator's price table
-(`ao-docs/site/docs.yaml` `translate.prices`; check the pricing pages
+(`docs/site/docs.yaml` `translate.prices`; check the pricing pages
 before deciding). For a language **not here yet**, that is the whole
 fleet:
 
@@ -135,7 +135,7 @@ Reading the figures:
 
 **On the command line** — THE translate command of family ao, `aoex
 translate` (all kinds, any languages, the sets and rules, the status, the
-costs; see ao-ao [Translation — `aoex translate`](../../../ao-ao/docs/md/translation.md)):
+costs; see ao-ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
 
 ```
 aoex translate --lang tr --estimate                       # messages, GUI texts, documents

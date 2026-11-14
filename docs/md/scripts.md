@@ -9,7 +9,7 @@ topic: scripts
 
 ## The entry point
 
-- `scripts/aoex.sh` — delegates to the fleet driver in `ao-ao/scripts`; every argument passes through.
+- `scripts/aoex.sh` — delegates to the fleet driver in `ao/scripts`; every argument passes through.
 
 ```sh
 scripts/aoex.sh lang test unit   # the lang-lib tests: every catalog parses, same keys, every message template has its entry
@@ -17,4 +17,4 @@ scripts/aoex.sh lang test unit   # the lang-lib tests: every catalog parses, sam
 
 ## What is not here
 
-- The translation itself is `aoex translate` of family ao, from ao-ao (`scripts/aoex.sh ao translate` in an ao checkout): [`ao-ao/docs/md/translation.md`](../../../ao-ao/docs/md/translation.md).
+- The translation itself is `aoex translate` of family ao, from ao-ao (`scripts/aoex.sh ao translate` in an ao checkout): [`ao/docs/md/translation.md`](../../../ao/docs/md/translation.md).

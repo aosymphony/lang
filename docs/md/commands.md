@@ -5,7 +5,7 @@ topic: commands
 
 # LANG commands
 
-*ao-lang has no commands of its own: it is the translation substrate (the catalogs and `lang-lib`), with no `aoex lang` verb. The translation work is the command `aoex translate` of family ao ([`ao-ao/docs/md/translation.md`](../../../ao-ao/docs/md/translation.md)).*
+*ao-lang has no commands of its own: it is the translation substrate (the catalogs and `lang-lib`), with no `aoex lang` verb. The translation work is the command `aoex translate` of family ao ([`ao/docs/md/translation.md`](../../../ao/docs/md/translation.md)).*
 
 ## The library surface (`lang-lib`)
 

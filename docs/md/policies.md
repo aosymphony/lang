@@ -5,7 +5,7 @@ topic: policies
 
 # LANG policies
 
-*ao-lang has no policies. It has no CLI, so there is no parameter policy and no `policy set|get` for it; the fleet policy is ao-clap's ([`ao-clap/docs/md/policies.md`](../../../ao-clap/docs/md/policies.md)).*
+*ao-lang has no policies. It has no CLI, so there is no parameter policy and no `policy set|get` for it; the fleet policy is ao-clap's ([`clap/docs/md/policies.md`](../../../clap/docs/md/policies.md)).*
 
 ## What decides how translation is done
 
