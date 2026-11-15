@@ -8,7 +8,8 @@
 #
 #   check-coverage.sh [--fleet DIR] [--lang LIST] [--max-missing N] [--json FILE]
 #
-# --fleet: the checkouts (default: the directory ao-lang sits in);
+# --fleet: the fleet root (default: the fleet ao-lang sits in — the directory
+# above op/ when the checkouts are kept under op/ cl/ in/);
 # --max-missing: how many missing entries per kind × language pass (default
 # 0). Counts come from the translation status (ao-docs/translate, under
 # $AO_DOCS_PYTHON — PyYAML), which reads the catalogues and sends nothing.
@@ -25,12 +26,17 @@ while [ $# -gt 0 ]; do
         --lang) langs="$2"; shift 2 ;;
         --max-missing) max="$2"; shift 2 ;;
         --json) json="$2"; shift 2 ;;
-        -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "check-coverage.sh: unknown argument $1" >&2; exit 2 ;;
     esac
 done
+# a side directory (op/ cl/ in/ of the layout) stands for the fleet above it
+case "$(basename "$fleet")" in op|cl|in) [ -d "$(dirname "$fleet")/op" ] && fleet="$(dirname "$fleet")" ;; esac
 py="${AO_DOCS_PYTHON:-python3}"
-tool="$fleet/docs/translate/aotranslate.py"
+# ao-docs's checkout: in/docs of the layout, or a flat fleet's docs
+for tool in "$fleet"/op/docs "$fleet"/cl/docs "$fleet"/in/docs "$fleet"/docs; do
+    tool="$tool/translate/aotranslate.py"; [ -f "$tool" ] && break
+done
 [ -f "$tool" ] || { echo "check-coverage.sh: no $tool — the translation status is ao-docs's" >&2; exit 2; }
 "$py" -c 'import yaml' 2>/dev/null || { echo "check-coverage.sh: $py lacks PyYAML — set AO_DOCS_PYTHON" >&2; exit 2; }
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
