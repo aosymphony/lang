@@ -34,6 +34,7 @@ per language, how many GUI texts and message templates its catalogue
 lacks (the translation status, nothing sent).
 
 - A string added since the last translation stays English until a translator adds it.
+- English only for now (user 2026-11-15): the fleet test `every_fleet_message_template_has_an_entry` reports a message without an entry and passes; `AO_LANG_COVERAGE=strict` makes it fail, for a translation run.
 - Fill the gaps before a cut: `aoex translate --kind gui,messages --lang <lang>`.
 - It needs `AO_DOCS_PYTHON` (a Python with PyYAML) and the ao-docs checkout beside this one.
 

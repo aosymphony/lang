@@ -309,6 +309,11 @@ mod tests {
     /// this repo) has its key in the catalogs — a new template shows up
     /// here as a gap until the i18n scripts have added it. Skipped where
     /// the repo stands alone.
+    ///
+    /// ENGLISH ONLY FOR NOW (user 2026-11-15, the v1.0.74 cut: "use english
+    /// only"): a gap is REPORTED, not a failure — the text shows in English,
+    /// the fallback every surface has. AO_LANG_COVERAGE=strict makes a gap
+    /// fail again (a translation run checks itself with it).
     #[test]
     fn every_fleet_message_template_has_an_entry() {
         // the fleet: above this checkout's side of the layout (op/, cl/,
@@ -353,7 +358,12 @@ mod tests {
         if files == 0 {
             return;
         }
-        assert!(missing.is_empty(), "{} template(s) without a catalog entry, e.g. {:?}", missing.len(), &missing[..missing.len().min(5)]);
+        if missing.is_empty() {
+            return;
+        }
+        let msg = format!("{} template(s) without a catalog entry (they show in English), e.g. {:?}", missing.len(), &missing[..missing.len().min(5)]);
+        assert!(std::env::var("AO_LANG_COVERAGE").as_deref() != Ok("strict"), "{msg}");
+        eprintln!("note: {msg}");
     }
 
     #[test]
