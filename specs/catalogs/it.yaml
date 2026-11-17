@@ -3560,7 +3560,7 @@
 # PKMG5021I
 "re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?), initialised — no package yet; its first package binds its source$": "$1 è la catena $2 ($3) in $4, inizializzata — ancora nessun pacchetto; il suo primo pacchetto ne vincola l'origine"
 # PKMG5022E
-"re:^no chain at (.*?) — `aoex pkmg chain init --source \\1` creates it$": "nessuna catena in $1 — `aoex pkmg chain init --source $1` la crea"
+"re:^no chain at (.*?) — `aoex pkmg init chain --source \\1` creates it$": "nessuna catena in $1 — `aoex pkmg init chain --source $1` la crea"
 # PKMG5023E
 "re:^(.*?) holds (.*?) package\\(s\\) but no chain\\.meta — a chain from before the marker: adopt it once with `aoex pkcm adopt \\1`$": "$1 contiene $2 pacchetti ma nessun chain.meta — una catena precedente al marcatore: adottarla una volta con `aoex pkcm adopt $1`"
 # PKMG5024E

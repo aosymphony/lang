@@ -3561,7 +3561,7 @@
 # PKMG5021I
 "re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?), initialised — no package yet; its first package binds its source$": "$1 是位于 $4 的链 $2（$3），已初始化 — 尚无包；其第一个包将绑定其源"
 # PKMG5022E
-"re:^no chain at (.*?) — `aoex pkmg chain init --source \\1` creates it$": "$1 处没有链 — `aoex pkmg chain init --source $1` 会创建它"
+"re:^no chain at (.*?) — `aoex pkmg init chain --source \\1` creates it$": "$1 处没有链 — `aoex pkmg init chain --source $1` 会创建它"
 # PKMG5023E
 "re:^(.*?) holds (.*?) package\\(s\\) but no chain\\.meta — a chain from before the marker: adopt it once with `aoex pkcm adopt \\1`$": "$1 含有 $2 个包，但没有 chain.meta — 这是标记出现之前的链：请用 `aoex pkcm adopt $1` 采纳一次"
 # PKMG5024E
