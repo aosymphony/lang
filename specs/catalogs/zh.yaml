@@ -1585,7 +1585,7 @@
 "the new-day time: a moment before it belongs to the previous ODAT": "新一天时间：在此之前的时刻属于前一个 ODAT"
 "the next times it fires (local time)": "它接下来的触发时间（本地时间）"
 "the object's name — click for its definition": "对象的名称 — 点击查看其定义"
-"THE OPEN PROBLEMS: each trigger in problem with its asset, severity, since when and its acknowledgement. ✓ acknowledges one in your name (`aoex moni problem ack`; the change permission) — the problem stays open until its trigger recovers, the acknowledgement says someone is on it. Under them, the TRANSITIONS: every state change moni recorded, newest first.": "未解决问题：每个处于问题状态的触发器及其资产、严重级别、起始时间和确认情况。✓ 以您的名义确认一个（`aoex moni problem ack`；change 权限）— 问题保持未解决直到其触发器恢复，确认表示已有人处理。其下是转换记录：moni 记录的每次状态变化，最新在前。"
+"THE OPEN PROBLEMS: each trigger in problem with its asset, severity, since when and its acknowledgement. ✓ acknowledges one in your name (`aoex moni acknowledge problem`; the change permission) — the problem stays open until its trigger recovers, the acknowledgement says someone is on it. The TRANSITIONS — every state change moni recorded — are the window beside it.": "未解决问题：每个处于问题状态的触发器及其资产、严重级别、起始时间和确认情况。✓ 以您的名义确认一个（`aoex moni acknowledge problem`；change 权限）— 问题保持未解决直到其触发器恢复，确认表示已有人处理。转换记录——moni 记录的每次状态变化——在旁边的窗口中。"
 "the package directory — a row opens the artifact": "包目录 — 点击一行打开该工件"
 "the package this run made": "此运行生成的包"
 "the parameter's name": "参数的名称"
