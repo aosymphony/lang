@@ -409,4 +409,28 @@ mod tests {
         assert_eq!(message_key("{line}"), None);
         assert_eq!(message_key("{a}{b} waits"), None);
     }
+
+    /// MESSAGE 8001 TRANSLATES WITH ITS LEAD TOO: a message's one-line
+    /// rendering (msgh: `<ID> <time> <command> <sub>: <text>` — what a
+    /// run's output shows, `list daemons: no policy stored for moni …`)
+    /// leads with its command, and the key of the text alone is anchored at
+    /// `^no policy stored`. Every catalog holds the line form beside it:
+    /// the same pattern after a `(.*?): ` lead, the same translation after
+    /// `$1: `, each group one further.
+    #[test]
+    fn no_policy_stored_translates_with_its_command_lead() {
+        let template = "no policy stored for {family} (in {dir}) — `aoex {family} set policy --name <policy> --command <command> …` stores one";
+        let key = message_key(template).unwrap();
+        let line_key = key.replacen("re:^", "re:^(.*?): ", 1).replace("\\1", "\\2");
+        assert_ne!(key, line_key);
+        assert!(line_key.contains("aoex \\2 set policy"), "{line_key}");
+        for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
+            let c = embedded(l);
+            let text = c.get(&key).unwrap_or_else(|| panic!("{l}: no entry for {key}"));
+            let line = c.get(&line_key).unwrap_or_else(|| panic!("{l}: no entry for the line form {line_key}"));
+            // $2 → $3 first, so the shifted $1 is not shifted again
+            let shifted = text.replace("$2", "$3").replace("$1", "$2");
+            assert_eq!(line, &format!("$1: {shifted}"), "{l}");
+        }
+    }
 }
