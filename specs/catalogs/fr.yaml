@@ -3534,7 +3534,7 @@
 "re:^the node is overloaded \\((.*?)\\) — (.*?) waits up to (.*?)s \\(wlen\\.fast\\.max-wait\\) for it, then runs anyway$": "le nœud est surchargé ($1) — $2 l'attend jusqu'à $3 s (wlen.fast.max-wait), puis s'exécute quand même"
 "re:^(.*?) waited (.*?)s for the node \\((.*?); sampled by (.*?)\\) — (.*?)$": "$1 a attendu le nœud $2 s ($3 ; mesuré par $4) — $5"
 # runtime messages, 2026-10-23: the parameter policy (8001 E no policy stored, 8002 E needed parameters, 8003 W override) of every CLI family
-"re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 policy set --name <policy> --command <command> …` stores one$": "aucune politique enregistrée pour $1 (dans $2) — `aoex $1 policy set --name <policy> --command <command> …` en enregistre une"
+"re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 set policy --name <policy> --command <command> …` stores one$": "aucune politique enregistrée pour $1 (dans $2) — `aoex $1 set policy --name <policy> --command <command> …` en enregistre une"
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "paramètre(s) requis manquant(s) : $1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1 : la valeur $2 de la politique $3 est remplacée par $4 (donnée à l'appel)"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "politique $1 $2 définie en version $3"

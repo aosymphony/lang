@@ -3537,7 +3537,7 @@
 "re:^the node is overloaded \\((.*?)\\) — (.*?) waits up to (.*?)s \\(wlen\\.fast\\.max-wait\\) for it, then runs anyway$": "节点过载（$1）— $2 最多等待 $3 秒（wlen.fast.max-wait），之后仍然运行"
 "re:^(.*?) waited (.*?)s for the node \\((.*?); sampled by (.*?)\\) — (.*?)$": "$1 等待节点 $2 秒（$3；由 $4 采样）— $5"
 # runtime messages, 2026-10-23: the parameter policy (8001 E no policy stored, 8002 E needed parameters, 8003 W override) of every CLI family
-"re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 policy set --name <policy> --command <command> …` stores one$": "$1 没有已存储的策略（位于 $2）— 用 `aoex $1 policy set --name <policy> --command <command> …` 存储一个"
+"re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 set policy --name <policy> --command <command> …` stores one$": "$1 没有已存储的策略（位于 $2）— 用 `aoex $1 set policy --name <policy> --command <command> …` 存储一个"
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "缺少必需的参数：$1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1：策略 $3 的值 $2 被 $4 覆盖（调用时给出）"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "已将 $1 策略 $2 设为版本 $3"
