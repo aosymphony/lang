@@ -410,27 +410,22 @@ mod tests {
         assert_eq!(message_key("{a}{b} waits"), None);
     }
 
-    /// MESSAGE 8001 TRANSLATES WITH ITS LEAD TOO: a message's one-line
-    /// rendering (msgh: `<ID> <time> <command> <sub>: <text>` — what a
-    /// run's output shows, `list daemons: no policy stored for moni …`)
-    /// leads with its command, and the key of the text alone is anchored at
-    /// `^no policy stored`. Every catalog holds the line form beside it:
-    /// the same pattern after a `(.*?): ` lead, the same translation after
-    /// `$1: `, each group one further.
+    /// MESSAGE 8001 IS IN EVERY CATALOG ONCE: the key of its text. A
+    /// message's one-line rendering (msgh: `<ID> <time> <command> <sub>:
+    /// <text>` — what a run's output shows) is translated by the GUI's
+    /// matcher, which takes the lead off before it looks the text up
+    /// (fgui i18nmatch), so no catalog carries a second, lead-carrying
+    /// entry for it.
     #[test]
-    fn no_policy_stored_translates_with_its_command_lead() {
+    fn no_policy_stored_is_one_entry_per_catalog() {
         let template = "no policy stored for {family} (in {dir}) — `aoex {family} set policy --name <policy> --command <command> …` stores one";
         let key = message_key(template).unwrap();
-        let line_key = key.replacen("re:^", "re:^(.*?): ", 1).replace("\\1", "\\2");
-        assert_ne!(key, line_key);
-        assert!(line_key.contains("aoex \\2 set policy"), "{line_key}");
         for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
             let c = embedded(l);
             let text = c.get(&key).unwrap_or_else(|| panic!("{l}: no entry for {key}"));
-            let line = c.get(&line_key).unwrap_or_else(|| panic!("{l}: no entry for the line form {line_key}"));
-            // $2 → $3 first, so the shifted $1 is not shifted again
-            let shifted = text.replace("$2", "$3").replace("$1", "$2");
-            assert_eq!(line, &format!("$1: {shifted}"), "{l}");
+            assert!(text.contains("`aoex $1 set policy --name <policy> --command <command> …`"), "{l}: {text}");
+            let n = c.keys().filter(|k| k.contains("no policy stored for")).count();
+            assert_eq!(n, 1, "{l}: message 8001 is held {n} times");
         }
     }
 }
