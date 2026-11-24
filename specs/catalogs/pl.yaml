@@ -3535,8 +3535,6 @@
 "re:^(.*?) waited (.*?)s for the node \\((.*?); sampled by (.*?)\\) — (.*?)$": "$1 czekało na węzeł $2 s ($3; zmierzone przez $4) — $5"
 # runtime messages, 2026-10-23: the parameter policy (8001 E no policy stored, 8002 E needed parameters, 8003 W override) of every CLI family
 "re:^no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\1 set policy --name <policy> --command <command> …` stores one$": "brak zapisanej polityki dla $1 (w $2) — `aoex $1 set policy --name <policy> --command <command> …` zapisuje jedną"
-# …and its one-line rendering (msgh: `<ID> <time> <command> <sub>: <text>`, a run's output): the lead kept as it is
-"re:^(.*?): no policy stored for (.*?) \\(in (.*?)\\) — `aoex \\2 set policy --name <policy> --command <command> …` stores one$": "$1: brak zapisanej polityki dla $2 (w $3) — `aoex $2 set policy --name <policy> --command <command> …` zapisuje jedną"
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "brak wymaganych parametrów: $1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1: wartość $2 polityki $3 została nadpisana przez $4 (podaną w wywołaniu)"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "ustawiono politykę $1 $2 jako wersję $3"
