@@ -12,8 +12,8 @@ path = "src/lib.rs"
 
 [dependencies]
 # the fleet's roots (fndn_prim::place)
-fndn-prim = { git = "https://github.com/aosymphony/fndn.git", tag = "v1.1.33" }
+fndn-prim = { git = "https://github.com/aosymphony/fndn.git", tag = "v1.1.36" }
 serde_yaml = "0.9"
 
 [dev-dependencies]
-fndn-prim = { git = "https://github.com/aosymphony/fndn.git", tag = "v1.1.33", features = ["fixtures"] }
+fndn-prim = { git = "https://github.com/aosymphony/fndn.git", tag = "v1.1.36", features = ["fixtures"] }
