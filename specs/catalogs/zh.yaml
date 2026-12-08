@@ -3613,7 +3613,7 @@
 # USER1002W
 "re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(set-roles, the GUI's account window\\)$": "$1 个账户：访问已被 $2 撤销：$3 — 仅作记录，每个角色保持不变，直至管理员更改（set-roles，GUI 的账户窗口）"
 # USER1011E
-"re:^no account (.*?) in the access review — `aoex user access review` lists them; nothing recorded$": "访问审阅中没有账户 $1 — `aoex user access review` 列出它们；无记录"
+"re:^no account (.*?) in the access review — `aoex usrm access review` lists them; nothing recorded$": "访问审阅中没有账户 $1 — `aoex usrm access review` 列出它们；无记录"
 # USER1012E
 "re:^a recertification needs an administrator: (.*?)$": "重新认证需要管理员：$1"
 # USER1013E

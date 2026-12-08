@@ -3610,7 +3610,7 @@
 # USER1002W
 "re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(set-roles, the GUI's account window\\)$": "$1 account: accesso REVOCATO da $2: $3 — solo registrato, ogni ruolo resta finché un amministratore non lo modifica (set-roles, la finestra degli account della GUI)"
 # USER1011E
-"re:^no account (.*?) in the access review — `aoex user access review` lists them; nothing recorded$": "nessun account $1 nella revisione degli accessi — `aoex user access review` li elenca; nulla di registrato"
+"re:^no account (.*?) in the access review — `aoex usrm access review` lists them; nothing recorded$": "nessun account $1 nella revisione degli accessi — `aoex usrm access review` li elenca; nulla di registrato"
 # USER1012E
 "re:^a recertification needs an administrator: (.*?)$": "una ricertificazione richiede un amministratore: $1"
 # USER1013E
