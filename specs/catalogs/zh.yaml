@@ -265,7 +265,7 @@
 "6-digit code": "6 位数字代码"
 "A detail window of this chain — package, file or verification view; drag by the bar, × closes just this window.": "此链的一个详情窗口 — 包、文件或校验视图；拖住栏条移动，× 只关闭此窗口。"
 "AKA — bank (light red)": "AKA — 银行（浅红）"
-"AO ICAM — Why We Win": "AO 平台 — AMSM — 我们为何胜出"
+"AO ASIM — Why We Win": "AO 平台 — AMSM — 我们为何胜出"
 "AO Platform — PKMG": "AO 平台 — PKMG"
 "AO Platform — PKMG — Gap Analysis": "AO 平台 — PKMG — 差距分析"
 "AO PKMG — Why We Win": "AO 平台 — PKMG — 我们为何胜出"
@@ -303,7 +303,7 @@
 "ao-emit — emit lowered artifacts to live targets": "ao-emit — 将降层产物发射至实时目标"
 "ao-extr — source extraction into PKMG packages": "ao-extr — 将源系统抽取为 PKMG 包"
 "ao-fgui — the shared family GUI": "ao-fgui — 共享的家族 GUI"
-"ao-icaf — the Foundation of Asset Management (AM)": "ao-icaf — 资产管理（AM）基础"
+"ao-asfm — the Foundation of Asset Management (AM)": "ao-asfm — 资产管理（AM）基础"
 "ao-icsf — the Foundation of Service Management (SM)": "ao-icsf — 服务管理（SM）基础"
 "ao-pkmg — the pack / unpack substrate": "ao-pkmg — 打包 / 解包基底"
 "aomation (light blue)": "aomation（浅蓝）"
@@ -3376,8 +3376,8 @@
 "re:^wlen policy (.*?): (.*?)$": "wlen 策略 $1：$2"
 "re:^the wlen policy refused — (.*?)$": "wlen 策略拒绝 — $1"
 "re:^the board (.*?) cannot be read or written: (.*?)$": "无法读取或写入看板 $1：$2"
-"re:^the calendar (.*?) cannot be read: (.*?) — the plan reads the pasm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "无法读取日历 $1：$2 — 计划仅按给定读取 pasm 登记簿（--assets）、work 存储（--maintenance）和 plnt 存储（--plant）"
-"re:^(.*?) — the plan reads the pasm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "$1 — 计划仅按给定读取 pasm 登记簿（--assets）、work 存储（--maintenance）和 plnt 存储（--plant）"
+"re:^the calendar (.*?) cannot be read: (.*?) — the plan reads the aspm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "无法读取日历 $1：$2 — 计划仅按给定读取 aspm 登记簿（--assets）、work 存储（--maintenance）和 plnt 存储（--plant）"
+"re:^(.*?) — the plan reads the aspm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "$1 — 计划仅按给定读取 aspm 登记簿（--assets）、work 存储（--maintenance）和 plnt 存储（--plant）"
 "re:^resource (.*?) on the board — (.*?) (.*?), (.*?) × (.*?)h a day$": "资源 $1 已上看板 — $2 $3，$4 × 每天 $5 小时"
 "re:^work (.*?) on the board — (.*?), (.*?)h, needs (.*?)$": "作业 $1 已上看板 — $2，$3 小时，需要 $4"
 "re:^work (.*?) done — (.*?), (.*?)h, off the board$": "作业 $1 已完成 — $2，$3 小时，已下看板"
@@ -3542,7 +3542,7 @@
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1：策略 $3 的值 $2 被 $4 覆盖（调用时给出）"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "已将 $1 策略 $2 设为版本 $3"
 # runtime messages, 2026-10-26: 45 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
-# ICAF8004E (+35 more: ICAM8004E, PASM8004E, CFGS8004E …)
+# ASFM8004E (+35 more: ASIM8004E, ASPM8004E, CFGS8004E …)
 "re:^`policy define` is gone — `policy set` defines a policy: (.*?)$": "`policy define` 已不存在 — `policy set` 定义了一项策略：$1"
 # CTNR0004E
 "re:^`(.*?)` is `(.*?)` now: aoex (.*?) …$": "`$1` 现为 `$2`：aoex $3 …"

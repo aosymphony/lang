@@ -262,7 +262,7 @@
 "6-digit code": "code à 6 chiffres"
 "A detail window of this chain — package, file or verification view; drag by the bar, × closes just this window.": "Une fenêtre de détail de cette chaîne — vue paquet, fichier ou vérification ; faites-la glisser par la barre, × ne ferme que cette fenêtre."
 "AKA — bank (light red)": "AKA — banque (rouge clair)"
-"AO ICAM — Why We Win": "Plateforme AO — AMSM — Pourquoi nous gagnons"
+"AO ASIM — Why We Win": "Plateforme AO — AMSM — Pourquoi nous gagnons"
 "AO Platform — PKMG": "Plateforme AO — PKMG"
 "AO Platform — PKMG — Gap Analysis": "Plateforme AO — PKMG — Analyse des écarts"
 "AO PKMG — Why We Win": "Plateforme AO — PKMG — Pourquoi nous gagnons"
@@ -300,7 +300,7 @@
 "ao-emit — emit lowered artifacts to live targets": "ao-emit — émettre les artefacts abaissés vers des cibles réelles"
 "ao-extr — source extraction into PKMG packages": "ao-extr — extraction des sources en paquets PKMG"
 "ao-fgui — the shared family GUI": "ao-fgui — la GUI de famille partagée"
-"ao-icaf — the Foundation of Asset Management (AM)": "ao-icaf — le socle de la gestion des actifs (AM)"
+"ao-asfm — the Foundation of Asset Management (AM)": "ao-asfm — le socle de la gestion des actifs (AM)"
 "ao-icsf — the Foundation of Service Management (SM)": "ao-icsf — le socle de la gestion des services (SM)"
 "ao-pkmg — the pack / unpack substrate": "ao-pkmg — le substrat d’empaquetage / dépaquetage"
 "aomation (light blue)": "aomation (bleu clair)"
@@ -3373,8 +3373,8 @@
 "re:^wlen policy (.*?): (.*?)$": "politique wlen $1 : $2"
 "re:^the wlen policy refused — (.*?)$": "la politique wlen a refusé — $1"
 "re:^the board (.*?) cannot be read or written: (.*?)$": "le tableau $1 ne peut être ni lu ni écrit : $2"
-"re:^the calendar (.*?) cannot be read: (.*?) — the plan reads the pasm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "le calendrier $1 ne peut pas être lu : $2 — le plan ne lit le registre pasm (--assets), le magasin work (--maintenance) et le magasin plnt (--plant) que tels que donnés"
-"re:^(.*?) — the plan reads the pasm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "$1 — le plan ne lit le registre pasm (--assets), le magasin work (--maintenance) et le magasin plnt (--plant) que tels que donnés"
+"re:^the calendar (.*?) cannot be read: (.*?) — the plan reads the aspm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "le calendrier $1 ne peut pas être lu : $2 — le plan ne lit le registre aspm (--assets), le magasin work (--maintenance) et le magasin plnt (--plant) que tels que donnés"
+"re:^(.*?) — the plan reads the aspm register \\(--assets\\) and the work store \\(--maintenance\\) and the plnt store \\(--plant\\) only as given$": "$1 — le plan ne lit le registre aspm (--assets), le magasin work (--maintenance) et le magasin plnt (--plant) que tels que donnés"
 "re:^resource (.*?) on the board — (.*?) (.*?), (.*?) × (.*?)h a day$": "ressource $1 sur le tableau — $2 $3, $4 × $5 h par jour"
 "re:^work (.*?) on the board — (.*?), (.*?)h, needs (.*?)$": "travail $1 sur le tableau — $2, $3 h, requiert $4"
 "re:^work (.*?) done — (.*?), (.*?)h, off the board$": "travail $1 terminé — $2, $3 h, hors du tableau"
@@ -3539,7 +3539,7 @@
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1 : la valeur $2 de la politique $3 est remplacée par $4 (donnée à l'appel)"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "politique $1 $2 définie en version $3"
 # runtime messages, 2026-10-26: 49 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary 8c2dcf18c173) — the English template is the reference; review before release
-# ICAF8004E (+35 more: ICAM8004E, PASM8004E, CFGS8004E …)
+# ASFM8004E (+35 more: ASIM8004E, ASPM8004E, CFGS8004E …)
 "re:^`policy define` is gone — `policy set` defines a policy: (.*?)$": "`policy define` n’existe plus — `policy set` définit une politique : $1"
 # CTNR0004E
 "re:^`(.*?)` is `(.*?)` now: aoex (.*?) …$": "`$1` est désormais `$2` : aoex $3 …"
