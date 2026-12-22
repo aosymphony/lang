@@ -138,11 +138,11 @@ translate` (all kinds, any languages, the sets and rules, the status, the
 costs; see ao-ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
 
 ```
-aoex translate --lang tr --estimate                       # messages, GUI texts, documents
-aoex translate --lang tr --kind messages,gui --yes        # a recorded run, its cost kept
-aoex translate --lang tr --kind docs --family wfen --yes  # documents, into $AO_DATA/lang/docs
-aoex translate --rules --rule <name> --estimate           # a stored rule, as the window applies it
-aoex translate --status --set all
+aoex translate --lang tr --estimate true                       # messages, GUI texts, documents
+aoex translate --lang tr --kind messages,gui --yes true        # a recorded run, its cost kept
+aoex translate --lang tr --kind docs --family wfen --yes true  # documents, into $AO_DATA/lang/docs
+aoex translate --rules true --rule <name> --estimate true           # a stored rule, as the window applies it
+aoex translate --status true --set all
 ```
 
 The rules and sets the window writes live beside the catalogues —
