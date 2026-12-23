@@ -5,7 +5,7 @@ topic: scripts
 
 # LANG scripts
 
-*ao-lang ships one script: the fleet's shell entry point. It has no cards, so it has no standalone shell forms and no generators.*
+*lang ships one script: the fleet's shell entry point. It has no cards, so it has no standalone shell forms and no generators.*
 
 ## The entry point
 
@@ -17,4 +17,4 @@ scripts/aoex.sh lang test unit   # the lang-lib tests: every catalog parses, sam
 
 ## What is not here
 
-- The translation itself is `aoex translate` of family ao, from ao-ao (`scripts/aoex.sh ao translate` in an ao checkout): [`ao/docs/md/translation.md`](../../../ao/docs/md/translation.md).
+- The translation itself is `aoex translate` of family ao, from family ao (`scripts/aoex.sh ao translate` in an ao checkout): [`ao/docs/md/translation.md`](../../../ao/docs/md/translation.md).

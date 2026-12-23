@@ -20,7 +20,7 @@ adaptation.
 - **Any language**, not a fixed list: a customer adds `tr`, `nl`,
   `pt-br` … — a language is a code (`tr`, `pt-br`, `zh-hant`) and a
   local catalogue file.
-- The seven languages ao-lang carries today (de es fr it pl pt zh) stay
+- The seven languages lang carries today (de es fr it pl pt zh) stay
   in the checkout as the **shipped catalogues** for development; a
   build embeds them.
 - The **engine** is `claude` or `deepl` — the docs translator's engines.
@@ -135,7 +135,7 @@ Reading the figures:
 
 **On the command line** — THE translate command of family ao, `aoex
 translate` (all kinds, any languages, the sets and rules, the status, the
-costs; see ao-ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
+costs; see family ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
 
 ```
 aoex translate --lang tr --estimate true                       # messages, GUI texts, documents
@@ -147,10 +147,10 @@ aoex translate --status true --set all
 
 The rules and sets the window writes live beside the catalogues —
 `specs/catalogs/translation-rules.yaml` and `language-sets.yaml` of the
-ao-lang checkout, or `$AO_DATA/lang/` on an installation — and the
+lang checkout, or `$AO_DATA/lang/` on an installation — and the
 command reads the same ones.
 
-## What is not built yet
+## What is not built
 
 - the **AI review pass** (a second model scoring accuracy, fluency and
   fit, proposing a better text with its reason, back-translation as a
@@ -158,8 +158,8 @@ command reads the same ones.
   as suggestions;
 - a reader's "this reads wrong" from anywhere in the GUI: the API
   (`POST /api/v1/translations/suggest`) and the window's 💬 exist, the
-  in-place hover action does not yet;
+  in-place hover action is not built;
 - help and man pages, card descriptions, the parameter vocabulary,
   settings, catalogue and scenario texts are listed read-only — they have
-  no localisation path yet (catalogue keys + gen-man per language + the
+  no localisation path (catalogue keys + gen-man per language + the
   router's `--help` per `AO_LANG` would make them one).
