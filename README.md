@@ -1,6 +1,6 @@
-# ao-lang — the translation substrate
+# lang — the translation substrate
 
-`ao-lang` holds the fleet's language catalogs: per-language YAML maps
+lang holds the fleet's language catalogs: per-language YAML maps
 keyed by the **English source strings** (English is the source
 language). The catalogs are the single source; every surface consumes
 them.
@@ -34,13 +34,13 @@ per language, how many GUI texts and message templates its catalogue
 lacks (the translation status, nothing sent).
 
 - A string added since the last translation stays English until a translator adds it.
-- English only for now (user 2026-11-15): the fleet test `every_fleet_message_template_has_an_entry` reports a message without an entry and passes; `AO_LANG_COVERAGE=strict` makes it fail, for a translation run.
+- English only for now: the fleet test `every_fleet_message_template_has_an_entry` reports a message without an entry and passes; `AO_LANG_COVERAGE=strict` makes it fail, for a translation run.
 - Fill the gaps before a cut: `aoex translate --kind gui,messages --lang <lang>`.
-- It needs `AO_DOCS_PYTHON` (a Python with PyYAML) and the ao-docs checkout beside this one.
+- It needs `AO_DOCS_PYTHON` (a Python with PyYAML) and the docs checkout beside this one.
 
 ## Family graphs
 
-- Rust-dependents: ao-fgui (serves the catalogues to every GUI).
+- Rust-dependents: fgui (serves the catalogues to every GUI).
 - msgh-lib (feature `lang`, `AO_MSG_LANG`): the stderr line of a catalogue message in the operator's language; the journal stays English; message texts are translated through the overlay that `aoex translate --kind messages` writes.
 - wf-dependencies: none.
 

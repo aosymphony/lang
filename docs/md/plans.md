@@ -5,7 +5,7 @@ topic: plans
 
 # LANG plans
 
-*ao-lang ships no plan. Translation runs on demand: `aoex translate` with `--estimate` first, then `--yes`. A translation run planned ahead stands in the workflow engine's plan like any other run ([`wfen/docs/md/plans.md`](../../../wfen/docs/md/plans.md)).*
+*lang ships no plan. Translation runs on demand: `aoex translate` with `--estimate` first, then `--yes`. A translation run planned ahead stands in the workflow engine's plan like any other run ([`wfen/docs/md/plans.md`](../../../wfen/docs/md/plans.md)).*
 
 ## Before a run
 
