@@ -317,10 +317,10 @@ mod tests {
     #[test]
     fn every_fleet_message_template_has_an_entry() {
         // the fleet: above this checkout's side of the layout (op/, cl/,
-        // in/), else the directory above the checkout (a flat fleet)
+        // internal/), else the directory above the checkout (a flat fleet)
         let up = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let real = std::fs::canonicalize(&up).unwrap_or_else(|_| up.clone());
-        let sides = ["op", "cl", "in"];
+        let sides = ["op", "cl", "internal", "in"];
         let fleet = match real.parent() {
             Some(p) if real.file_name().and_then(|n| n.to_str()).is_some_and(|n| sides.contains(&n)) && p.join("op").is_dir() => p.to_path_buf(),
             _ => up,
