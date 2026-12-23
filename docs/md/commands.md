@@ -21,10 +21,10 @@ topic: commands
 ## The command that does the translating — `aoex translate`
 
 ```sh
-aoex translate --lang tr --estimate                       # the cost; sends nothing
-aoex translate --lang tr --kind messages,gui --yes        # a recorded run
-aoex translate --lang tr --kind docs --family wfen --yes  # documents
-aoex translate --status --set all
+aoex translate --lang tr --estimate true                       # the cost; sends nothing
+aoex translate --lang tr --kind messages,gui --yes true        # a recorded run
+aoex translate --lang tr --kind docs --family wfen --yes true  # documents
+aoex translate --status true --set all
 ```
 
 - `--kind messages | gui | docs | help | all`; `--engine claude | deepl`.

@@ -9,5 +9,5 @@ topic: plans
 
 ## Before a run
 
-- `aoex translate --estimate` gives the cost per kind × language × engine and sends nothing.
+- `aoex translate --estimate true` gives the cost per kind × language × engine and sends nothing.
 - `--budget-chars N` stops a run before it sends more characters than N.
