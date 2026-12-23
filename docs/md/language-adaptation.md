@@ -53,6 +53,16 @@ The **fallback chain** (`lang_lib::fallback_chain`):
 - each language of the chain brings its three layers; the language asked for wins;
 - English, the source language, ends every chain.
 
+**Context keys** — one English string with two meanings:
+
+- "Status" of a run and "Status" of an account may need two words in a language;
+- the catalogue holds one entry per meaning, keyed `<context>|<English>`: `run.status|Status`, `account.state|Status`;
+- a context is lowercase letters, digits, `.`, `_`, `-`, starting with a letter;
+- the GUI names the context of an element (and everything inside it) in `data-i18n-ctx="run.status"`; the DOM translator takes the context's entry first, else the plain one;
+- `lang_lib::translate_ctx` and `translate_in` do the same for a program;
+- every context key's English keeps a plain entry beside it (a unit test holds the shipped catalogues to it);
+- the export to PO writes the context as `msgctxt`, to XLIFF as the unit's `name`.
+
 A **re-run of the machine adaptation never touches the improvement
 layer**: the translator writes the local layer, people write the
 improvement layer. In a checkout an improved entry can be **promoted**
