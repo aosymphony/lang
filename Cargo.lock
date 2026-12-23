@@ -11,7 +11,7 @@ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 [[package]]
 name = "fndn-prim"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.72#3b24281146852f251eb063a786a28125850009ca"
+source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.73#1b8ed585ff7f6fc89bb4cd19d0b77cd3c301aad4"
 dependencies = [
  "libc",
 ]
