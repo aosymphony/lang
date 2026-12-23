@@ -40,7 +40,7 @@ lacks (the translation status, nothing sent).
 
 ## Family graphs
 
-- Rust-dependents: fgui (serves the catalogues to every GUI).
+- Rust-dependents: guip (serves the catalogues to every GUI).
 - msgh-lib (feature `lang`, `AO_MSG_LANG`): the stderr line of a catalogue message in the operator's language; the journal stays English; message texts are translated through the overlay that `aoex translate --kind messages` writes.
 - wf-dependencies: none.
 
