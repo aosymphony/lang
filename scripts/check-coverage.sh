@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # GATE — THE CATALOGUES' COVERAGE: the GUI texts (the keys the GUI's
-# i18nmatch extraction finds in ao-fgui/gui-svelte) and the fleet's message
+# i18nmatch extraction finds in ao-guip/gui-svelte) and the fleet's message
 # templates that each language's catalogue (specs/catalogs/<lang>.yaml)
 # lacks. A string added since the last translation stays English in the GUI
 # until a translator adds it; this gate says how many, per language, before

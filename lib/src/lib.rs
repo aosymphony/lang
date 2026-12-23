@@ -414,7 +414,7 @@ mod tests {
     /// message's one-line rendering (msgh: `<ID> <time> <command> <sub>:
     /// <text>` — what a run's output shows) is translated by the GUI's
     /// matcher, which takes the lead off before it looks the text up
-    /// (fgui i18nmatch), so no catalog carries a second, lead-carrying
+    /// (guip i18nmatch), so no catalog carries a second, lead-carrying
     /// entry for it.
     #[test]
     fn no_policy_stored_is_one_entry_per_catalog() {
