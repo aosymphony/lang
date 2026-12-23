@@ -40,7 +40,7 @@ lacks (the translation status, nothing sent).
 
 ## Family graphs
 
-- Rust-dependents: ao-fgui (serves the catalogues to every GUI).
+- Rust-dependents: ao-guip (serves the catalogues to every GUI).
 - msgh is not a dependent: message texts are translated through the overlay that `aoex translate --kind messages` writes.
 - wf-dependencies: none.
 
