@@ -26,6 +26,9 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
+pub mod format;
+pub use format::{format_bytes, format_date, format_int, format_number, format_percent, format_time, plural_category, DateStyle};
+
 const DE: &str = include_str!("../../specs/catalogs/de.yaml");
 const FR: &str = include_str!("../../specs/catalogs/fr.yaml");
 const ES: &str = include_str!("../../specs/catalogs/es.yaml");
@@ -148,19 +151,107 @@ pub fn catalog(lang: &str) -> HashMap<String, String> {
 }
 
 /// `catalog` over a named overlay directory.
+///
+/// THE FALLBACK CHAIN ([`fallback_chain_in`]): a regional or script
+/// variant reads its base language beneath it — `pt-br` → `pt` → English —
+/// so a variant's file holds only what differs. Each language of the chain
+/// brings its three layers (embedded, local overlay, improvement); the
+/// language asked for wins over the one it falls back to.
 pub fn catalog_with(overlay: &Path, lang: &str) -> HashMap<String, String> {
     if lang == "en" {
         return HashMap::new();
     }
+    let mut c = HashMap::new();
+    for l in fallback_chain_in(overlay, lang).iter().rev() {
+        c.extend(layers_of(overlay, l));
+    }
+    c
+}
+
+/// One language's own three layers, without its fallbacks.
+fn layers_of(overlay: &Path, lang: &str) -> HashMap<String, String> {
     let mut c = embedded(lang);
     c.extend(overlay_in(overlay, lang));
     c.extend(improved_in(&overlay.join("improve"), lang));
     c
 }
 
+/// THE FALLBACK CHAIN of a language, the language first and English left
+/// out (English is the source every chain ends in): what
+/// `<overlay>/fallback.yaml` names for the code (`gl: [es, pt]`, an
+/// operator's choice), else the code's base language (`pt-br` → `pt`,
+/// `zh-hant` → `zh`). A code in the chain twice, an invalid code and `en`
+/// are dropped.
+pub fn fallback_chain_in(overlay: &Path, lang: &str) -> Vec<String> {
+    let mut out = vec![lang.to_string()];
+    let named: Option<Vec<String>> = std::fs::read_to_string(overlay.join("fallback.yaml"))
+        .ok()
+        .and_then(|t| serde_yaml::from_str::<HashMap<String, Vec<String>>>(&t).ok())
+        .and_then(|mut m| m.remove(lang));
+    let next = match named {
+        Some(list) => list,
+        None => lang.split_once('-').map(|(base, _)| vec![base.to_string()]).unwrap_or_default(),
+    };
+    for l in next {
+        if l != "en" && valid_code(&l) && !out.contains(&l) {
+            out.push(l);
+        }
+    }
+    out
+}
+
+/// [`fallback_chain_in`] over the installation's overlay directory.
+pub fn fallback_chain(lang: &str) -> Vec<String> {
+    fallback_chain_in(&overlay_dir(), lang)
+}
+
 /// Translate one string — the English original when no entry exists.
 pub fn translate(lang: &str, s: &str) -> String {
     catalog(lang).remove(s).unwrap_or_else(|| s.to_string())
+}
+
+/// THE CONTEXT SEPARATOR of a catalogue key: `<context>|<English>` is the
+/// entry of one meaning of an English string that has two ("Status" of a
+/// run, "Status" of an account) — gettext's `msgctxt`. The GUI names the
+/// context of an element in `data-i18n-ctx`.
+pub const CTX_SEP: char = '|';
+
+/// Whether `ctx` can name a context: lowercase letters, digits, `.`, `_`,
+/// `-`, starting with a letter, at most 64 characters.
+pub fn valid_ctx(ctx: &str) -> bool {
+    (1..=64).contains(&ctx.len())
+        && ctx.starts_with(|c: char| c.is_ascii_lowercase())
+        && ctx.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '_' | '-'))
+}
+
+/// The catalogue key of `s` in context `ctx` (`run.status|Status`).
+pub fn context_key(ctx: &str, s: &str) -> String {
+    format!("{ctx}{CTX_SEP}{s}")
+}
+
+/// A context key's two parts, `None` for a plain key (an English text
+/// with a bar in it is no context key: its head is no valid context).
+pub fn split_context(key: &str) -> Option<(&str, &str)> {
+    if key.starts_with("re:") {
+        return None;
+    }
+    let (ctx, s) = key.split_once(CTX_SEP)?;
+    (valid_ctx(ctx) && !s.is_empty()).then_some((ctx, s))
+}
+
+/// Translate `s` in context `ctx` from a catalogue: the context's entry,
+/// else the plain entry, else the English original.
+pub fn translate_in(cat: &HashMap<String, String>, ctx: Option<&str>, s: &str) -> String {
+    ctx.filter(|c| valid_ctx(c))
+        .and_then(|c| cat.get(&context_key(c, s)))
+        .or_else(|| cat.get(s))
+        .cloned()
+        .unwrap_or_else(|| s.to_string())
+}
+
+/// [`translate`] in a context.
+pub fn translate_ctx(lang: &str, ctx: &str, s: &str) -> String {
+    translate_in(&catalog(lang), Some(ctx), s)
 }
 
 /// THE CATALOG KEY OF A RUNTIME MESSAGE TEMPLATE (a family's
@@ -399,6 +490,72 @@ mod tests {
     }
 
     #[test]
+    fn a_variant_falls_back_to_its_base_language_then_english() {
+        let d = std::env::temp_dir().join(format!("lang-fallback-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("improve")).unwrap();
+        // pt-br holds only what differs from pt
+        std::fs::write(d.join("pt-br.yaml"), "\"Runs\": \"Execuções (BR)\"\n").unwrap();
+        let br = catalog_with(&d, "pt-br");
+        assert_eq!(br["Runs"], "Execuções (BR)", "the variant wins");
+        assert_eq!(br["Commands"], embedded("pt")["Commands"], "the base language beneath it");
+        assert_eq!(fallback_chain_in(&d, "pt-br"), ["pt-br", "pt"]);
+        assert_eq!(fallback_chain_in(&d, "zh-hant"), ["zh-hant", "zh"]);
+        assert_eq!(fallback_chain_in(&d, "de"), ["de"]);
+        // a base improvement is served to the variant; the variant's own suggestion is not
+        std::fs::write(d.join("improve/pt.yaml"), "\"Commands\": {value: \"Comandos (rev)\", state: reviewed}\n").unwrap();
+        std::fs::write(d.join("improve/pt-br.yaml"), "\"Commands\": {value: \"x\", state: suggested}\n").unwrap();
+        assert_eq!(catalog_with(&d, "pt-br")["Commands"], "Comandos (rev)");
+        // the operator's chain: gl reads es, then pt; en and bad codes dropped
+        std::fs::write(d.join("fallback.yaml"), "gl: [es, en, \"../x\", pt, es]\n").unwrap();
+        assert_eq!(fallback_chain_in(&d, "gl"), ["gl", "es", "pt"]);
+        assert_eq!(catalog_with(&d, "gl")["Commands"], embedded("es")["Commands"]);
+        // an unknown language with no chain stays empty (English)
+        assert!(catalog_with(&d, "xx").is_empty());
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn context_keys_tell_two_meanings_apart() {
+        let mut cat: HashMap<String, String> = HashMap::new();
+        cat.insert("Status".into(), "Status".into());
+        cat.insert(context_key("run.status", "Status"), "Laufstatus".into());
+        cat.insert(context_key("account.state", "Status"), "Kontostand".into());
+        assert_eq!(translate_in(&cat, Some("run.status"), "Status"), "Laufstatus");
+        assert_eq!(translate_in(&cat, Some("account.state"), "Status"), "Kontostand");
+        assert_eq!(translate_in(&cat, None, "Status"), "Status", "no context: the plain entry");
+        assert_eq!(translate_in(&cat, Some("other"), "Status"), "Status", "a context without an entry: the plain one");
+        assert_eq!(translate_in(&cat, Some("run.status"), "Unknown"), "Unknown", "nothing: the English");
+        assert_eq!(translate_in(&cat, Some("Bad Ctx"), "Status"), "Status", "an invalid context is no context");
+        assert_eq!(split_context("run.status|Status"), Some(("run.status", "Status")));
+        assert_eq!(split_context("A | B"), None, "an English text with a bar");
+        assert_eq!(split_context("re:^a|b$"), None, "a pattern");
+        assert!(valid_ctx("run.status") && valid_ctx("a-b_c9") && !valid_ctx("") && !valid_ctx("9a") && !valid_ctx(&"a".repeat(65)));
+        // a context entry rides through the overlay like any other
+        let d = std::env::temp_dir().join(format!("lang-ctx-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("de.yaml"), "\"run.status|Status\": \"Laufstatus\"\n").unwrap();
+        assert_eq!(translate_in(&catalog_with(&d, "de"), Some("run.status"), "Status"), "Laufstatus");
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// EVERY CONTEXT KEY OF A SHIPPED CATALOGUE is well formed: its context
+    /// valid, its English the plain key of an entry too (the fallback a
+    /// surface without the context shows).
+    #[test]
+    fn shipped_context_keys_are_well_formed() {
+        for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
+            let c = embedded(l);
+            for k in c.keys().filter(|k| !k.starts_with("re:")) {
+                if let Some((ctx, s)) = k.split_once(CTX_SEP) {
+                    if valid_ctx(ctx) {
+                        assert!(c.contains_key(s), "{l}: {k:?} has no plain entry {s:?}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn message_keys() {
         assert_eq!(message_key("ran without a login").as_deref(), Some("ran without a login"));
         assert_eq!(message_key("started for {source}").as_deref(), Some("re:^started for (.*?)$"));
@@ -414,7 +571,7 @@ mod tests {
     /// message's one-line rendering (msgh: `<ID> <time> <command> <sub>:
     /// <text>` — what a run's output shows) is translated by the GUI's
     /// matcher, which takes the lead off before it looks the text up
-    /// (fgui i18nmatch), so no catalog carries a second, lead-carrying
+    /// (guip i18nmatch), so no catalog carries a second, lead-carrying
     /// entry for it.
     #[test]
     fn no_policy_stored_is_one_entry_per_catalog() {

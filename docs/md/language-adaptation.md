@@ -45,6 +45,41 @@ Every text of every language comes from the highest layer that has it:
 - so the GUI's live translation (`/api/v1/lang/<lang>`) and every other reader see an adaptation without a rebuild;
 - `AO_LANG_OVERLAY` names another overlay directory than `$AO_DATA/lang`.
 
+The **fallback chain** (`lang_lib::fallback_chain`):
+
+- a regional or script variant reads its base language beneath it: `pt-br` → `pt` → English, `zh-hant` → `zh` → English;
+- a variant's files hold only what differs from its base language;
+- `$AO_DATA/lang/fallback.yaml` names another chain for a code: `gl: [es, pt]`;
+- each language of the chain brings its three layers; the language asked for wins;
+- English, the source language, ends every chain.
+
+**Numbers, dates and sizes in the reader's language** (`lang_lib::format`, CLDR 47 data embedded, no ICU at run time):
+
+| function | en | de | fr |
+|---|---|---|---|
+| `format_int` | 1,234,567 | 1.234.567 | 1 234 567 (narrow no-break space) |
+| `format_number` (2 fraction digits) | 1,234.5 | 1.234,5 | 1 234,5 |
+| `format_percent` | 12.5% | 12,5 % | 12,5 % |
+| `format_bytes` | 1.5 GiB | 1,5 GiB | 1,5 GiB |
+| `format_date` short | 12/23/2026 | 23.12.2026 | 23/12/2026 |
+| `format_date` long | December 23, 2026 | 23. Dezember 2026 | 23 décembre 2026 |
+| `format_time` | 3:04 PM | 15:04 | 15:04 |
+
+- The shipped languages have their data (`pt` is European Portuguese, as its catalogue); a regional variant takes its base language; any other language formats as English.
+- Spanish, Polish and Portuguese leave a four-digit number ungrouped (CLDR's minimum grouping digits).
+- `plural_category(lang, "2")` answers CLDR's plural category — `one`, `few`, `many`, `other` (Polish `few` for 2–4, `many` for 5–21 …); what a plural-aware message syntax selects on.
+- The message syntax that uses it (MessageFormat 2.0 or Fluent) is a decision still open; until then a catalogue value has no plural variants.
+
+**Context keys** — one English string with two meanings:
+
+- "Status" of a run and "Status" of an account may need two words in a language;
+- the catalogue holds one entry per meaning, keyed `<context>|<English>`: `run.status|Status`, `account.state|Status`;
+- a context is lowercase letters, digits, `.`, `_`, `-`, starting with a letter;
+- the GUI names the context of an element (and everything inside it) in `data-i18n-ctx="run.status"`; the DOM translator takes the context's entry first, else the plain one;
+- `lang_lib::translate_ctx` and `translate_in` do the same for a program;
+- every context key's English keeps a plain entry beside it (a unit test holds the shipped catalogues to it);
+- the export to PO writes the context as `msgctxt`, to XLIFF as the unit's `name`.
+
 A **re-run of the machine adaptation never touches the improvement
 layer**: the translator writes the local layer, people write the
 improvement layer. In a checkout an improved entry can be **promoted**
