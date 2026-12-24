@@ -4777,7 +4777,7 @@
 "start of the current window, else of the next one": "początek bieżącego okna, w przeciwnym razie następnego"
 "step waits for this reason in the range": "oczekiwania kroków z tego powodu w zakresie"
 "suite, product, or the kind of substrate (REPOS.toml)": "pakiet suite, produkt lub rodzaj substratu (REPOS.toml)"
-"tested — a restore shown to work within the set days (fgui.dashboard.recovery-test-days); stale; never tested; or the failed drill's verdict": "tested — przywrócenie dowiodło działania w ustawionej liczbie dni (fgui.dashboard.recovery-test-days); stale; never tested; lub werdykt nieudanego ćwiczenia"
+"tested — a restore shown to work within the set days (guip.dashboard.recovery-test-days); stale; never tested; or the failed drill's verdict": "tested — przywrócenie dowiodło działania w ustawionej liczbie dni (guip.dashboard.recovery-test-days); stale; never tested; lub werdykt nieudanego ćwiczenia"
 "the account the job was submitted under": "konto, w ramach którego zgłoszono zadanie"
 "the asset id prefix the window covers": "prefiks identyfikatorów zasobów objęty oknem"
 "the asset's identifier in disc's inventory (kind#name)": "identyfikator zasobu w inwentarzu disc (kind#name)"

@@ -4781,7 +4781,7 @@
 "start of the current window, else of the next one": "当前窗口的开始时间，否则为下一个窗口的开始时间"
 "step waits for this reason in the range": "时间范围内因此原因发生的步骤等待次数"
 "suite, product, or the kind of substrate (REPOS.toml)": "套件、产品或底座的种类（REPOS.toml）"
-"tested — a restore shown to work within the set days (fgui.dashboard.recovery-test-days); stale; never tested; or the failed drill's verdict": "tested——在设定天数内（fgui.dashboard.recovery-test-days）有被证明可用的恢复；stale；never tested；或失败演练的判定"
+"tested — a restore shown to work within the set days (guip.dashboard.recovery-test-days); stale; never tested; or the failed drill's verdict": "tested——在设定天数内（guip.dashboard.recovery-test-days）有被证明可用的恢复；stale；never tested；或失败演练的判定"
 "the account the job was submitted under": "提交该作业所用的账户"
 "the asset id prefix the window covers": "该窗口覆盖的资产 ID 前缀"
 "the asset's identifier in disc's inventory (kind#name)": "该资产在 disc 清单中的标识（kind#name）"
