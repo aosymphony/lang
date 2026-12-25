@@ -45,6 +45,14 @@ Every text of every language comes from the highest layer that has it:
 - so the GUI's live translation (`/api/v1/lang/<lang>`) and every other reader see an adaptation without a rebuild;
 - `AO_LANG_OVERLAY` names another overlay directory than `$AO_DATA/lang`.
 
+The **fallback chain** (`lang_lib::fallback_chain`):
+
+- a regional or script variant reads its base language beneath it: `pt-br` → `pt` → English, `zh-hant` → `zh` → English;
+- a variant's files hold only what differs from its base language;
+- `$AO_DATA/lang/fallback.yaml` names another chain for a code: `gl: [es, pt]`;
+- each language of the chain brings its three layers; the language asked for wins;
+- English, the source language, ends every chain.
+
 A **re-run of the machine adaptation never touches the improvement
 layer**: the translator writes the local layer, people write the
 improvement layer. In a checkout an improved entry can be **promoted**

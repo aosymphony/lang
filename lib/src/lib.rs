@@ -148,14 +148,58 @@ pub fn catalog(lang: &str) -> HashMap<String, String> {
 }
 
 /// `catalog` over a named overlay directory.
+///
+/// THE FALLBACK CHAIN ([`fallback_chain_in`]): a regional or script
+/// variant reads its base language beneath it — `pt-br` → `pt` → English —
+/// so a variant's file holds only what differs. Each language of the chain
+/// brings its three layers (embedded, local overlay, improvement); the
+/// language asked for wins over the one it falls back to.
 pub fn catalog_with(overlay: &Path, lang: &str) -> HashMap<String, String> {
     if lang == "en" {
         return HashMap::new();
     }
+    let mut c = HashMap::new();
+    for l in fallback_chain_in(overlay, lang).iter().rev() {
+        c.extend(layers_of(overlay, l));
+    }
+    c
+}
+
+/// One language's own three layers, without its fallbacks.
+fn layers_of(overlay: &Path, lang: &str) -> HashMap<String, String> {
     let mut c = embedded(lang);
     c.extend(overlay_in(overlay, lang));
     c.extend(improved_in(&overlay.join("improve"), lang));
     c
+}
+
+/// THE FALLBACK CHAIN of a language, the language first and English left
+/// out (English is the source every chain ends in): what
+/// `<overlay>/fallback.yaml` names for the code (`gl: [es, pt]`, an
+/// operator's choice), else the code's base language (`pt-br` → `pt`,
+/// `zh-hant` → `zh`). A code in the chain twice, an invalid code and `en`
+/// are dropped.
+pub fn fallback_chain_in(overlay: &Path, lang: &str) -> Vec<String> {
+    let mut out = vec![lang.to_string()];
+    let named: Option<Vec<String>> = std::fs::read_to_string(overlay.join("fallback.yaml"))
+        .ok()
+        .and_then(|t| serde_yaml::from_str::<HashMap<String, Vec<String>>>(&t).ok())
+        .and_then(|mut m| m.remove(lang));
+    let next = match named {
+        Some(list) => list,
+        None => lang.split_once('-').map(|(base, _)| vec![base.to_string()]).unwrap_or_default(),
+    };
+    for l in next {
+        if l != "en" && valid_code(&l) && !out.contains(&l) {
+            out.push(l);
+        }
+    }
+    out
+}
+
+/// [`fallback_chain_in`] over the installation's overlay directory.
+pub fn fallback_chain(lang: &str) -> Vec<String> {
+    fallback_chain_in(&overlay_dir(), lang)
 }
 
 /// Translate one string — the English original when no entry exists.
@@ -395,6 +439,31 @@ mod tests {
         assert_eq!(de["Runs"], "Läufe", "a suggestion is not served");
         assert!(valid_code("tr") && valid_code("pt-br") && valid_code("zh-hant"));
         assert!(!valid_code("../x") && !valid_code("TR") && !valid_code("a") && !valid_code("de-ch-x"));
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn a_variant_falls_back_to_its_base_language_then_english() {
+        let d = std::env::temp_dir().join(format!("lang-fallback-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("improve")).unwrap();
+        // pt-br holds only what differs from pt
+        std::fs::write(d.join("pt-br.yaml"), "\"Runs\": \"Execuções (BR)\"\n").unwrap();
+        let br = catalog_with(&d, "pt-br");
+        assert_eq!(br["Runs"], "Execuções (BR)", "the variant wins");
+        assert_eq!(br["Commands"], embedded("pt")["Commands"], "the base language beneath it");
+        assert_eq!(fallback_chain_in(&d, "pt-br"), ["pt-br", "pt"]);
+        assert_eq!(fallback_chain_in(&d, "zh-hant"), ["zh-hant", "zh"]);
+        assert_eq!(fallback_chain_in(&d, "de"), ["de"]);
+        // a base improvement is served to the variant; the variant's own suggestion is not
+        std::fs::write(d.join("improve/pt.yaml"), "\"Commands\": {value: \"Comandos (rev)\", state: reviewed}\n").unwrap();
+        std::fs::write(d.join("improve/pt-br.yaml"), "\"Commands\": {value: \"x\", state: suggested}\n").unwrap();
+        assert_eq!(catalog_with(&d, "pt-br")["Commands"], "Comandos (rev)");
+        // the operator's chain: gl reads es, then pt; en and bad codes dropped
+        std::fs::write(d.join("fallback.yaml"), "gl: [es, en, \"../x\", pt, es]\n").unwrap();
+        assert_eq!(fallback_chain_in(&d, "gl"), ["gl", "es", "pt"]);
+        assert_eq!(catalog_with(&d, "gl")["Commands"], embedded("es")["Commands"]);
+        // an unknown language with no chain stays empty (English)
+        assert!(catalog_with(&d, "xx").is_empty());
         std::fs::remove_dir_all(&d).unwrap();
     }
 
