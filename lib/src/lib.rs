@@ -207,6 +207,50 @@ pub fn translate(lang: &str, s: &str) -> String {
     catalog(lang).remove(s).unwrap_or_else(|| s.to_string())
 }
 
+/// THE CONTEXT SEPARATOR of a catalogue key: `<context>|<English>` is the
+/// entry of one meaning of an English string that has two ("Status" of a
+/// run, "Status" of an account) — gettext's `msgctxt`. The GUI names the
+/// context of an element in `data-i18n-ctx`.
+pub const CTX_SEP: char = '|';
+
+/// Whether `ctx` can name a context: lowercase letters, digits, `.`, `_`,
+/// `-`, starting with a letter, at most 64 characters.
+pub fn valid_ctx(ctx: &str) -> bool {
+    (1..=64).contains(&ctx.len())
+        && ctx.starts_with(|c: char| c.is_ascii_lowercase())
+        && ctx.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '_' | '-'))
+}
+
+/// The catalogue key of `s` in context `ctx` (`run.status|Status`).
+pub fn context_key(ctx: &str, s: &str) -> String {
+    format!("{ctx}{CTX_SEP}{s}")
+}
+
+/// A context key's two parts, `None` for a plain key (an English text
+/// with a bar in it is no context key: its head is no valid context).
+pub fn split_context(key: &str) -> Option<(&str, &str)> {
+    if key.starts_with("re:") {
+        return None;
+    }
+    let (ctx, s) = key.split_once(CTX_SEP)?;
+    (valid_ctx(ctx) && !s.is_empty()).then_some((ctx, s))
+}
+
+/// Translate `s` in context `ctx` from a catalogue: the context's entry,
+/// else the plain entry, else the English original.
+pub fn translate_in(cat: &HashMap<String, String>, ctx: Option<&str>, s: &str) -> String {
+    ctx.filter(|c| valid_ctx(c))
+        .and_then(|c| cat.get(&context_key(c, s)))
+        .or_else(|| cat.get(s))
+        .cloned()
+        .unwrap_or_else(|| s.to_string())
+}
+
+/// [`translate`] in a context.
+pub fn translate_ctx(lang: &str, ctx: &str, s: &str) -> String {
+    translate_in(&catalog(lang), Some(ctx), s)
+}
+
 /// THE CATALOG KEY OF A RUNTIME MESSAGE TEMPLATE (a family's
 /// specs/msgs/messages.yaml `text`, `{name}` placeholders): the text
 /// itself when it has none, else a `re:` pattern — the literal text
@@ -465,6 +509,47 @@ mod tests {
         // an unknown language with no chain stays empty (English)
         assert!(catalog_with(&d, "xx").is_empty());
         std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn context_keys_tell_two_meanings_apart() {
+        let mut cat: HashMap<String, String> = HashMap::new();
+        cat.insert("Status".into(), "Status".into());
+        cat.insert(context_key("run.status", "Status"), "Laufstatus".into());
+        cat.insert(context_key("account.state", "Status"), "Kontostand".into());
+        assert_eq!(translate_in(&cat, Some("run.status"), "Status"), "Laufstatus");
+        assert_eq!(translate_in(&cat, Some("account.state"), "Status"), "Kontostand");
+        assert_eq!(translate_in(&cat, None, "Status"), "Status", "no context: the plain entry");
+        assert_eq!(translate_in(&cat, Some("other"), "Status"), "Status", "a context without an entry: the plain one");
+        assert_eq!(translate_in(&cat, Some("run.status"), "Unknown"), "Unknown", "nothing: the English");
+        assert_eq!(translate_in(&cat, Some("Bad Ctx"), "Status"), "Status", "an invalid context is no context");
+        assert_eq!(split_context("run.status|Status"), Some(("run.status", "Status")));
+        assert_eq!(split_context("A | B"), None, "an English text with a bar");
+        assert_eq!(split_context("re:^a|b$"), None, "a pattern");
+        assert!(valid_ctx("run.status") && valid_ctx("a-b_c9") && !valid_ctx("") && !valid_ctx("9a") && !valid_ctx(&"a".repeat(65)));
+        // a context entry rides through the overlay like any other
+        let d = std::env::temp_dir().join(format!("lang-ctx-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("de.yaml"), "\"run.status|Status\": \"Laufstatus\"\n").unwrap();
+        assert_eq!(translate_in(&catalog_with(&d, "de"), Some("run.status"), "Status"), "Laufstatus");
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// EVERY CONTEXT KEY OF A SHIPPED CATALOGUE is well formed: its context
+    /// valid, its English the plain key of an entry too (the fallback a
+    /// surface without the context shows).
+    #[test]
+    fn shipped_context_keys_are_well_formed() {
+        for l in ["de", "fr", "es", "it", "pl", "pt", "zh"] {
+            let c = embedded(l);
+            for k in c.keys().filter(|k| !k.starts_with("re:")) {
+                if let Some((ctx, s)) = k.split_once(CTX_SEP) {
+                    if valid_ctx(ctx) {
+                        assert!(c.contains_key(s), "{l}: {k:?} has no plain entry {s:?}");
+                    }
+                }
+            }
+        }
     }
 
     #[test]
