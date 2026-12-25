@@ -26,6 +26,9 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
+pub mod format;
+pub use format::{format_bytes, format_date, format_int, format_number, format_percent, format_time, plural_category, DateStyle};
+
 const DE: &str = include_str!("../../specs/catalogs/de.yaml");
 const FR: &str = include_str!("../../specs/catalogs/fr.yaml");
 const ES: &str = include_str!("../../specs/catalogs/es.yaml");

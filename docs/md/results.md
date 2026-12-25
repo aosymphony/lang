@@ -5,7 +5,7 @@ topic: results
 
 # LANG results
 
-*ao-lang has no runs, so it records no results of its own. What a translation run leaves behind is written by `aoex translate` into ao-lang's layers.*
+*lang has no runs, so it records no results of its own. What a translation run leaves behind is written by `aoex translate` into lang's layers.*
 
 ## What a translation run writes
 

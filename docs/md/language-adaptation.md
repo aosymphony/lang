@@ -20,7 +20,7 @@ adaptation.
 - **Any language**, not a fixed list: a customer adds `tr`, `nl`,
   `pt-br` … — a language is a code (`tr`, `pt-br`, `zh-hant`) and a
   local catalogue file.
-- The seven languages ao-lang carries today (de es fr it pl pt zh) stay
+- The seven languages lang carries today (de es fr it pl pt zh) stay
   in the checkout as the **shipped catalogues** for development; a
   build embeds them.
 - The **engine** is `claude` or `deepl` — the docs translator's engines.
@@ -52,6 +52,23 @@ The **fallback chain** (`lang_lib::fallback_chain`):
 - `$AO_DATA/lang/fallback.yaml` names another chain for a code: `gl: [es, pt]`;
 - each language of the chain brings its three layers; the language asked for wins;
 - English, the source language, ends every chain.
+
+**Numbers, dates and sizes in the reader's language** (`lang_lib::format`, CLDR 47 data embedded, no ICU at run time):
+
+| function | en | de | fr |
+|---|---|---|---|
+| `format_int` | 1,234,567 | 1.234.567 | 1 234 567 (narrow no-break space) |
+| `format_number` (2 fraction digits) | 1,234.5 | 1.234,5 | 1 234,5 |
+| `format_percent` | 12.5% | 12,5 % | 12,5 % |
+| `format_bytes` | 1.5 GiB | 1,5 GiB | 1,5 GiB |
+| `format_date` short | 12/23/2026 | 23.12.2026 | 23/12/2026 |
+| `format_date` long | December 23, 2026 | 23. Dezember 2026 | 23 décembre 2026 |
+| `format_time` | 3:04 PM | 15:04 | 15:04 |
+
+- The shipped languages have their data (`pt` is European Portuguese, as its catalogue); a regional variant takes its base language; any other language formats as English.
+- Spanish, Polish and Portuguese leave a four-digit number ungrouped (CLDR's minimum grouping digits).
+- `plural_category(lang, "2")` answers CLDR's plural category — `one`, `few`, `many`, `other` (Polish `few` for 2–4, `many` for 5–21 …); what a plural-aware message syntax selects on.
+- The message syntax that uses it (MessageFormat 2.0 or Fluent) is a decision still open; until then a catalogue value has no plural variants.
 
 **Context keys** — one English string with two meanings:
 
@@ -153,7 +170,7 @@ Reading the figures:
 
 **On the command line** — THE translate command of family ao, `aoex
 translate` (all kinds, any languages, the sets and rules, the status, the
-costs; see ao-ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
+costs; see family ao [Translation — `aoex translate`](../../../ao/docs/md/translation.md)):
 
 ```
 aoex translate --lang tr --estimate true                       # messages, GUI texts, documents
@@ -165,10 +182,10 @@ aoex translate --status true --set all
 
 The rules and sets the window writes live beside the catalogues —
 `specs/catalogs/translation-rules.yaml` and `language-sets.yaml` of the
-ao-lang checkout, or `$AO_DATA/lang/` on an installation — and the
+lang checkout, or `$AO_DATA/lang/` on an installation — and the
 command reads the same ones.
 
-## What is not built yet
+## What is not built
 
 - the **AI review pass** (a second model scoring accuracy, fluency and
   fit, proposing a better text with its reason, back-translation as a
@@ -176,8 +193,8 @@ command reads the same ones.
   as suggestions;
 - a reader's "this reads wrong" from anywhere in the GUI: the API
   (`POST /api/v1/translations/suggest`) and the window's 💬 exist, the
-  in-place hover action does not yet;
+  in-place hover action is not built;
 - help and man pages, card descriptions, the parameter vocabulary,
   settings, catalogue and scenario texts are listed read-only — they have
-  no localisation path yet (catalogue keys + gen-man per language + the
+  no localisation path (catalogue keys + gen-man per language + the
   router's `--help` per `AO_LANG` would make them one).
