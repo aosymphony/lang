@@ -44,7 +44,7 @@ fehlen (der Übersetzungsstand, es wird nichts gesendet).
 
 ## Familiengraphen
 
-- Rust-Abhängige: fgui (liefert die Kataloge an jede GUI).
+- Rust-Abhängige: guip (liefert die Kataloge an jede GUI).
 - msgh ist kein Abhängiger: Meldungstexte werden über die Überlagerung übersetzt, die `aoex translate --kind messages` schreibt.
 - wf-Abhängigkeiten: keine.
 
