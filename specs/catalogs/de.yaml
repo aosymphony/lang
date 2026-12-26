@@ -6104,3 +6104,6 @@
 "the pod's state as its engine says it — running, degraded, exited …": "der Zustand des Pods, wie seine Engine ihn angibt — running, degraded, exited …"
 "the pod's containers, each with its state": "die Container des Pods, jeder mit seinem Zustand"
 "⇧ Update, ⟲ Roll back and ⛨ Back up the pod (`aoex vcft update|rollback|backup pod`)": "⇧ Update, ⟲ Roll back und ⛨ Back up für den Pod (`aoex vcft update|rollback|backup pod`)"
+"Orders on the telephone": "Aufträge am Telefon"
+"The open work orders as a telephone shows them: one card per order, readable and writable without a network.": "Die offenen Arbeitsaufträge, wie ein Telefon sie zeigt: eine Karte je Auftrag, ohne Netz les- und schreibbar."
+"Open an order; report, book labour or a part, close it.": "Einen Auftrag öffnen; rückmelden, Arbeitszeit oder ein Teil buchen, abschließen."
