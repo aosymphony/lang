@@ -1,6 +1,6 @@
 ---
 kind: operations
-translated_from: {source: md/language-adaptation.md, sha256: dc6e7405594f53efa5077eea0f90f1d09f25d12c6850c6ddffb957fbbba398e2, lang: de}
+translated_from: {source: md/language-adaptation.md, sha256: 2d3943b4ca8ce4b5df3697d29c65e3213dfd0da56cd3c4316a0c1d6e564d4a22, lang: de}
 ---
 
 # Sprachanpassung
@@ -9,7 +9,7 @@ translated_from: {source: md/language-adaptation.md, sha256: dc6e7405594f53efa50
 
 *Leser: Betreiber, Integratoren, Produktmanagement*
 
-**aomation GmbH — Oktober 2026**
+**aomation GmbH**
 
 ## Das Liefermodell
 
@@ -45,6 +45,41 @@ Jeder Text jeder Sprache kommt aus der höchsten Ebene, die ihn hat:
 - die Verbesserungsebene über beiden;
 - so sehen die Live-Übersetzung der GUI (`/api/v1/lang/<lang>`) und jeder andere Leser eine Anpassung ohne Neubau;
 - `AO_LANG_OVERLAY` nennt ein anderes Überlagerungsverzeichnis als `$AO_DATA/lang`.
+
+Die **Ausweichkette** (`lang_lib::fallback_chain`):
+
+- eine regionale oder Schriftvariante liest ihre Grundsprache unter sich: `pt-br` → `pt` → Englisch, `zh-hant` → `zh` → Englisch;
+- die Dateien einer Variante enthalten nur, was von ihrer Grundsprache abweicht;
+- `$AO_DATA/lang/fallback.yaml` nennt eine andere Kette für einen Code: `gl: [es, pt]`;
+- jede Sprache der Kette bringt ihre drei Ebenen mit; die verlangte Sprache gewinnt;
+- Englisch, die Quellsprache, beendet jede Kette.
+
+**Zahlen, Daten und Größen in der Sprache des Lesers** (`lang_lib::format`, Daten aus CLDR 47 eingebettet, kein ICU zur Laufzeit):
+
+| Funktion | en | de | fr |
+|---|---|---|---|
+| `format_int` | 1,234,567 | 1.234.567 | 1 234 567 (schmales geschütztes Leerzeichen) |
+| `format_number` (2 Nachkommastellen) | 1,234.5 | 1.234,5 | 1 234,5 |
+| `format_percent` | 12.5% | 12,5 % | 12,5 % |
+| `format_bytes` | 1.5 GiB | 1,5 GiB | 1,5 GiB |
+| `format_date` kurz | 12/23/2026 | 23.12.2026 | 23/12/2026 |
+| `format_date` lang | December 23, 2026 | 23. Dezember 2026 | 23 décembre 2026 |
+| `format_time` | 3:04 PM | 15:04 | 15:04 |
+
+- Die ausgelieferten Sprachen haben ihre Daten (`pt` ist europäisches Portugiesisch, wie sein Katalog); eine regionale Variante nimmt ihre Grundsprache; jede andere Sprache formatiert wie Englisch.
+- Spanisch, Polnisch und Portugiesisch lassen eine vierstellige Zahl ungruppiert (die Mindestziffern der CLDR für die Gruppierung).
+- `plural_category(lang, "2")` liefert die Pluralkategorie der CLDR — `one`, `few`, `many`, `other` (Polnisch `few` für 2–4, `many` für 5–21 …); danach wählt eine pluralfähige Meldungssyntax aus.
+- Die Meldungssyntax, die das nutzt (MessageFormat 2.0 oder Fluent), ist noch offen; bis dahin hat ein Katalogwert keine Pluralvarianten.
+
+**Kontextschlüssel** — ein englischer Text mit zwei Bedeutungen:
+
+- „Status“ eines Laufs und „Status“ eines Kontos brauchen in einer Sprache womöglich zwei Wörter;
+- der Katalog enthält je Bedeutung einen Eintrag mit dem Schlüssel `<context>|<English>`: `run.status|Status`, `account.state|Status`;
+- ein Kontext besteht aus Kleinbuchstaben, Ziffern, `.`, `_`, `-` und beginnt mit einem Buchstaben;
+- die GUI nennt den Kontext eines Elements (und alles darin) in `data-i18n-ctx="run.status"`; der DOM-Übersetzer nimmt zuerst den Eintrag des Kontexts, sonst den einfachen;
+- `lang_lib::translate_ctx` und `translate_in` tun dasselbe für ein Programm;
+- das Englisch jedes Kontextschlüssels behält einen einfachen Eintrag daneben (ein Unit-Test hält die ausgelieferten Kataloge daran);
+- der Export nach PO schreibt den Kontext als `msgctxt`, der nach XLIFF als `name` der Einheit.
 
 Ein **erneuter Lauf der maschinellen Anpassung berührt nie die Verbesserungsebene**:
 Der Übersetzer schreibt die lokale Ebene, Menschen schreiben die
@@ -98,9 +133,9 @@ zählen, was fehlt, und bepreisen es mit der Preistabelle des Dokumentübersetze
 bevor Sie entscheiden). Für eine Sprache, die **noch nicht da ist**, ist das die ganze
 Flotte:
 
-Eine Sprache (`tr`) zur ganzen Flotte hinzufügen, wie das Fenster es
-am 2026-10-26 zählte (Preise mit Stand 2026-10-19, USD, Claude = claude-sonnet-5-5
-über Message Batches):
+Ein Beispiel, was das Hinzufügen einer Sprache (`tr`) zur ganzen Flotte kostet, wie
+das Fenster es zählt (USD, Claude = claude-sonnet-5-5 über Message Batches; Mengen
+und Preise sind die der Zählung — das Fenster zeigt die aktuellen):
 
 | Teil | Einträge / Seiten | Zeichen | claude | deepl |
 |---|---|---|---|---|
@@ -151,12 +186,19 @@ Die Regeln und Mengen, die das Fenster schreibt, liegen neben den Katalogen —
 lang-Checkouts oder `$AO_DATA/lang/` auf einer Installation —, und das
 Kommando liest dieselben.
 
+## Der KI-Review-Durchgang
+
+Mit `aoex translate --review true --lang <lang>` liest ein zweites Modell jeden
+Katalogeintrag neben seinem Englisch:
+
+- es bewertet Genauigkeit, Flüssigkeit und Passung; unter `--review-threshold` schlägt es einen besseren Text vor, mit Begründung und Rückübersetzung;
+- ein Vorschlag landet in der Verbesserungsebene als *suggestion* — eine Person nimmt ihn an oder lehnt ihn ab, vorher wird nichts ausgeliefert;
+- `--review-scope machine` (der Standard) lässt aus, was eine Person geprüft oder freigegeben hat, `all` nimmt auch das;
+- ein Vorschlag, der einen Platzhalter verliert, wird abgelehnt; die Engine ist claude, DeepL hat keinen Review-Modus;
+- `--estimate true` zählt und sendet nichts, `--yes true` führt aus.
+
 ## Was nicht gebaut ist
 
-- der **KI-Review-Durchgang** (ein zweites Modell, das Genauigkeit, Flüssigkeit und
-  Passung bewertet, einen besseren Text mit Begründung vorschlägt, Rückübersetzung als
-  Prüfung) braucht einen Review-Modus des Übersetzers; seine Vorschläge werden
-  als Vorschläge ankommen;
 - das „das liest sich falsch“ eines Lesers von überall in der GUI: Die API
   (`POST /api/v1/translations/suggest`) und das 💬 des Fensters gibt es, die
   Aktion beim Darüberfahren an Ort und Stelle ist nicht gebaut;

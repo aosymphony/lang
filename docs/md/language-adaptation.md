@@ -8,7 +8,7 @@ kind: operations
 
 *Consumers: operators, integrators, product management*
 
-**aomation GmbH — October 2026**
+**aomation GmbH**
 
 ## The delivery model
 
@@ -132,9 +132,10 @@ count what is missing and price it with the docs translator's price table
 before deciding). For a language **not here yet**, that is the whole
 fleet:
 
-Adding one language (`tr`) to the whole fleet, as the window counted it
-on 2026-10-26 (prices as of 2026-10-19, USD, Claude = claude-sonnet-5-5
-over Message Batches):
+An example of what adding one language (`tr`) to the whole fleet costs, as
+the window counts it (USD, Claude = claude-sonnet-5-5 over Message Batches;
+the counts and the prices are those of the count — the window shows the
+current ones):
 
 | part | entries / pages | characters | claude | deepl |
 |---|---|---|---|---|
@@ -185,12 +186,19 @@ The rules and sets the window writes live beside the catalogues —
 lang checkout, or `$AO_DATA/lang/` on an installation — and the
 command reads the same ones.
 
+## The AI review pass
+
+`aoex translate --review true --lang <lang>` lets a second model read each
+catalogue entry beside its English:
+
+- it scores accuracy, fluency and fit; below `--review-threshold` it proposes a better text with its reason and a back-translation;
+- a proposal lands in the improvement layer as a *suggestion* — a person accepts or rejects it, nothing is served before;
+- `--review-scope machine` (the default) leaves out what a person reviewed or approved, `all` takes those too;
+- a proposal that drops a placeholder is refused; the engine is claude, DeepL has no review mode;
+- `--estimate true` counts and sends nothing, `--yes true` runs.
+
 ## What is not built
 
-- the **AI review pass** (a second model scoring accuracy, fluency and
-  fit, proposing a better text with its reason, back-translation as a
-  check) needs a review mode of the translator; its proposals will land
-  as suggestions;
 - a reader's "this reads wrong" from anywhere in the GUI: the API
   (`POST /api/v1/translations/suggest`) and the window's 💬 exist, the
   in-place hover action is not built;
