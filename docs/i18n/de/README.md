@@ -1,10 +1,10 @@
 ---
-translated_from: {source: ../README.md, sha256: 554e7905e4d38e9c8625b6b3db9e15d1430f7d29a1b1b8829247e4e3a30c5fd1, lang: de}
+translated_from: {source: ../README.md, sha256: b7c63d5c54ec854737594829d94b808ad1f99e7d5ed97ddc8d30ee9e56d58386, lang: de}
 ---
 
 # lang — das Übersetzungssubstrat
 
-`ao-lang` enthält die Sprachkataloge der Flotte: YAML-Maps je Sprache,
+lang enthält die Sprachkataloge der Flotte: YAML-Maps je Sprache,
 deren Schlüssel die **englischen Quelltexte** sind (Englisch ist die
 Quellsprache). Die Kataloge sind die einzige Quelle; jede Oberfläche nutzt
 sie.
@@ -38,14 +38,14 @@ je Sprache, wie viele GUI-Texte und Meldungsvorlagen ihrem Katalog
 fehlen (der Übersetzungsstand, es wird nichts gesendet).
 
 - Ein seit der letzten Übersetzung hinzugekommener Text bleibt englisch, bis ein Übersetzer ihn ergänzt.
-- Vorerst nur Englisch (Benutzer 2026-11-15): Der Flottentest `every_fleet_message_template_has_an_entry` meldet eine Meldung ohne Eintrag und besteht; `AO_LANG_COVERAGE=strict` lässt ihn für einen Übersetzungslauf fehlschlagen.
+- Vorerst nur Englisch: Der Flottentest `every_fleet_message_template_has_an_entry` meldet eine Meldung ohne Eintrag und besteht; `AO_LANG_COVERAGE=strict` lässt ihn für einen Übersetzungslauf fehlschlagen.
 - Füllen Sie die Lücken vor einem Schnitt: `aoex translate --kind gui,messages --lang <lang>`.
 - Es braucht `AO_DOCS_PYTHON` (ein Python mit PyYAML) und den Docs-Checkout neben diesem.
 
 ## Familiengraphen
 
 - Rust-Abhängige: guip (liefert die Kataloge an jede GUI).
-- msgh ist kein Abhängiger: Meldungstexte werden über die Überlagerung übersetzt, die `aoex translate --kind messages` schreibt.
+- msgh-lib (Feature `lang`, `AO_MSG_LANG`): die stderr-Zeile einer Katalogmeldung in der Sprache des Bedieners; das Journal bleibt englisch; Meldungstexte werden über die Überlagerung übersetzt, die `aoex translate --kind messages` schreibt.
 - wf-Abhängigkeiten: keine.
 
 ## Diagramme
