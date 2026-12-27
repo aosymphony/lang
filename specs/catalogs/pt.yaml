@@ -3610,7 +3610,7 @@
 # USER1001I
 "re:^(.*?) account\\(s\\) recertified — access confirmed by (.*?): (.*?)$": "$1 conta(s) recertificada(s) — acesso confirmado por $2: $3"
 # USER1002W
-"re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(set-roles, the GUI's account window\\)$": "$1 conta(s): acesso RETIRADO por $2: $3 — apenas registado, todas as funções permanecem até um administrador as alterar (set-roles, a janela de contas da GUI)"
+"re:^(.*?) account\\(s\\): access WITHDRAWN by (.*?): (.*?) — recorded only, every role stays until an administrator changes it \\(`aoex usrm revoke`, the GUI's account window\\)$": "$1 conta(s): acesso RETIRADO por $2: $3 — apenas registado, todas as funções permanecem até um administrador as alterar (`aoex usrm revoke`, a janela de contas da GUI)"
 # USER1011E
 "re:^no account (.*?) in the access review — `aoex usrm access review` lists them; nothing recorded$": "nenhuma conta $1 na revisão de acessos — `aoex usrm access review` lista-as; nada registado"
 # USER1012E
