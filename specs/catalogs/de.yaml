@@ -7069,3 +7069,4 @@
 "re:^its links: the switch did not answer on (.+)$": "seine Verbindungen: Der Switch hat am $1 nicht geantwortet"
 "re:^access check unavailable — (.+)$": "die Zugriffsprüfung ist nicht erreichbar — $1"
 "re:^gave no answer: (.+)$": "gab keine Antwort: $1"
+"re:^(.+): absent — no asset export, no dependency edges$": "$1: fehlt — kein Export der Anlagen, keine Abhängigkeiten"
