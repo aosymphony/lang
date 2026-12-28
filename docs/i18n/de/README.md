@@ -1,8 +1,8 @@
 ---
-translated_from: {source: ../README.md, sha256: b7c63d5c54ec854737594829d94b808ad1f99e7d5ed97ddc8d30ee9e56d58386, lang: de}
+translated_from: {source: ../README.md, sha256: 60968e826ec281403a5a4d7ce3f924d5e0bbb690904c461fb31bf5d72fae8a38, lang: de}
 ---
 
-# lang — das Übersetzungssubstrat
+# lang — die Übersetzungskataloge
 
 lang enthält die Sprachkataloge der Flotte: YAML-Maps je Sprache,
 deren Schlüssel die **englischen Quelltexte** sind (Englisch ist die
@@ -17,7 +17,7 @@ sie.
 | **lokale Schichten** | `$AO_DATA/lang/<code>.yaml` (die maschinelle Anpassung der Installation — jede Sprache, zum Beispiel `tr`) und `$AO_DATA/lang/improve/<code>.yaml` (geprüft / freigegeben), von `catalog()` über dem eingebetteten Katalog gelesen — siehe [Sprachanpassung](docs/md/language-adaptation.md) |
 | **vorübersetzte Komponenten** | die zweite Lieferart, die die Nahtstelle erlaubt (Folgeschritt): ausgelieferte Komponentenbündel je Sprache |
 
-> **Substrat · eingebettet** · Oberflächen: eingebettet (`lang-lib`), ausgeliefert von den GUI-Daemons der Familien
+> **Commons · eingebettet** · Oberflächen: eingebettet (`lang-lib`), ausgeliefert von den GUI-Daemons der Familien
 
 ## Nutzung
 
