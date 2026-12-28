@@ -7076,6 +7076,8 @@
 "PostgreSQL under pgha": "PostgreSQL pod pgha"
 "It keeps the data of applications in a PostgreSQL database.": "Przechowuje dane aplikacji w bazie danych PostgreSQL."
 "if the primary fails, a standby takes over, as long as more than half of the nodes are left": "gdy główny ulegnie awarii, pracę przejmuje standby, dopóki pozostaje więcej niż połowa węzłów"
+"It is a PostgreSQL database; pgha decides which node is the primary.": "To baza danych PostgreSQL; pgha decyduje, który węzeł jest główny."
+"the health command of this node is of an older release": "polecenie kondycji tego węzła pochodzi ze starszego wydania"
 "It shares a few connections to the database aopg1 among many programs of its node.": "Dzieli kilka połączeń z bazą danych aopg1 między wiele programów swojego węzła."
 "every node needs its own: only the services of that node use it": "każdy węzeł potrzebuje własnego: używają go tylko usługi tego węzła"
 "It shares a few connections to the database aopg2 among many programs of its node.": "Dzieli kilka połączeń z bazą danych aopg2 między wiele programów swojego węzła."

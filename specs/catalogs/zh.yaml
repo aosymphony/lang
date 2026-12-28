@@ -7080,6 +7080,8 @@
 "PostgreSQL under pgha": "pgha 管理的 PostgreSQL"
 "It keeps the data of applications in a PostgreSQL database.": "它在 PostgreSQL 数据库中保存应用的数据。"
 "if the primary fails, a standby takes over, as long as more than half of the nodes are left": "只要剩余节点超过一半，主库故障时就由备库接管"
+"It is a PostgreSQL database; pgha decides which node is the primary.": "这是一个 PostgreSQL 数据库；由 pgha 决定哪个节点是主节点。"
+"the health command of this node is of an older release": "此节点的健康命令来自较旧的版本"
 "It shares a few connections to the database aopg1 among many programs of its node.": "它把到数据库 aopg1 的少量连接分给所在节点的许多程序使用。"
 "every node needs its own: only the services of that node use it": "每个节点都需要自己的：只有该节点的服务使用它"
 "It shares a few connections to the database aopg2 among many programs of its node.": "它把到数据库 aopg2 的少量连接分给所在节点的许多程序使用。"
