@@ -6769,6 +6769,6 @@
 "re:^run (.*?) waits for the workflow daemon of node (.*?) alone: (.*?)$": "l'esecuzione $1 attende solo il daemon di workflow del nodo $2: $3"
 "re:^run (.*?) of the shared queue is taken by this node \\((.*?)\\): job (.*?) of the cluster$": "l'esecuzione $1 della coda condivisa è presa da questo nodo ($2): job $3 del cluster"
 "re:^this node takes no run of the cluster: (.*?)$": "questo nodo non prende alcuna esecuzione del cluster: $1"
-"the access key can be read again: this node takes runs of the cluster": "la chiave di accesso è di nuovo leggibile: questo nodo prende esecuzioni del cluster"
+"this node takes runs of the cluster again": "questo nodo prende di nuovo esecuzioni del cluster"
 "re:^the shared queue was not looked at: (.*?)$": "la coda condivisa non è stata esaminata: $1"
 "re:^run (.*?) is NOT yet known to be in the cluster's queue: (.*?)\\. It waits on node (.*?), whose workflow daemon puts it there when the store answers$": "NON è ancora noto se l'esecuzione $1 sia nella coda del cluster: $2. Attende sul nodo $3, il cui daemon di workflow la inserirà quando l'archivio risponderà"
