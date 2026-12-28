@@ -6765,3 +6765,8 @@
 "number of the approval:": "número da aprovação:"
 "re:^(\\S+) is the primary of (\\S+) now$": "$1 é agora o primário de $2"
 "re:^no member can take over now: (.+)$": "nenhum membro pode assumir agora: $1"
+"re:^The node (\\S+) does not answer \\((.+)\\): its runs are shown as it said them last, newer ones are missing\\.$": "O nó $1 não responde ($2): as suas execuções são mostradas como ele as comunicou pela última vez; faltam as mais recentes."
+"re:^The node (\\S+) does not answer \\((.+)\\): the results of its runs are missing here\\.$": "O nó $1 não responde ($2): faltam aqui os resultados das suas execuções."
+"the node that ran the run and keeps its record, output and results; ⚠: it does not answer, the row is what it said last": "o nó que realizou a execução e guarda o seu registo, a sua saída e os seus resultados; ⚠: não responde, a linha mostra o que comunicou por último"
+"re:^kept on the node (\\S+) — run id (\\S+)$": "guardada no nó $1 — id da execução $2"
+"re:^another draft was changed at the same time and is kept: (.+)$": "outro rascunho foi alterado ao mesmo tempo e é mantido: $1"
