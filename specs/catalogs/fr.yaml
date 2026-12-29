@@ -7515,3 +7515,5 @@
 "re:^copied: (.+)$": "copié : $1"
 "re:^saved — version (\\d+)$": "enregistré — version $1"
 "not saved — it is used elsewhere, and the save was not confirmed": "non enregistré — elle est utilisée ailleurs et l'enregistrement n'a pas été confirmé"
+"a step that waits says what for: choose “nothing” above to make it run a command again": "une étape qui attend dit quoi : choisissez « rien » ci-dessus pour qu'elle exécute de nouveau une commande"
+"set how often a failure is tried again first": "indiquez d'abord combien de fois un échec est réessayé"

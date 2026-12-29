@@ -7520,3 +7520,5 @@
 "re:^copied: (.+)$": "已复制：$1"
 "re:^saved — version (\\d+)$": "已保存 — 版本 $1"
 "not saved — it is used elsewhere, and the save was not confirmed": "未保存 — 它在别处被使用，且保存未被确认"
+"a step that waits says what for: choose “nothing” above to make it run a command again": "等待的步骤要说明等待什么：在上方选择“无”可让它重新运行命令"
+"set how often a failure is tried again first": "请先设置失败后的重试次数"

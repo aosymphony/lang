@@ -7516,3 +7516,5 @@
 "re:^copied: (.+)$": "copiato: $1"
 "re:^saved — version (\\d+)$": "salvato — versione $1"
 "not saved — it is used elsewhere, and the save was not confirmed": "non salvato — è usata altrove e il salvataggio non è stato confermato"
+"a step that waits says what for: choose “nothing” above to make it run a command again": "un passo che attende dice che cosa: scegliere «niente» sopra perché esegua di nuovo un comando"
+"set how often a failure is tried again first": "indicare prima quante volte si riprova un errore"
