@@ -7441,3 +7441,4 @@
 "re:^(.+?): (.+?) MiB, and the window shows text up to (.+?) MiB: download it$": "$1: $2 MiB, a okno pokazuje tekst do $3 MiB: pobierz plik"
 "re:^(.+?): the server answered (\\d+): download it$": "$1: serwer odpowiedział $2: pobierz plik"
 "re:^the engines could not be read: (.+?)$": "nie udało się odczytać silników: $1"
+"re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "przebieg #$1: wiersz został usunięty; przebieg $2 z $3 to inny przebieg i został zachowany"

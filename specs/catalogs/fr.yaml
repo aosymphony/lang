@@ -7440,3 +7440,4 @@
 "re:^(.+?): (.+?) MiB, and the window shows text up to (.+?) MiB: download it$": "$1 : $2 Mio, et la fenêtre affiche du texte jusqu'à $3 Mio : téléchargez-le"
 "re:^(.+?): the server answered (\\d+): download it$": "$1 : le serveur a répondu $2 : téléchargez-le"
 "re:^the engines could not be read: (.+?)$": "les moteurs n'ont pas pu être lus : $1"
+"re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "exécution #$1 : la ligne est supprimée ; l'exécution $2 du $3 est une autre exécution et a été conservée"
