@@ -7414,3 +7414,8 @@
 "What the graph of a run shows when a step ran more than once in it: every instance with its number (copy, copy #2), or the newest one alone. It changes the picture only; the run and its record stay as they are. Per account; the switch above the graph changes it too.": "Was der Graph eines Laufs zeigt, wenn ein Schritt darin mehr als einmal lief: jede Instanz mit ihrer Nummer (copy, copy #2) oder nur die neueste. Es ändert nur das Bild; der Lauf und sein Protokoll bleiben, wie sie sind. Je Konto; der Schalter über dem Graphen ändert es auch."
 "How the graph of a run opens a step that contains a workflow: as one box, or as a frame that holds its steps. The signs on a box still open and close that one. It changes the picture only. Per account; the switch above the graph changes it too.": "Wie der Graph eines Laufs einen Schritt öffnet, der einen Workflow enthält: als ein Kasten oder als Rahmen mit seinen Schritten. Die Zeichen an einem Kasten öffnen und schließen weiterhin diesen einen. Es ändert nur das Bild. Je Konto; der Schalter über dem Graphen ändert es auch."
 "re:^the engines could not be read: (.+?)$": "die Engines konnten nicht gelesen werden: $1"
+"not read: log in first": "nicht gelesen: bitte zuerst anmelden"
+"not read: the daemon does not answer": "nicht gelesen: der Dienst antwortet nicht"
+"not read yet: the daemon was away": "noch nicht gelesen: der Dienst war nicht erreichbar"
+"still reading — waiting for the daemon": "wird noch gelesen – es wird auf den Dienst gewartet"
+"re:^could not be read: (.+?)$": "konnte nicht gelesen werden: $1"
