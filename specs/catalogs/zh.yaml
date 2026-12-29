@@ -7166,6 +7166,7 @@
 "confirm that you read the warning": "确认您已阅读警告"
 "type its name: every node is meant": "输入其名称：涉及所有节点"
 "service|refused": "已拒绝"
+"refused": "已拒绝"
 "not reached": "无法到达"
 "not touched": "未处理"
 "can be done": "可以执行"
