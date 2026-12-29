@@ -7432,3 +7432,4 @@
 "re:^(.+?): its content is no picture \\(png, jpg, webp, gif, svg\\): download it$": "$1: il contenuto non è un'immagine (png, jpg, webp, gif, svg): scaricatelo"
 "re:^(.+?): (.+?) MiB, and the window shows pictures up to (.+?) MiB: download it$": "$1: $2 MiB, e la finestra mostra immagini fino a $3 MiB: scaricatelo"
 "re:^the engines could not be read: (.+?)$": "non è stato possibile leggere i motori: $1"
+"re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "esecuzione #$1: la riga è stata eliminata; l'esecuzione $2 del $3 è un'altra esecuzione ed è stata conservata"
