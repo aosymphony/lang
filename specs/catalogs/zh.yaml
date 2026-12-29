@@ -6638,6 +6638,7 @@
 "process, service": "进程，服务"
 "start · restart · stop act now; enable: it starts by itself when the node boots, disable: it does not — both change nothing now. Each is asked back once and needs the right to operate services": "start · restart · stop 立即生效；enable：节点开机时自动启动，disable：不自动启动 — 两者现在都不改变任何东西。每项操作会确认一次，且需要操作服务的权限"
 "the hover on a name says how the engine is set up": "悬停在名称上可查看引擎的设置方式"
+"the hover on a name says how the service is set up": "悬停在名称上可查看服务的设置方式"
 "the node this row is about: op acts there": "此行所属的节点：op 在该节点上生效"
 "running · stopped · unknown (the probe did not answer)": "运行中 · 已停止 · 未知（探测未得到响应）"
 "the account the engine runs as": "运行引擎所用的账户"

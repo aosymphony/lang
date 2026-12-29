@@ -6634,6 +6634,7 @@
 "process, service": "proces, usługa"
 "start · restart · stop act now; enable: it starts by itself when the node boots, disable: it does not — both change nothing now. Each is asked back once and needs the right to operate services": "start · restart · stop działają od razu; enable: silnik uruchamia się sam przy starcie węzła, disable: nie uruchamia się — oba niczego teraz nie zmieniają. Każde wymaga jednego potwierdzenia i prawa do obsługi usług"
 "the hover on a name says how the engine is set up": "dymek przy nazwie mówi, jak silnik jest skonfigurowany"
+"the hover on a name says how the service is set up": "dymek przy nazwie mówi, jak usługa jest skonfigurowana"
 "the node this row is about: op acts there": "węzeł, którego dotyczy ten wiersz: op działa tam"
 "running · stopped · unknown (the probe did not answer)": "działa · zatrzymany · nieznany (sonda nie odpowiedziała)"
 "the account the engine runs as": "konto, na którym działa silnik"
