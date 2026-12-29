@@ -7439,3 +7439,4 @@
 "re:^(.+?): its content is no text: download it$": "$1 : son contenu n'est pas du texte : téléchargez-le"
 "re:^(.+?): (.+?) MiB, and the window shows text up to (.+?) MiB: download it$": "$1 : $2 Mio, et la fenêtre affiche du texte jusqu'à $3 Mio : téléchargez-le"
 "re:^(.+?): the server answered (\\d+): download it$": "$1 : le serveur a répondu $2 : téléchargez-le"
+"re:^the engines could not be read: (.+?)$": "les moteurs n'ont pas pu être lus : $1"
