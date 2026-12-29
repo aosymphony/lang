@@ -7418,3 +7418,4 @@
 "What the graph of a run shows when a step ran more than once in it: every instance with its number (copy, copy #2), or the newest one alone. It changes the picture only; the run and its record stay as they are. Per account; the switch above the graph changes it too.": "步骤在一次运行中运行多次时，运行图显示什么：每个实例及其编号（copy、copy #2），或仅最新的一个。它只改变图像；运行及其记录保持不变。按账户保存；图上方的开关也可更改。"
 "How the graph of a run opens a step that contains a workflow: as one box, or as a frame that holds its steps. The signs on a box still open and close that one. It changes the picture only. Per account; the switch above the graph changes it too.": "运行图如何打开包含工作流的步骤：作为一个方框，或作为包含其步骤的框。方框上的符号仍然只打开和关闭该方框。它只改变图像。按账户保存；图上方的开关也可更改。"
 "re:^the engines could not be read: (.+?)$": "无法读取引擎：$1"
+"re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "运行 #$1：该行已删除；$3 的运行 $2 是另一次运行，已保留"
