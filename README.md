@@ -1,4 +1,4 @@
-# lang — the translation substrate
+# lang — the translation catalogues
 
 lang holds the fleet's language catalogs: per-language YAML maps
 keyed by the **English source strings** (English is the source
@@ -13,7 +13,7 @@ them.
 | **local layers** | `$AO_DATA/lang/<code>.yaml` (the installation's machine adaptation — any language, e.g. `tr`) and `$AO_DATA/lang/improve/<code>.yaml` (reviewed / approved), read by `catalog()` over the embedded catalogue — see [Language adaptation](docs/md/language-adaptation.md) |
 | **pre-translated components** | the second delivery mode the seam allows (follow-up): shipped component bundles per language |
 
-> **substrate · embedded** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
+> **commons · embedded** · surfaces: embedded (`lang-lib`), served by the family GUI daemons
 
 ## Usage
 
