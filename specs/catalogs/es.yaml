@@ -7152,6 +7152,7 @@
 "stops with it:": "se detiene con él:"
 "It stays stopped, also after an update and a reboot, until somebody starts it.": "Sigue detenido, también tras una actualización y un reinicio, hasta que alguien lo inicie."
 "service|why:": "motivo:"
+"why:": "motivo:"
 "service|start": "iniciar"
 "service|stop": "detener"
 "service|restart": "reiniciar"

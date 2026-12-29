@@ -7152,6 +7152,7 @@
 "stops with it:": "zatrzymuje się razem z nią:"
 "It stays stopped, also after an update and a reboot, until somebody starts it.": "Pozostaje zatrzymana, także po aktualizacji i restarcie, dopóki ktoś jej nie uruchomi."
 "service|why:": "powód:"
+"why:": "powód:"
 "service|start": "uruchom"
 "service|stop": "zatrzymaj"
 "service|restart": "uruchom ponownie"

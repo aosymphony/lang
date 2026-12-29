@@ -7156,6 +7156,7 @@
 "stops with it:": "随之停止："
 "It stays stopped, also after an update and a reboot, until somebody starts it.": "它会一直保持停止，更新和重启后也是如此，直到有人启动它。"
 "service|why:": "原因："
+"why:": "原因："
 "service|start": "启动"
 "service|stop": "停止"
 "service|restart": "重启"
