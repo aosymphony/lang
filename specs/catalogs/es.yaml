@@ -7431,3 +7431,4 @@
 "the picture": "la imagen"
 "re:^(.+?): its content is no picture \\(png, jpg, webp, gif, svg\\): download it$": "$1: su contenido no es una imagen (png, jpg, webp, gif, svg): descárguelo"
 "re:^(.+?): (.+?) MiB, and the window shows pictures up to (.+?) MiB: download it$": "$1: $2 MiB, y la ventana muestra imágenes de hasta $3 MiB: descárguelo"
+"re:^the engines could not be read: (.+?)$": "no se han podido leer los motores: $1"

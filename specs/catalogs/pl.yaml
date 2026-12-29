@@ -7431,3 +7431,4 @@
 "the picture": "obraz"
 "re:^(.+?): its content is no picture \\(png, jpg, webp, gif, svg\\): download it$": "$1: zawartość nie jest obrazem (png, jpg, webp, gif, svg): pobierz plik"
 "re:^(.+?): (.+?) MiB, and the window shows pictures up to (.+?) MiB: download it$": "$1: $2 MiB, a okno pokazuje obrazy do $3 MiB: pobierz plik"
+"re:^the engines could not be read: (.+?)$": "nie udało się odczytać silników: $1"

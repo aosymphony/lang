@@ -7435,3 +7435,4 @@
 "the picture": "图片"
 "re:^(.+?): its content is no picture \\(png, jpg, webp, gif, svg\\): download it$": "$1：其内容不是图片（png、jpg、webp、gif、svg）：请下载"
 "re:^(.+?): (.+?) MiB, and the window shows pictures up to (.+?) MiB: download it$": "$1：$2 MiB，而窗口最多显示 $3 MiB 的图片：请下载"
+"re:^the engines could not be read: (.+?)$": "无法读取引擎：$1"

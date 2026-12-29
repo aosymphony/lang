@@ -7430,3 +7430,4 @@
 "the picture": "l'image"
 "re:^(.+?): its content is no picture \\(png, jpg, webp, gif, svg\\): download it$": "$1 : son contenu n'est pas une image (png, jpg, webp, gif, svg) : téléchargez-le"
 "re:^(.+?): (.+?) MiB, and the window shows pictures up to (.+?) MiB: download it$": "$1 : $2 Mio, et la fenêtre affiche des images jusqu'à $3 Mio : téléchargez-le"
+"re:^the engines could not be read: (.+?)$": "les moteurs n'ont pas pu être lus : $1"
