@@ -7446,3 +7446,8 @@
 "re:^(.+?): the server answered (\\d+): download it$": "$1：服务器返回 $2：请下载"
 "re:^the engines could not be read: (.+?)$": "无法读取引擎：$1"
 "re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "运行 #$1：该行已删除；$3 的运行 $2 是另一次运行，已保留"
+"not read: log in first": "未读取：请先登录"
+"not read: the daemon does not answer": "未读取：服务没有响应"
+"not read yet: the daemon was away": "尚未读取：服务曾不可用"
+"still reading — waiting for the daemon": "仍在读取：正在等待服务"
+"re:^could not be read: (.+?)$": "无法读取：$1"

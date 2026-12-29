@@ -7442,3 +7442,8 @@
 "re:^(.+?): the server answered (\\d+): download it$": "$1: il server ha risposto $2: scaricatelo"
 "re:^the engines could not be read: (.+?)$": "non è stato possibile leggere i motori: $1"
 "re:^run #(\\d+): the row is deleted; run (\\d+) of (.+?) is another run and was kept$": "esecuzione #$1: la riga è stata eliminata; l'esecuzione $2 del $3 è un'altra esecuzione ed è stata conservata"
+"not read: log in first": "non letto: prima accedere"
+"not read: the daemon does not answer": "non letto: il servizio non risponde"
+"not read yet: the daemon was away": "non ancora letto: il servizio non era raggiungibile"
+"still reading — waiting for the daemon": "lettura in corso: in attesa del servizio"
+"re:^could not be read: (.+?)$": "non è stato possibile leggere: $1"
