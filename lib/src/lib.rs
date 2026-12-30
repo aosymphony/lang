@@ -61,16 +61,93 @@ pub fn valid_code(code: &str) -> bool {
         && code.split('-').count() <= 2
 }
 
-/// The overlay's entries for a language (empty without a file; a file
-/// that does not parse is read as empty — the embedded catalogue stands).
+/// A LAYER'S FILE: none is no entries. One that is there and does not read or
+/// parse is said once on stderr with its reason and gives none — the shipped
+/// catalogue stands; one entry that is no text costs itself, not the others.
+fn layer_file(p: &Path) -> Result<Option<String>, String> {
+    match std::fs::read_to_string(p) {
+        Ok(t) => Ok(Some(t)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(format!("{}: {e}", p.display())),
+    }
+}
+
+/// Say a problem of a layer once per process.
+fn say_once(problem: &str) {
+    static SAID: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
+    if !said.iter().any(|s| s == problem) {
+        eprintln!("translations: {problem}");
+        said.push(problem.to_string());
+    }
+}
+
+/// An overlay file's text → its entries, and what in it is no translation.
+pub fn overlay_entries(text: &str) -> Result<(HashMap<String, String>, Vec<String>), String> {
+    if let Ok(m) = serde_yaml::from_str::<Option<HashMap<String, String>>>(text) {
+        return Ok((m.unwrap_or_default(), Vec::new()));
+    }
+    let m = serde_yaml::from_str::<HashMap<String, serde_yaml::Value>>(text).map_err(|e| e.to_string())?;
+    let (mut out, mut no) = (HashMap::new(), Vec::new());
+    for (k, v) in m {
+        match v {
+            serde_yaml::Value::String(s) => drop(out.insert(k, s)),
+            serde_yaml::Value::Number(n) => drop(out.insert(k, n.to_string())),
+            serde_yaml::Value::Bool(b) => drop(out.insert(k, b.to_string())),
+            _ => no.push(k),
+        }
+    }
+    no.sort();
+    Ok((out, no))
+}
+
+/// WHAT KEEPS A LOCAL LAYER FROM BEING USED: one line per file of the
+/// overlay, its improvement layer and its fallback list that does not read
+/// or parse, and per entry that is no text. Empty: all of it is in force.
+pub fn problems_in(overlay: &Path) -> Vec<String> {
+    let mut out = Vec::new();
+    for l in overlay_languages_in(overlay) {
+        let p = overlay.join(format!("{l}.yaml"));
+        match layer_file(&p).and_then(|t| overlay_entries(&t.unwrap_or_default()).map_err(|e| format!("{}: {e}", p.display()))) {
+            Ok((_, no)) => out.extend(no.iter().map(|k| format!("{}: {k:?} is no text", p.display()))),
+            Err(e) => out.push(e),
+        }
+    }
+    let improve = overlay.join("improve");
+    out.extend(overlay_languages_in(&improve).iter().filter_map(|l| improvements(&improve.join(format!("{l}.yaml"))).err()));
+    out.extend(fallbacks(overlay).err());
+    out
+}
+
+/// The overlay's entries for a language (empty without a file).
 pub fn overlay_in(dir: &Path, lang: &str) -> HashMap<String, String> {
     if !valid_code(lang) {
         return HashMap::new();
     }
-    std::fs::read_to_string(dir.join(format!("{lang}.yaml")))
-        .ok()
-        .and_then(|t| serde_yaml::from_str::<Option<HashMap<String, String>>>(&t).ok().flatten())
-        .unwrap_or_default()
+    let p = dir.join(format!("{lang}.yaml"));
+    match layer_file(&p).and_then(|t| overlay_entries(&t.unwrap_or_default()).map_err(|e| format!("{}: {e}", p.display()))) {
+        Ok((m, no)) => {
+            no.iter().for_each(|k| say_once(&format!("{}: {k:?} is no text", p.display())));
+            m
+        }
+        Err(e) => {
+            say_once(&e);
+            HashMap::new()
+        }
+    }
+}
+
+/// The improvement file as it stands: None without one.
+fn improvements(p: &Path) -> Result<Option<serde_yaml::Mapping>, String> {
+    let Some(t) = layer_file(p)? else { return Ok(None) };
+    serde_yaml::from_str::<Option<serde_yaml::Mapping>>(&t).map_err(|e| format!("{}: {e}", p.display()))
+}
+
+/// The operator's fallback list as it stands.
+fn fallbacks(overlay: &Path) -> Result<HashMap<String, Vec<String>>, String> {
+    let p = overlay.join("fallback.yaml");
+    let Some(t) = layer_file(&p)? else { return Ok(HashMap::new()) };
+    serde_yaml::from_str::<Option<HashMap<String, Vec<String>>>>(&t).map(Option::unwrap_or_default).map_err(|e| format!("{}: {e}", p.display()))
 }
 
 /// THE IMPROVEMENT LAYER (user-ruled 2026-10-26: "there also must be an
@@ -84,11 +161,13 @@ pub fn improved_in(dir: &Path, lang: &str) -> HashMap<String, String> {
     if !valid_code(lang) {
         return HashMap::new();
     }
-    let Some(m) = std::fs::read_to_string(dir.join(format!("{lang}.yaml")))
-        .ok()
-        .and_then(|t| serde_yaml::from_str::<serde_yaml::Mapping>(&t).ok())
-    else {
-        return HashMap::new();
+    let m = match improvements(&dir.join(format!("{lang}.yaml"))) {
+        Ok(Some(m)) => m,
+        Ok(None) => return HashMap::new(),
+        Err(e) => {
+            say_once(&e);
+            return HashMap::new();
+        }
     };
     m.into_iter()
         .filter_map(|(k, v)| {
@@ -184,10 +263,7 @@ fn layers_of(overlay: &Path, lang: &str) -> HashMap<String, String> {
 /// are dropped.
 pub fn fallback_chain_in(overlay: &Path, lang: &str) -> Vec<String> {
     let mut out = vec![lang.to_string()];
-    let named: Option<Vec<String>> = std::fs::read_to_string(overlay.join("fallback.yaml"))
-        .ok()
-        .and_then(|t| serde_yaml::from_str::<HashMap<String, Vec<String>>>(&t).ok())
-        .and_then(|mut m| m.remove(lang));
+    let named: Option<Vec<String>> = fallbacks(overlay).unwrap_or_else(|e| (say_once(&e), HashMap::new()).1).remove(lang);
     let next = match named {
         Some(list) => list,
         None => lang.split_once('-').map(|(base, _)| vec![base.to_string()]).unwrap_or_default(),
@@ -328,6 +404,47 @@ pub fn message_key(text: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn own_dir(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("lang-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("improve")).unwrap();
+        d
+    }
+
+    /// ONE BAD ENTRY COSTS ITSELF: a list where a text belongs switched off every other translation of the file
+    #[test]
+    fn one_entry_that_is_no_text_does_not_drop_the_others() {
+        let d = own_dir("oneentry");
+        std::fs::write(d.join("tr.yaml"), "Commands: Komutlar\nRuns: [a, b]\nHosts: 404\n").unwrap();
+        let m = overlay_in(&d, "tr");
+        assert_eq!(m.get("Commands").map(String::as_str), Some("Komutlar"));
+        assert_eq!(m.get("Hosts").map(String::as_str), Some("404"));
+        assert!(!m.contains_key("Runs"));
+        let p = problems_in(&d);
+        assert!(p.len() == 1 && p[0].contains("tr.yaml") && p[0].contains("Runs"), "{p:?}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_layer_that_does_not_parse_is_named_and_one_that_is_empty_is_not() {
+        let d = own_dir("noparse");
+        std::fs::write(d.join("tr.yaml"), "").unwrap();
+        std::fs::write(d.join("nl.yaml"), "# nothing yet\n").unwrap();
+        assert_eq!(problems_in(&d), Vec::<String>::new());
+        assert_eq!(problems_in(&d.join("absent")), Vec::<String>::new());
+        std::fs::write(d.join("tr.yaml"), "Commands: \"Komutlar\n").unwrap();
+        std::fs::write(d.join("improve/de.yaml"), b"Runs: {value: L\xe4ufe, state: approved}\n").unwrap();
+        std::fs::write(d.join("fallback.yaml"), "gl: es\n").unwrap();
+        let p = problems_in(&d);
+        assert_eq!(p.len(), 3, "{p:?}");
+        for f in ["tr.yaml", "de.yaml", "fallback.yaml"] {
+            assert!(p.iter().any(|x| x.contains(f)), "{f}: {p:?}");
+        }
+        // the shipped catalogue stands
+        assert_eq!(catalog_with(&d, "de").get("Commands").map(String::as_str), Some("Befehle"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn german_catalog_loads_and_translates() {

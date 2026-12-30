@@ -45,6 +45,9 @@ Every text of every language comes from the highest layer that has it:
 - so the GUI's live translation (`/api/v1/lang/<lang>`) and every other reader see an adaptation without a rebuild;
 - `AO_LANG_OVERLAY` names another overlay directory than `$AO_DATA/lang`.
 
+A local file that does not read or parse is said once on stderr with its reason, and
+the shipped catalogue stands; one entry that is no text costs only itself.
+
 The **fallback chain** (`lang_lib::fallback_chain`):
 
 - a regional or script variant reads its base language beneath it: `pt-br` → `pt` → English, `zh-hant` → `zh` → English;
