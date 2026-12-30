@@ -35,5 +35,5 @@ topic: configs
 ## The translators' keys
 
 - Claude: `$AO_HOME/config/ai/keys.env`.
-- DeepL: `$AO_HOME/config/docs/deepl.env`.
+- DeepL: `$AO_HOME/config/docu/deepl.env`.
 - Keys are never in a catalog and never in `~/.config`.

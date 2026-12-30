@@ -11,8 +11,8 @@
 # --fleet: the fleet root (default: the fleet ao-lang sits in — the directory
 # above op/ when the checkouts are kept under op/ cl/ internal/);
 # --max-missing: how many missing entries per kind × language pass (default
-# 0). Counts come from the translation status (ao-docs/translate, under
-# $AO_DOCS_PYTHON — PyYAML), which reads the catalogues and sends nothing.
+# 0). Counts come from the translation status (ao-docu/translate, under
+# $AO_DOCU_PYTHON — PyYAML), which reads the catalogues and sends nothing.
 # Exit 0 within the limit, 1 above it, 2 when the status cannot be read.
 set -uo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -32,13 +32,13 @@ while [ $# -gt 0 ]; do
 done
 # a side directory (op/ cl/ internal/ of the layout) stands for the fleet above it
 case "$(basename "$fleet")" in op|cl|internal|in) [ -d "$(dirname "$fleet")/op" ] && fleet="$(dirname "$fleet")" ;; esac
-py="${AO_DOCS_PYTHON:-python3}"
-# ao-docs's checkout: op/docs of the layout, or a flat fleet's docs
-for tool in "$fleet"/op/docs "$fleet"/cl/docs "$fleet"/internal/docs "$fleet"/in/docs "$fleet"/docs; do
+py="${AO_DOCU_PYTHON:-python3}"
+# ao-docu's checkout: op/docu of the layout, or a flat fleet's docu
+for tool in "$fleet"/op/docu "$fleet"/cl/docu "$fleet"/internal/docs "$fleet"/in/docs "$fleet"/docs; do
     tool="$tool/translate/aotranslate.py"; [ -f "$tool" ] && break
 done
-[ -f "$tool" ] || { echo "check-coverage.sh: no $tool — the translation status is ao-docs's" >&2; exit 2; }
-"$py" -c 'import yaml' 2>/dev/null || { echo "check-coverage.sh: $py lacks PyYAML — set AO_DOCS_PYTHON" >&2; exit 2; }
+[ -f "$tool" ] || { echo "check-coverage.sh: no $tool — the translation status is ao-docu's" >&2; exit 2; }
+"$py" -c 'import yaml' 2>/dev/null || { echo "check-coverage.sh: $py lacks PyYAML — set AO_DOCU_PYTHON" >&2; exit 2; }
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 args=(--status --kind gui,messages --fleet "$fleet" --json "$tmp/status.json")
 [ -n "$langs" ] && args+=(--lang "$langs")

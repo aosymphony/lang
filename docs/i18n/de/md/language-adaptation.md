@@ -1,6 +1,6 @@
 ---
 kind: operations
-translated_from: {source: md/language-adaptation.md, sha256: 2d3943b4ca8ce4b5df3697d29c65e3213dfd0da56cd3c4316a0c1d6e564d4a22, lang: de}
+translated_from: {source: md/language-adaptation.md, sha256: d6aab88fe4930a16acbfdfe88e57b38f026e1ffb2ce9382905022727c5fe8eb0, lang: de}
 ---
 
 # Sprachanpassung
@@ -26,7 +26,7 @@ führt die Sprachanpassung aus.
   Build bettet sie ein.
 - Die **Engine** ist `claude` oder `deepl` — die Engines des Dokumentübersetzers.
   Die Schlüssel bleiben im Konfigurationsordner von AO — `$AO_HOME/config/ai/keys.env`
-  (Claude) und `$AO_HOME/config/docs/deepl.env` (DeepL) —, nie in
+  (Claude) und `$AO_HOME/config/docu/deepl.env` (DeepL) —, nie in
   `~/.config`, nie in einem Katalog.
 
 ## Die Ebenen

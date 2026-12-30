@@ -678,7 +678,7 @@
 "display": "显示"
 "display mode — as specs/docs/types.yaml declares it for this type: md renders inline; html is the document as a page in the browser's own rendering; pdf its PDF in the browser's viewer; docx / pptx / xlsx the twin, converted": "显示模式 — 按 specs/docs/types.yaml 对此类型的声明：md 内嵌渲染；html 是文档在浏览器自身渲染下的页面；pdf 是其在浏览器查看器中的 PDF；docx / pptx / xlsx 是转换后的孪生文件"
 "display the command line": "显示命令行"
-"dmsp (its WOPI host)": "dmsp（其 WOPI 主机）"
+"docp (its WOPI host)": "docp（其 WOPI 主机）"
 "do not shorten columns shorter than (characters)": "不缩短短于此值的列（字符数）"
 "Do the work on the plant": "在工厂上执行工作"
 "dock at the bottom again": "重新停靠到底部"
@@ -711,12 +711,12 @@
 "edges OUT of this box leave from here": "离开此框的边从此处发出"
 "edit": "编辑"
 "edit — a define of the same name, its next version": "编辑 — 同名的 define，其下一版本"
-"edit in Collabora — a writable session through dmsp; the save is a new dmsp version and a commit on the branch dmsp/edits (the working copy is not touched)": "在 Collabora 中编辑 — 通过 dmsp 的可写会话；保存为新的 dmsp 版本，并在分支 dmsp/edits 上提交（工作副本不受影响）"
+"edit in Collabora — a writable session through docp; the save is a new docp version and a commit on the branch dmsp/edits (the working copy is not touched)": "在 Collabora 中编辑 — 通过 docp 的可写会话；保存为新的 docp 版本，并在分支 dmsp/edits 上提交（工作副本不受影响）"
 "edit mode — fix errors": "编辑模式 — 修复错误"
 "edit the yaml itself": "直接编辑 yaml"
 "edit this document — save writes the file; git sees it on a checkout": "编辑此文档 — 保存会写入文件；git 在检出时可见"
 "edited — ready to save": "已编辑 — 可保存"
-"editing in Collabora — the save is a new dmsp version and a commit on dmsp/edits": "正在 Collabora 中编辑 — 保存为新的 dmsp 版本，并在 dmsp/edits 上提交"
+"editing in Collabora — the save is a new docp version and a commit on dmsp/edits": "正在 Collabora 中编辑 — 保存为新的 docp 版本，并在 dmsp/edits 上提交"
 "elapsed": "已用时"
 "embedded substrates": "嵌入式基底"
 "ended": "已结束"
@@ -1471,7 +1471,7 @@
 "the checkout": "检出"
 "the claim list — fs:ROOT (shared FS), redb:HOST:PORT, nats:URL": "认领列表 — fs:ROOT（共享文件系统）、redb:HOST:PORT、nats:URL"
 "the cohort pin": "队列固定版本"
-"The Collabora Online (CODE) container the office documents are edited in: the rootless systemd --user unit ao-collabora.service, a Podman Quadlet shipped by ao-guip (specs/deploy/host/collabora/ao-collabora.container, image pinned by digest) and installed by `scripts/aoex.sh guip install host collabora`; `scripts/estate.sh collabora start|stop|status` drive it, and start rewrites its settings when the host's address has changed. It accepts WOPI calls only from the hosts listed — the GUI daemons and dmsp (7890) on the public host and the loopback; dmsp is its WOPI host, and an edit is a dmsp version. Read-only here.": "编辑办公文档所用的 Collabora Online（CODE）容器：无根 systemd --user 单元 ao-collabora.service，由 ao-guip 提供的 Podman Quadlet（specs/deploy/host/collabora/ao-collabora.container，镜像按摘要固定），由 `scripts/aoex.sh guip install host collabora` 安装；`scripts/estate.sh collabora start|stop|status` 驱动它，且 start 会在主机地址变化时重写其设置。它只接受来自所列主机的 WOPI 调用 — 公共主机和回环上的 GUI 守护进程与 dmsp（7890）；dmsp 是其 WOPI 主机，编辑即一个 dmsp 版本。此处只读。"
+"The Collabora Online (CODE) container the office documents are edited in: the rootless systemd --user unit ao-collabora.service, a Podman Quadlet shipped by ao-guip (specs/deploy/host/collabora/ao-collabora.container, image pinned by digest) and installed by `scripts/aoex.sh guip install host collabora`; `scripts/estate.sh collabora start|stop|status` drive it, and start rewrites its settings when the host's address has changed. It accepts WOPI calls only from the hosts listed — the GUI daemons and docp (7890) on the public host and the loopback; docp is its WOPI host, and an edit is a docp version. Read-only here.": "编辑办公文档所用的 Collabora Online（CODE）容器：无根 systemd --user 单元 ao-collabora.service，由 ao-guip 提供的 Podman Quadlet（specs/deploy/host/collabora/ao-collabora.container，镜像按摘要固定），由 `scripts/aoex.sh guip install host collabora` 安装；`scripts/estate.sh collabora start|stop|status` 驱动它，且 start 会在主机地址变化时重写其设置。它只接受来自所列主机的 WOPI 调用 — 公共主机和回环上的 GUI 守护进程与 docp（7890）；docp 是其 WOPI 主机，编辑即一个 docp 版本。此处只读。"
 "the command": "命令"
 "The command as a form: the run line — ▶ executes what its pull-down says (run, store, store as policy, verify) — then every parameter of the command: ? opens its help under the row; the name is coloured as in the cli view (must in the accent); the value cell offers the same pull-downs and fields as the cli view.": "命令作为表单：运行行 — ▶ 执行其下拉框所指的操作（run、store、store as policy、verify）— 然后是命令的每个参数：? 在该行下展开其帮助；名称的着色与 CLI 视图相同（必填项用强调色）；取值单元格提供与 CLI 视图相同的下拉框和字段。"
 "the command or scenario that ran": "已运行的命令或场景"
@@ -1942,7 +1942,7 @@
 "whether a run may go now or waits": "运行是否可以立即进行或需等待"
 "whether it is on": "它是否开启"
 "WHICH DAYS — cron, explicit dates, business days with holidays, composite, fiscal, blackout": "哪些日子 — cron、明确日期、含节假日的工作日、复合、财年、禁止日"
-"Which engine draws docx · pptx · xlsx and the pdf of a markdown document: pdf serves the shipped twins alone and converts nothing; dmsp serves the twins where shipped and has the rest rendered by dmsp, the document management product (LibreOffice headless on its host, cached by content); collabora embeds Collabora Online — the estate's CODE container (estate.sh collabora start) — with dmsp its WOPI host: an office document opens as the editor in the window, read-only, writable on ✎ where the caller's permission and the library's grant allow and the documents are a git checkout; a save is a new dmsp version and a commit on the branch dmsp/edits, the working copy untouched. The choice is this instance's, settable at start with --doc-engine or AO_GUIP_DOC_ENGINE and here at runtime; an engine that is not available on the host cannot be chosen, and the table says why.": "由哪个引擎绘制 markdown 文档的 docx · pptx · xlsx 和 pdf：pdf 仅提供附带的孪生文件，不转换任何内容；dmsp 在附带处提供孪生文件，其余由文档管理产品 dmsp 渲染（其主机上的 LibreOffice headless，按内容缓存）；collabora 内嵌 Collabora Online — 资产环境的 CODE 容器（estate.sh collabora start）— 以 dmsp 为其 WOPI 主机：办公文档在窗口中作为编辑器打开，只读，在调用者的权限和库的授权允许且文档为 git 检出时可通过 ✎ 写入；保存为新的 dmsp 版本，并在分支 dmsp/edits 上提交，工作副本不受影响。该选择属于此实例，可在启动时用 --doc-engine 或 AO_GUIP_DOC_ENGINE 设置，也可在此处于运行时设置；主机上不可用的引擎无法选择，表格会说明原因。"
+"Which engine draws docx · pptx · xlsx and the pdf of a markdown document: pdf serves the shipped twins alone and converts nothing; docp serves the twins where shipped and has the rest rendered by docp, the document management product (LibreOffice headless on its host, cached by content); collabora embeds Collabora Online — the estate's CODE container (estate.sh collabora start) — with docp its WOPI host: an office document opens as the editor in the window, read-only, writable on ✎ where the caller's permission and the library's grant allow and the documents are a git checkout; a save is a new docp version and a commit on the branch dmsp/edits, the working copy untouched. The choice is this instance's, settable at start with --doc-engine or AO_GUIP_DOC_ENGINE and here at runtime; an engine that is not available on the host cannot be chosen, and the table says why.": "由哪个引擎绘制 markdown 文档的 docx · pptx · xlsx 和 pdf：pdf 仅提供附带的孪生文件，不转换任何内容；docp 在附带处提供孪生文件，其余由文档管理产品 docp 渲染（其主机上的 LibreOffice headless，按内容缓存）；collabora 内嵌 Collabora Online — 资产环境的 CODE 容器（estate.sh collabora start）— 以 docp 为其 WOPI 主机：办公文档在窗口中作为编辑器打开，只读，在调用者的权限和库的授权允许且文档为 git 检出时可通过 ✎ 写入；保存为新的 docp 版本，并在分支 dmsp/edits 上提交，工作副本不受影响。该选择属于此实例，可在启动时用 --doc-engine 或 AO_GUIP_DOC_ENGINE 设置，也可在此处于运行时设置；主机上不可用的引擎无法选择，表格会说明原因。"
 "which entry of the policy — empty runs every entry, one step each": "策略的哪个条目 — 为空：运行每个条目，每个一步"
 "which errata": "哪些勘误"
 "which family calls the verb — another one delegates to its repo": "由哪个家族调用该动词 — 其他家族委托给其仓库"
@@ -3036,21 +3036,21 @@
 "re:^document (.*?): the review of run (.*?) is closed already — nothing to apply$": "文档 $1：运行 $2 的审阅已关闭 — 无需应用"
 "re:^the review of run (.*?) is closed already — nothing to apply$": "运行 $1 的审阅已关闭 — 无需应用"
 "re:^the review run (.*?) has no decision yet$": "审阅运行 $1 尚无决定"
-"re:^document (.*?) is stored, but the search index could not take it \\((.*?)\\) — run `aoex dmsp index rebuild`$": "文档 $1 已存储，但搜索索引无法接纳它（$2）— 请运行 `aoex dmsp index rebuild`"
+"re:^document (.*?) is stored, but the search index could not take it \\((.*?)\\) — run `aoex docp index rebuild`$": "文档 $1 已存储，但搜索索引无法接纳它（$2）— 请运行 `aoex docp index rebuild`"
 "re:^search index rebuilt — (.*?) document\\(s\\)$": "搜索索引已重建 — $1 个文档"
 "re:^the search index failed: (.*?)$": "搜索索引失败：$1"
 "re:^no text extracted from (.*?) \\((.*?)\\): (.*?) — the title and the metadata stay searchable$": "未能从 $1（$2）提取文本：$3 — 标题和元数据仍可搜索"
 "re:^(.*?) — the title and the metadata stay searchable$": "$1 — 标题和元数据仍可搜索"
 "re:^audit trail of library (.*?) verified — (.*?) event\\(s\\), head (.*?)$": "库 $1 的审计轨迹已校验 — $2 个事件，头部 $3"
 "re:^audit trail of library (.*?) is BROKEN at event (.*?): (.*?)$": "库 $1 的审计轨迹在事件 $2 处已损坏：$3"
-"re:^dmsp serving on (.*?) — store (.*?)$": "dmsp 正在 $1 上提供服务 — 存储 $2"
-"re:^dmsp serves (.*?) without accounts — every caller is the local user; keep it on loopback$": "dmsp 在 $1 上无账户提供服务 — 每个调用者都是本地用户；请将其保持在回环上"
+"re:^docp serving on (.*?) — store (.*?)$": "docp 正在 $1 上提供服务 — 存储 $2"
+"re:^docp serves (.*?) without accounts — every caller is the local user; keep it on loopback$": "docp 在 $1 上无账户提供服务 — 每个调用者都是本地用户；请将其保持在回环上"
 "re:^cannot listen on (.*?): (.*?)$": "无法监听 $1：$2"
 "re:^document (.*?) registered from (.*?) \\(library (.*?)\\)$": "文档 $1 已从 $2 登记（库 $3）"
 "re:^(.*?) (.*?) committed on dmsp/edits \\((.*?)\\) — the working tree untouched$": "$1 $2 已提交到 dmsp/edits（$3）— 工作树未触动"
 "re:^(.*?) (.*?) is stored, but its commit on dmsp/edits failed: (.*?)$": "$1 $2 已存储，但其在 dmsp/edits 上的提交失败：$3"
-"no editor: AO_DMSP_COLLABORA_URL is not set (the Collabora Online this host serves)": "无编辑器：未设置 AO_DMSP_COLLABORA_URL（此主机所提供的 Collabora Online）"
-"AO_DMSP_COLLABORA_URL is not set (the Collabora Online this host serves)": "未设置 AO_DMSP_COLLABORA_URL（此主机所提供的 Collabora Online）"
+"no editor: AO_DOCP_COLLABORA_URL is not set (the Collabora Online this host serves)": "无编辑器：未设置 AO_DOCP_COLLABORA_URL（此主机所提供的 Collabora Online）"
+"AO_DOCP_COLLABORA_URL is not set (the Collabora Online this host serves)": "未设置 AO_DOCP_COLLABORA_URL（此主机所提供的 Collabora Online）"
 "re:^editor session for document (.*?) \\((.*?)\\) issued to (.*?)$": "文档 $1（$2）的编辑会话已签发给 $3"
 "re:^(.*?) cannot be rendered: (.*?)$": "$1 无法渲染：$2"
 "re:^(.*?) rendered as PDF to (.*?)$": "$1 已渲染为 PDF 到 $2"
@@ -3642,8 +3642,8 @@
 "re:^refused (.*?) (.*?) for (.*?) — (.*?)$": "已拒绝 $3 的 $1 $2 — $4"
 "re:^log in — this activity requires the (.*?) permission$": "请登录 — 此活动需要 $1 权限"
 "re:^log in — this activity requires the (.*?) role$": "请登录 — 此活动需要 $1 角色"
-"re:^collabora at (.*?): answers its discovery — the editor is available \\(through dmsp\\)$": "位于 $1 的 collabora：响应其发现 — 编辑器可用（通过 dmsp）"
-"answers its discovery — the editor is available (through dmsp)": "响应其发现 — 编辑器可用（通过 dmsp）"
+"re:^collabora at (.*?): answers its discovery — the editor is available \\(through docp\\)$": "位于 $1 的 collabora：响应其发现 — 编辑器可用（通过 docp）"
+"answers its discovery — the editor is available (through docp)": "响应其发现 — 编辑器可用（通过 docp）"
 "re:^collabora at (.*?): does not answer — the editor is not available$": "位于 $1 的 collabora：无响应 — 编辑器不可用"
 "does not answer — the editor is not available": "无响应 — 编辑器不可用"
 "re:^document engine: (.*?)$": "文档引擎：$1"
@@ -3677,7 +3677,7 @@
 "re:^missing needed parameter\\(s\\): (.*?) — (.*?)$": "缺少必需的参数：$1 — $2"
 "re:^--(.*?): the value (.*?) of policy (.*?) is overridden by (.*?) \\(given on the call\\)$": "--$1：策略 $3 的值 $2 被 $4 覆盖（调用时给出）"
 "re:^set the (.*?) policy (.*?) as version (.*?)$": "已将 $1 策略 $2 设为版本 $3"
-# runtime messages, 2026-10-26: 45 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# runtime messages, 2026-10-26: 45 template(s) machine-translated by `aoex docu translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
 # ASFM8004E (+35 more: ASIM8004E, ASPM8004E, CFGS8004E …)
 "re:^`policy define` is gone — `policy set` defines a policy: (.*?)$": "`policy define` 已不存在 — `policy set` 定义了一项策略：$1"
 # PKCT0004E
@@ -3768,19 +3768,19 @@
 "re:^run (.*?) completed with warnings in (.*?) · (.*?) · (.*?) — (.*?)$": "运行 $1 已完成但有警告，已用时 $2 · $3 · $4 — $5"
 # WLEN6001I
 "re:^run (.*?) started — family (.*?), job (.*?), (.*?) task\\(s\\), user (.*?), engine (.*?)$": "运行 $1 已开始 — 家族 $2，作业 $3，$4 个任务，用户 $5，引擎 $6"
-# runtime messages, 2026-10-26: 3 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# runtime messages, 2026-10-26: 3 template(s) machine-translated by `aoex docu translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
 # PROT3021E
 "re:^(.*?) could not check (.*?) \\(exit (.*?)\\): (.*?)$": "$1 无法检查 $2（退出码 $3）：$4"
 # WFEN0008E (+1 more: WLEN6003E)
 "re:^run (.*?) failed after (.*?) · (.*?) · (.*?) — (.*?)$": "运行 $1 在 $2 后失败 · $3 · $4 — $5"
 # WFEN0009E
 "re:^run (.*?) aborted \\((.*?)\\) after (.*?) · (.*?) · (.*?)$": "运行 $1 已中止（$2），已用时 $3 · $4 · $5"
-# runtime messages, 2026-10-26: 2 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# runtime messages, 2026-10-26: 2 template(s) machine-translated by `aoex docu translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
 # WFEN9001I
 "re:^admitted for (.*?) \\((.*?)\\): (.*?) — rights table version (.*?)$": "已为 $1 准入（经由 $2）：$3 — 权限表版本 $4"
 # WFEN9002E
 "re:^access refused: (.*?)$": "访问被拒绝：$1"
-# runtime messages, 2026-10-26: 1 template(s) machine-translated by `aoex docs translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
+# runtime messages, 2026-10-26: 1 template(s) machine-translated by `aoex docu translate --messages` (claude/claude-sonnet-5-5, glossary ddea96ff6282) — the English template is the reference; review before release
 # PKGM5020I
 "re:^(.*?) is chain (.*?) \\((.*?)\\) at (.*?) — (.*?) package\\(s\\), protects (.*?)$": "$1 是位于 $4 的链 $2（$3） — $5 个包，保护 $6"
 # the icts windows (Records of the service records, Catalogue items, Orders & questions, Assets, Data center Floor and Rack) and the service desk page /servicedesk/
@@ -3810,7 +3810,7 @@
 "summary": "摘要"
 "keywords": "关键词"
 "vpn, laptop": "VPN, 笔记本电脑"
-"dmsp document": "dmsp 文档"
+"docp document": "docp 文档"
 "draft it": "起草"
 "uses": "使用次数"
 "links": "关联"
@@ -3994,8 +3994,8 @@
 "THE JOURNAL: every change of the record — when, by whom, the action, the status it moved from and to, and its note.": "日志：记录的每一次更改 — 时间、执行人、操作、从哪个状态变为哪个状态，以及备注。"
 "OWN RECORDS (the requester's view): every incident and request this person asked for or opened, newest first, closed ones too. Another requester's: type the name and refresh.": "自己的记录（请求人视角）：此人请求或开启的每个事件和请求，最新的在前，包括已关闭的。查看其他请求人的：输入姓名并刷新。"
 "THE DESK'S QUEUE: the open incidents and requests with their support tier (L1 → L2 → L3), assignment group, category, requester and the channel they came by (gui, cli, mail, alert). Majors first, then the priority, then the oldest. A row opens the record in the records console, where it is escalated, grouped, linked and worked.": "服务台队列：未结的事件和请求，附带其支持层级（L1 → L2 → L3）、分配组、类别、请求人及其来源渠道（gui、cli、mail、alert）。重大事件优先，其次按优先级，再按最早时间。点击一行会在记录控制台中打开该记录，在那里对其升级、分组、关联和处理。"
-"KNOWLEDGE ARTICLES: the desk's answers to recurring questions and faults — draft, review (a second pair of eyes publishes or returns it), published, archived. An article names its dmsp document for the full text. ＋ drafts one; the search finds published articles and known errors together.": "知识文章：服务台对反复出现的问题和故障的解答 — 草稿、审核（由另一人发布或退回）、已发布、已归档。文章指向其 dmsp 文档以获取全文。＋ 起草一篇；搜索会同时找到已发布的文章和已知错误。"
-"ONE ARTICLE: its summary, keywords, dmsp document and links, and the acts its status allows.": "单篇文章：其摘要、关键词、dmsp 文档和关联，以及其状态允许的操作。"
+"KNOWLEDGE ARTICLES: the desk's answers to recurring questions and faults — draft, review (a second pair of eyes publishes or returns it), published, archived. An article names its docp document for the full text. ＋ drafts one; the search finds published articles and known errors together.": "知识文章：服务台对反复出现的问题和故障的解答 — 草稿、审核（由另一人发布或退回）、已发布、已归档。文章指向其 docp 文档以获取全文。＋ 起草一篇；搜索会同时找到已发布的文章和已知错误。"
+"ONE ARTICLE: its summary, keywords, docp document and links, and the acts its status allows.": "单篇文章：其摘要、关键词、docp 文档和关联，以及其状态允许的操作。"
 "INCIDENT TRENDS (proactive problem management): the incidents per CI or category within the window; a group of at least `min` incidents with some not yet attributed to a problem is a CANDIDATE — raise a problem for it in the Problems window.": "事件趋势（主动问题管理）：时间窗口内按 CI 或类别统计的事件；至少 `min` 个事件、其中部分尚未归属于某个问题的组即为候选 — 请在“问题”窗口中为其提出问题。"
 "ONE ENTRY: the practice's values, its links and what links it, the acts its status allows (an approval is a second pair of eyes: not its maker), and its journal.": "单个条目：该实践的值、其关联及关联到它的内容、其状态允许的操作（审批需由另一人进行：不能是创建者），以及其日志。"
 "THE CATALOGUE ITEMS: what an employee may order on the service desk's page. Each item has its form, its approval and its fulfilment steps. ＋ defines an item, a row opens it. A new or changed item is a draft; somebody else than its writer publishes it, and only a published item is offered.": "目录条目：员工可以在服务台页面上订购的内容。每个条目都有其表单、审批和履行步骤。＋ 定义一个条目，点击一行将其打开。新建或修改的条目是草稿；由作者以外的人发布，只有已发布的条目才会提供。"
@@ -4622,7 +4622,7 @@
 "⇪ remote — what the pane asks leaves the host; ⌂ local — it stays": "⇪ remote——面板的提问会离开本主机；⌂ local——留在本机"
 "which key variable is set and where (environment or keys.env), or not set; define key saves one into keys.env": "哪个密钥变量已设置及其位置（环境或 keys.env），或 not set；define key 将密钥保存到 keys.env"
 "what the provider is, as providers.yaml describes it": "提供方是什么，按 providers.yaml 的描述"
-"the document engine: pdf, dmsp, collabora or onlyoffice": "文档引擎：pdf、dmsp、collabora 或 onlyoffice"
+"the document engine: pdf, docp, collabora or onlyoffice": "文档引擎：pdf、docp、collabora 或 onlyoffice"
 "yes when the engine can be chosen on this host": "该引擎可在本主机上选用时为 yes"
 "why the engine is available or not": "引擎可用或不可用的原因"
 "the file extension the row is for": "该行对应的文件扩展名"
@@ -6771,7 +6771,7 @@
 "libraries, documents, versions, the full-text search and the WOPI host the document editors call back": "库、文档、版本、全文搜索，以及供文档编辑器回调的 WOPI 主机"
 "the collabora document engine (estate.sh collabora start)": "Collabora 文档引擎（estate.sh collabora start）"
 "the onlyoffice document engine (fleet/nodes/install/office-editor.sh apply onlyoffice)": "ONLYOFFICE 文档引擎（fleet/nodes/install/office-editor.sh apply onlyoffice）"
-"the full-text search of dmsp on its own cluster, beside the embedded Tantivy index — not built yet": "dmsp 在独立集群上的全文搜索，与内嵌的 Tantivy 索引并存 — 尚未构建"
+"the full-text search of docp on its own cluster, beside the embedded Tantivy index — not built yet": "docp 在独立集群上的全文搜索，与内嵌的 Tantivy 索引并存 — 尚未构建"
 "AO's own AI engine — loads a local open-weight model and serves it OpenAI-compatible to the wfen llm runner — not installed yet": "AO 自有的 AI 引擎 — 加载本地开放权重模型，并以 OpenAI 兼容方式提供给 wfen 的 llm runner — 尚未安装"
 "the second inference server of the own AI engine, for a node with a GPU — not installed yet": "自有 AI 引擎的第二个推理服务器，用于带 GPU 的节点 — 尚未安装"
 "an OpenText content engine as a source and target — not built yet": "作为源和目标的 OpenText 内容引擎 — 尚未构建"

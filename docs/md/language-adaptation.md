@@ -25,7 +25,7 @@ adaptation.
   build embeds them.
 - The **engine** is `claude` or `deepl` — the docs translator's engines.
   The keys stay in AO's config folder — `$AO_HOME/config/ai/keys.env`
-  (Claude) and `$AO_HOME/config/docs/deepl.env` (DeepL) — never in
+  (Claude) and `$AO_HOME/config/docu/deepl.env` (DeepL) — never in
   `~/.config`, never in a catalogue.
 
 ## The layers

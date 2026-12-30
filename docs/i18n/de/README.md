@@ -1,5 +1,5 @@
 ---
-translated_from: {source: ../README.md, sha256: 60968e826ec281403a5a4d7ce3f924d5e0bbb690904c461fb31bf5d72fae8a38, lang: de}
+translated_from: {source: ../README.md, sha256: 724133c399e5738566b1c01b2dd2ebce60b66c0d6d9da3d808c2bee9b2b79226, lang: de}
 ---
 
 # lang — die Übersetzungskataloge
@@ -40,7 +40,7 @@ fehlen (der Übersetzungsstand, es wird nichts gesendet).
 - Ein seit der letzten Übersetzung hinzugekommener Text bleibt englisch, bis ein Übersetzer ihn ergänzt.
 - Vorerst nur Englisch: Der Flottentest `every_fleet_message_template_has_an_entry` meldet eine Meldung ohne Eintrag und besteht; `AO_LANG_COVERAGE=strict` lässt ihn für einen Übersetzungslauf fehlschlagen.
 - Füllen Sie die Lücken vor einem Schnitt: `aoex translate --kind gui,messages --lang <lang>`.
-- Es braucht `AO_DOCS_PYTHON` (ein Python mit PyYAML) und den Docs-Checkout neben diesem.
+- Es braucht `AO_DOCU_PYTHON` (ein Python mit PyYAML) und den Docs-Checkout neben diesem.
 
 ## Familiengraphen
 
