@@ -27,6 +27,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 pub mod format;
+pub mod mf2;
 pub use format::{format_bytes, format_date, format_int, format_number, format_percent, format_time, plural_category, DateStyle};
 
 const DE: &str = include_str!("../../specs/catalogs/de.yaml");
@@ -459,6 +460,24 @@ mod tests {
         assert!(catalog("xx").is_empty());
         assert_eq!(translate("xx", "Commands"), "Commands");
         assert_eq!(translate("en", "Commands"), "Commands");
+    }
+
+    /// a value with word forms reads, and none of its forms loses a placeholder
+    #[test]
+    fn the_word_forms_of_the_catalogues_read() {
+        let groups = |k: &str| k.as_bytes().iter().enumerate().filter(|(i, b)| **b == b'(' && (*i == 0 || k.as_bytes()[i - 1] != b'\\') && k.as_bytes().get(i + 1) != Some(&b'?')).count();
+        let mut n = 0;
+        for l in languages() {
+            for (k, v) in embedded(l).iter().filter(|(_, v)| mf2::is_message(v)) {
+                assert!(k.starts_with("re:"), "{l}: {k}: word forms need a number the key's pattern caught");
+                mf2::check(v, groups(k)).unwrap_or_else(|e| panic!("{l}: {k}: {e}"));
+                n += 1;
+            }
+        }
+        assert!(n > 0);
+        let days = embedded("pl").remove("re:^(\\d+) days ago$").unwrap();
+        let say = |n: &str| mf2::parse(&days).unwrap().format("pl", |_| Some(n.to_string()));
+        assert_eq!((say("1"), say("3")), ("1 dzień temu".to_string(), "3 dni temu".to_string()));
     }
 
     #[test]
