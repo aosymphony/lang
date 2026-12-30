@@ -45,6 +45,9 @@ Every text of every language comes from the highest layer that has it:
 - so the GUI's live translation (`/api/v1/lang/<lang>`) and every other reader see an adaptation without a rebuild;
 - `AO_LANG_OVERLAY` names another overlay directory than `$AO_DATA/lang`.
 
+A local file that does not read or parse is said once on stderr with its reason, and
+the shipped catalogue stands; one entry that is no text costs only itself.
+
 The **fallback chain** (`lang_lib::fallback_chain`):
 
 - a regional or script variant reads its base language beneath it: `pt-br` → `pt` → English, `zh-hant` → `zh` → English;
@@ -68,7 +71,20 @@ The **fallback chain** (`lang_lib::fallback_chain`):
 - The shipped languages have their data (`pt` is European Portuguese, as its catalogue); a regional variant takes its base language; any other language formats as English.
 - Spanish, Polish and Portuguese leave a four-digit number ungrouped (CLDR's minimum grouping digits).
 - `plural_category(lang, "2")` answers CLDR's plural category — `one`, `few`, `many`, `other` (Polish `few` for 2–4, `many` for 5–21 …); what a plural-aware message syntax selects on.
-- The message syntax that uses it (MessageFormat 2.0 or Fluent) is a decision still open; until then a catalogue value has no plural variants.
+
+**Word forms of a number** — a value of a `re:` key may be written in Unicode MessageFormat 2:
+
+```text
+.input {$_1 :number} .match $_1 one {{{$_1} dzień temu}} * {{{$_1} dni temu}}
+```
+
+- `$_1` … are the groups of the key (`$1` … in a plain value);
+- `.input {$_1 :number}` declares a number, `.input {$_1 :string}` a text (a gender, a state);
+- `.match` names what is selected on; a key is the value itself (`0`), a plural category (`one`, `few`, `many`) or `*`, which every `.match` needs;
+- a number is written as the language writes it (`1.234`);
+- `\{ \} \| \\` write the character itself;
+- a form may leave out only the group it matches on; the message catalogue window refuses a value that does not read;
+- not built: `.local`, markup, options, attributes.
 
 **Context keys** — one English string with two meanings:
 

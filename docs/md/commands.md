@@ -17,6 +17,7 @@ topic: commands
 | `translate(lang, s)` | one string; the English original when no entry exists |
 | `message_key(text)` | the catalog key of a message template (`re:` pattern when it has placeholders) |
 | `overlay_dir()` | the local overlay directory |
+| `problems_in(dir)` | what keeps a local layer from being used: one line per file that does not read or parse, and per entry that is no text |
 
 ## The command that does the translating — `aoex translate`
 
