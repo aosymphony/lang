@@ -7447,3 +7447,6 @@
 "not read yet: the daemon was away": "jeszcze nie odczytano: usługa była niedostępna"
 "still reading — waiting for the daemon": "trwa odczyt: oczekiwanie na usługę"
 "re:^could not be read: (.+?)$": "nie udało się odczytać: $1"
+"viewer of the graph of a run": "przeglądarka grafu przebiegu"
+"Which viewer draws the graph of a run when its window opens: model (the viewer whose boxes offer the actions on a step), maxgraph or flow, or a viewer an extension adds. The graph of a workflow's definition keeps its own choice. It changes the picture only. Per account; the pull-down of the graph window changes it too.": "Która przeglądarka rysuje graf przebiegu po otwarciu jego okna: model (jego pola oferują działania na kroku), maxgraph lub flow albo przeglądarka z rozszerzenia. Graf definicji workflow zachowuje własny wybór. Zmienia tylko obraz. Dla każdego konta; zmienia to także lista rozwijana okna grafu."
+"the graph of a run opens in maxGraph": "graf przebiegu otwiera się w maxGraph"

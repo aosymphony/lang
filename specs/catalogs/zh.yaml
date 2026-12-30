@@ -7451,3 +7451,6 @@
 "not read yet: the daemon was away": "尚未读取：服务曾不可用"
 "still reading — waiting for the daemon": "仍在读取：正在等待服务"
 "re:^could not be read: (.+?)$": "无法读取：$1"
+"viewer of the graph of a run": "运行图的查看器"
+"Which viewer draws the graph of a run when its window opens: model (the viewer whose boxes offer the actions on a step), maxgraph or flow, or a viewer an extension adds. The graph of a workflow's definition keeps its own choice. It changes the picture only. Per account; the pull-down of the graph window changes it too.": "打开运行窗口时由哪个查看器绘制运行图：model（其方框提供对步骤的操作）、maxgraph 或 flow，或扩展添加的查看器。工作流定义的图保留自己的选择。只改变图像。按账户保存；图窗口的下拉列表也可更改。"
+"the graph of a run opens in maxGraph": "运行图在 maxGraph 中打开"
