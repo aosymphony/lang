@@ -27,7 +27,7 @@ dependencies = [
 [[package]]
 name = "fndn-prim"
 version = "1.0.0"
-source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.95#af80dc9045c833d792f187029b034489a537c1ea"
+source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.96#77eda5db3352531f329dd78f14dc2f087716fe04"
 dependencies = [
  "libc",
 ]
@@ -35,6 +35,7 @@ dependencies = [
 [[package]]
 name = "fndn-yaml"
 version = "1.0.0"
+source = "git+https://github.com/aosymphony/fndn.git?tag=v1.1.96#77eda5db3352531f329dd78f14dc2f087716fe04"
 dependencies = [
  "foldhash",
  "indexmap",
